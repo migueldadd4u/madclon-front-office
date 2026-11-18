@@ -1,0 +1,7 @@
+# Mobbin is available only while working on the public front end. OAuth
+# credentials are managed by the MCP client and are never stored in this repo.
+[mcp_servers.mobbin]
+url = "https://api.mobbin.com/mcp"
+enabled = true
+required = false
+default_tools_approval_mode = "prompt"
