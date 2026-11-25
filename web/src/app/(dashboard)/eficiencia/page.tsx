@@ -21,6 +21,7 @@ import { useLang } from '@/lib/i18n'
 
 // Data Imports
 import { fmt } from '@/lib/data'
+import { fechaLineaBase, fechaLarga } from '@/lib/linea-base.mjs'
 
 const colorVariacion = (estado: string): 'success' | 'error' | 'warning' | 'default' =>
   estado.includes('🟢') ? 'success' : estado.includes('🔴') ? 'error' : estado.includes('🟡') ? 'warning' : 'default'
@@ -37,6 +38,9 @@ const EficienciaPage = () => {
   return (
   <DataGate necesita={['tokens', 'serie']}>
     {({ tokens, serie }) => {
+      // Una sola fecha de línea base para la entradilla y el comparador (E-01).
+      const fechaBase = fechaLineaBase(tokens, serie)
+
       const puntos = serie.serie.map(p => ({
         fecha: p.fecha.slice(5),
         indice: p.kpis?.tokens_motor_por_tarea ?? null
@@ -47,8 +51,8 @@ const EficienciaPage = () => {
           <Grid size={12}>
             <Typography component='h1' variant='h4' className='mbe-1'>{t('ef_titulo')}</Typography>
             <Typography color='text.secondary' className='max-is-3xl'>
-              {tokens.linea_base_fecha
-                ? `${t('ef_intro_1')} ${tokens.linea_base_fecha} ${t('ef_intro_2')}`
+              {fechaBase
+                ? `${t('ef_intro_1')} ${fechaLarga(fechaBase)} ${t('ef_intro_2')}`
                 : t('ef_intro_sin_fecha')}
             </Typography>
             {tokens.soporte && (
@@ -64,7 +68,7 @@ const EficienciaPage = () => {
 
           {/* Comparador antes/después contra la línea base */}
           <Grid size={12}>
-            <AntesDespues serie={serie} />
+            <AntesDespues serie={serie} fechaBase={fechaBase} />
           </Grid>
 
           {GRUPOS.map(g => (
