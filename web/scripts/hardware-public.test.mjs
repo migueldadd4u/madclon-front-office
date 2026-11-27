@@ -173,7 +173,11 @@ test('hardware UI has a top manual action, and no interval, visibility or focus 
 
   assert.match(page, /onClick=\{refresh\} disabled=\{busy\}/)
   assert.ok(page.indexOf('Actualizar muestra publicada') < page.indexOf('HARDWARE_INVENTORY.map'))
-  assert.match(page, /Disco no disponible/)
+  // «No disponible» significa «la fuente no da el dato» (ver la nota al pie); el disco
+  // ocupado lleva su propio rótulo para que una cifra no aparezca junto a «no disponible».
+  assert.match(page, /Disco ocupado/)
+  assert.match(page, /Disk in use/)
+  assert.doesNotMatch(page, /Disco no disponible|Disk unavailable|Unavailable disk/)
   assert.match(page, /incluye reservas del sistema/)
   for (const source of [page, overview, hook]) assert.doesNotMatch(source, /setInterval|visibilitychange|addEventListener\(['"]focus|window\.onfocus/)
   assert.match(hook, /void current\.refresh\(\)/)
