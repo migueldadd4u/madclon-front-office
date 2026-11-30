@@ -18,6 +18,7 @@ import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent'
 import DataGate from '@/components/dashboard/DataGate'
 import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import Insignias from '@/components/dashboard/Insignias'
+import RelojClon from '@/components/dashboard/RelojClon'
 import StatCard from '@/components/dashboard/StatCard'
 import Link from '@/components/Link'
 
@@ -223,6 +224,13 @@ const HistoriaPage = () => {
                 color='warning'
               />
             </Grid>
+
+            {/* El reloj de misión: el tiempo despierto corriendo en vivo */}
+            {nacimientoISO && (
+              <Grid size={12}>
+                <RelojClon nacimientoISO={nacimientoISO} />
+              </Grid>
+            )}
 
             <Grid size={12}>
               <Card>

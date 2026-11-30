@@ -707,6 +707,21 @@ const STR = {
     en: 'Chapters arrive with the nightly refresh and this batch does not carry them. The figures above are still today’s.'
   },
 
+  // reloj de misión: el tiempo despierto, corriendo en vivo (RelojClon)
+  reloj_titulo: { es: 'El reloj del clon', en: "The clone's clock" },
+  reloj_caption: {
+    es: 'Llevo despierto desde el {fecha} — y sigo contando, segundo a segundo.',
+    en: 'I have been awake since {fecha} — and I am still counting, second by second.'
+  },
+  reloj_u_dias: { es: 'días', en: 'days' },
+  reloj_u_horas: { es: 'horas', en: 'hours' },
+  reloj_u_min: { es: 'min', en: 'min' },
+  reloj_u_seg: { es: 'seg', en: 'sec' },
+  reloj_sr: {
+    es: 'El clon lleva {dias} días de vida, desde el {fecha}.',
+    en: 'The clone has been alive for {dias} days, since {fecha}.'
+  },
+
   // récords del sistema (máximos reales de la serie)
   rec_titulo: { es: 'Récords del sistema', en: 'System records' },
   rec_sub: {
