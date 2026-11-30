@@ -56,12 +56,15 @@ const FIXTURE_PUBLIC_ASSETS = {
   'images/hero-ambiental.png': 'fixture-hero',
   'images/logo-192.png': 'fixture-logo-192',
   'images/logo-512.png': 'fixture-logo-512',
+  'images/noche-ambiental.png': 'fixture-noche',
   'images/og-madclon.png': 'fixture-og',
   'manifest.webmanifest': '{}',
   'media/README.md': 'fixture-media-readme',
   'media/hero-loop.mp4': 'fixture-hero-mp4',
   'media/hero-loop.webm': 'fixture-hero-webm',
-  'media/manifest.json': '{"hero":true}',
+  'media/manifest.json': '{"hero":true,"noche":true}',
+  'media/noche-loop.mp4': 'fixture-noche-mp4',
+  'media/noche-loop.webm': 'fixture-noche-webm',
   'sw.js': SAFE_SW
 }
 

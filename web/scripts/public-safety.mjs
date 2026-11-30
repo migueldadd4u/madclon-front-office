@@ -23,6 +23,7 @@ export const PUBLIC_PINNED_ASSET_FILES = [
   'identidad/retrato.png',
   'images/avatars/1.png',
   'images/hero-ambiental.png',
+  'images/noche-ambiental.png',
   'images/logo-192.png',
   'images/logo-512.png',
   'images/og-madclon.png',
@@ -30,6 +31,8 @@ export const PUBLIC_PINNED_ASSET_FILES = [
   'media/README.md',
   'media/hero-loop.mp4',
   'media/hero-loop.webm',
+  'media/noche-loop.mp4',
+  'media/noche-loop.webm',
   'media/manifest.json',
   'sw.js'
 ]

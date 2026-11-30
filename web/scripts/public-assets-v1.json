@@ -34,8 +34,8 @@
       "sha256": "649f63d3dfd69a8b0fbbb5ed2d66d323da0783513abb301ac6611f2cb3c80b4e"
     },
     "media/README.md": {
-      "size": 2142,
-      "sha256": "7cb1bf98f0308f3c0826e8ceb93f944cc9a9064a7e3df326483fbdb0731858ab"
+      "size": 3243,
+      "sha256": "318db93af1de94eb62beed65e3eecdd22b31389d9db0e39b35546a22bcb2e5c2"
     },
     "media/hero-loop.mp4": {
       "size": 766861,
@@ -46,12 +46,24 @@
       "sha256": "5fe5c85b396bf24266471a92e9e7c3ef37010389e4d5545bbea7f71ba337c188"
     },
     "media/manifest.json": {
-      "size": 19,
-      "sha256": "6de949686d9b0e343d666d7d5ae111131c1782b3c00898fdb75c84a3172a45ac"
+      "size": 36,
+      "sha256": "a17ccbcd3fd28f710339b3a14b5516ec32437aa3c375c033a58ec038c5596e0e"
     },
     "sw.js": {
       "size": 9425,
       "sha256": "69d85e10310ced842a74b81b227695d6d4fb8ee7762131aef14c6888b8478e06"
+    },
+    "images/noche-ambiental.png": {
+      "size": 97015,
+      "sha256": "442c8ba918f4f1568101d557b001247a5623485d0bdcf47ccbf33aa77e54e29e"
+    },
+    "media/noche-loop.mp4": {
+      "size": 263343,
+      "sha256": "b25cdc7faca07b757f8b227e921c048b3c646c9171ed3f9a677db5d1c954a479"
+    },
+    "media/noche-loop.webm": {
+      "size": 93644,
+      "sha256": "6b834a3cff7c5d76837c00aa62d99e6dd395b85557e831f10919cba7cf9c43ff"
     }
   },
   "app_assets": {

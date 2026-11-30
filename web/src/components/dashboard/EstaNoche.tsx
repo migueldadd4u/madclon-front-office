@@ -6,6 +6,9 @@ import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import Chip from '@mui/material/Chip'
 
+// Component Imports
+import NocheAmbiental from '@/components/dashboard/NocheAmbiental'
+
 // Hook Imports
 import { useLang } from '@/lib/i18n'
 
@@ -16,7 +19,9 @@ import type { PanelData } from '@/lib/data'
 // «El clon te cuenta su noche» — franja en lenguaje llano con lo que hizo el
 // sistema en la última noche medida (último punto de serie.json): cuánto pensó,
 // cuántas tareas terminó y cómo amaneció. Solo cifras agregadas ya públicas.
-// Sin animación: el wow es que la máquina te lo cuente en primera persona.
+// Desde 30/11 la franja respira: NocheAmbiental pone detrás el cielo nocturno
+// (póster + estrellas titilando, y clip Seedance si media/manifest.json lo
+// activa) con velo de legibilidad por encima del vídeo y debajo del texto.
 
 const reemplaza = (plantilla: string, valores: Record<string, string>) =>
   Object.entries(valores).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, v), plantilla)
@@ -46,19 +51,21 @@ const EstaNoche = ({ data }: { data: PanelData }) => {
   return (
     <Card
       variant='outlined'
+      className='relative overflow-hidden'
       sx={{
         borderColor: 'primary.main',
         background: theme =>
           `linear-gradient(120deg, ${theme.palette.primary.main}14 0%, #06C9A814 100%)`
       }}
     >
-      <CardContent className='flex flex-col gap-3'>
+      <NocheAmbiental />
+      <CardContent className='relative flex flex-col gap-3'>
         <div className='flex flex-wrap items-center justify-between gap-2'>
           <div className='flex items-center gap-2'>
             <i className='ri-moon-clear-line text-2xl text-primary' aria-hidden='true' />
             <Typography component='h2' variant='h6'>{t('noche_titulo')}</Typography>
           </div>
-          <Typography variant='caption' color='text.secondary'>
+          <Typography variant='caption' color='text.secondary' className='pe-16'>
             {reemplaza(t('noche_caption'), { fecha })}
           </Typography>
         </div>
