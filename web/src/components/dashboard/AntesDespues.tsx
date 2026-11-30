@@ -17,6 +17,7 @@ import type { Lang } from '@/lib/i18n'
 // Data Imports
 import { fmt, fmtCorto } from '@/lib/data'
 import type { SerieData } from '@/lib/data'
+import { fechaCorta, fechaLineaBase } from '@/lib/linea-base.mjs'
 
 type Metrica = {
   id: string
@@ -63,14 +64,15 @@ function baseDe(serie: SerieData, id: string): number | null {
   return typeof v === 'number' ? v : (v as { valor?: number }).valor ?? null
 }
 
-type Props = { serie: SerieData }
+/** fechaBase: la que ya enseña la página (una sola fuente, E-01); si no llega, se lee de la serie. */
+type Props = { serie: SerieData; fechaBase?: string | null }
 
 /**
  * Comparador antes/después — la línea base congelada frente al dato de hoy,
  * en la misma escala, con las barras de «hoy» creciendo animadas al entrar.
  * Datos: serie.json (línea base + último punto), mismos números de la página.
  */
-const AntesDespues = ({ serie }: Props) => {
+const AntesDespues = ({ serie, fechaBase = fechaLineaBase(null, serie) }: Props) => {
   const { lang, t } = useLang()
   const [animado, setAnimado] = useState(false)
 
@@ -87,7 +89,6 @@ const AntesDespues = ({ serie }: Props) => {
   }, [])
 
   const hoy = serie.serie[serie.serie.length - 1]?.kpis ?? {}
-  const fechaBase = serie.linea_base?.congelada ?? ''
 
   const filas = METRICAS.map(m => {
     const base = baseDe(serie, m.id)
@@ -124,7 +125,7 @@ const AntesDespues = ({ serie }: Props) => {
             {/* barra base */}
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Typography variant='caption' color='text.secondary' sx={{ inlineSize: 92, flexShrink: 0 }} className='font-mono'>
-                {t('ab_antes')} {fechaBase.slice(5).split('-').reverse().join('/')}
+                {t('ab_antes')} {fechaCorta(fechaBase)}
               </Typography>
               <Box sx={{ flexGrow: 1, blockSize: 14, bgcolor: 'action.hover', borderRadius: 1, overflow: 'hidden' }}>
                 <Box sx={{ inlineSize: `${(base / max) * 100}%`, blockSize: '100%', bgcolor: 'text.disabled', borderRadius: 1, opacity: 0.55 }} />
