@@ -2,6 +2,63 @@
 
 > Una línea por mejora desplegada: qué se añadió y por qué alucina.
 
+## 2026-12-01
+
+- **La anatomía de cada clon tiene un piso más: la capa 3** — Tres piezas de la ficha de cada clon («Su cerebro», «Sus conexiones, en vivo» y «Sus rutinas de madrugada») invitan ahora a bajar a lo que hay debajo, dentro del mismo panel lateral: el reparto de mentes de IA con las que piensa (los % de `tokens.json`, tal cual los mide el sistema, sin un decimal inventado), el historial de salud de cada conexión (última señal buena y último fallo, sin maquillar) y cada rutina con su estado y su última corrida. Puertas y peso NO invitan a nada: debajo no hay dato nuevo y una invitación a un callejón sin salida es otra forma de trampa. La regla de capas crece a tres niveles en `REGLAS-COPY.md` §4: migas de tres niveles pulsables («Flota (capa 1) › Patrimonio (capa 2) › Su cerebro (capa 3)»), el chip *sticky* del clon siempre a la vista, «atrás» sube **UN** nivel (Esc, miga, botón y gesto del navegador hacen lo mismo), el hash crece con la profundidad (`#clon-patrimonio` → `#clon-patrimonio/cerebro`, historia real con `pushState`; los enlaces viejos abren lo mismo) y el salto lateral ←→ conserva la pieza. El foco baja al titular de la pieza al entrar y vuelve al botón que la abrió al subir; la entrada es un fundido de 180 ms que se apaga entero con `prefers-reduced-motion`. «Modelo» entra en la tabla de tecnicismos (§2) con su glosa «una mente de IA» — y la guardia pilló la propia página de Hardware, que ya lo decía sin glosa y ahora la lleva. El gate crece con la lección de siempre (lo que no se abre, no se mide): axe y desborde con la capa 3 ABIERTA en cada anchura y modo, y la comprobación 26 — teclado Flota → 2 → 3 → subir de uno en uno con su foco, más deep-link de nivel 3 en carga fresca que sube sin sacarte de la web.
+  - **Y la primera verificación en producción cazó un bug real** (la sonda grande: 2 clones × 3 piezas × ES/EN × 390/1440 dio 8 fallos): a ≥834 px el paper del drawer llevaba `blockSize: auto` — crecía con el contenido más allá del viewport, MUI bloquea el scroll del body y las invitaciones bajo el pliegue («Su cerebro», «Sus rutinas») eran inalcanzables por ratón; por teclado se llegaba porque el foco arrastra el scroll, y por eso el gate no lo vio: solo clicaba la primera invitación. Bug heredado del mini-mapa del director, hecho visible al poner botones funcionales al fondo del drawer. Arreglo: paper siempre al 100 % del alto del viewport con `overflowY: auto`, y el gate clica ahora TODAS las invitaciones con ratón de verdad, no solo la primera. Gate entero tras el arreglo: **26 OK · 0 DEUDA · 0 FALLO** (1073 s). Commits `267f8e5` (la pieza), `9c9509b` (reglas y guardias), `da0d4be` (gate) y `3e5cab2` (scroll del drawer + gate que clica todas las invitaciones); CI `46528880027` y `46536237366` en verde; deploy `46529072538` y `46536456453` en verde; producción verificada (la misma sonda grande que cazó el bug: 2 clones × 3 piezas × ES/EN × 390/1440 + deep-link `#clon-ceo/cerebro` = 25 estados OK · 0 fallos · 0 errores JS). Reversión: `git revert 267f8e5 9c9509b da0d4be 3e5cab2`.
+
+Salida del gate entero sobre el árbol de `3e5cab2` (01/12/2026):
+
+```
+GATE · front office
+
+▸ Estáticas
+  OK     0 · public safety (proyección saneada + sólo GET same-origin + caché segura) — 0 hallazgos
+  OK    0b · contrato y privacidad Hardware y Retos: productor + consumidor — regresiones numéricas y canarios verdes
+npm warn Unknown env config "version-git-tag". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "shamefully-hoist". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "argv". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "version-commit-hooks". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "node-linker". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "version-git-message". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "version-tag-prefix". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "shamefully-hoist". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "node-linker". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+(node:80228) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  OK     1 · build BASEPATH=/madclon-front-office — 0 errores, 0 warnings
+  OK     2 · tsc + eslint + stylelint (sin regresión) — tsc limpio · eslint 0/0 · stylelint 17/17
+  OK     3 · check-hardcode (eje 7) — 0 fallos · 0 deudas · regresiones PASS
+  OK     4 · check-copy (eje 5) — 0 fallos · 0 deudas
+  OK    4b · check-contrato (historia + flota) — 35 capítulos · 224 bitácoras · último 2026-11-15 · flota 7 perfiles · órbita 6 · copia horneada 7 oficios · 7 conexiones · copia de retos 26 bloques · 4 casos por cargo · 82 bloques «para quien decide» · 118 iconos, todos en el paquete
+  OK    4c · tema claro por defecto (norma 15/09/2026) — themeConfig.mode = 'light'
+  OK    4d · el barrido mira los dos modos de color — claro + oscuro
+
+▸ Navegador
+  OK    16 · bienvenida: siguiente gesto, explicación y estado con teclado — ES/EN · 390×844 y 1440×900
+  OK    22 · P02: cuatro bloques al final, datos honestos y controles con teclado — ES/EN · 390/1440 · claro/oscuro/alto contraste · pulso/modo/menú
+  OK    23 · P03: casos ilustrativos rotulados, dos gestos a límites y caché real aislada — ES/EN · 390/1440 · teclado/historial · procedencia y SW con destino acotado
+  OK    24 · para quien decide: casos por cargo, lectura por página y huecos — ES/EN · 375/1440 · diez rutas · teclado · enlace por cargo · cifras contra el JSON
+  OK    17 · Hardware: portada → detalle anónimo y tolerancia a fallo ajeno — ES/EN · 390/1440 · CPU/GPU/RAM por host · tokens503 no lo oculta
+  OK    18 · Retos: el avance llega del dato (1 caso · 5 con cifras · en revisión) — 3 lotes sintéticos × 375/1440 · barras, procedencia y aviso cuadran
+  OK     5 · axe + idioma semántico (claro 375/390/834/1440 × es/en × normal+AC · oscuro 375/1440 × es × normal+AC) — 0 violaciones en claro 208 pasadas/16706 nodos de tinta · oscuro 52 pasadas/4244 nodos de tinta · los dos modos vieron la misma tinta en las 40 casillas comunes · idioma, titulo por seccion, h1 y seleccion de ruta correctos; 404 intacto
+  OK     6 · consola + red GET/HEAD same-origin en el mismo barrido — 0 errores JS · 0 respuestas ≥400 · 0 mutaciones · 0 orígenes externos 
+  OK     7 · overflow horizontal (320/375/390/834/1440) — ninguna página desborda
+  OK     8 · objetivos táctiles ≥ 44 px @375 — 0 por debajo de 44 px
+  OK     9 · teclado: flota → capa 2 → volver — abridor de capa 2: sí · Tab llega al abridor: sí · foco visible: sí · Enter abre: sí · movimiento lateral: sí · Esc cierra: sí · foco vuelve: sí
+  OK    10 · capas: migas + distintivo sticky + «atrás» cierra — migas sí · distintivo sticky sí · atrás cierra sí
+  OK    26 · capa 3: teclado tres niveles + foco + deep-link — Tab llega a la invitación: sí · Enter abre la capa 3: sí · hash de nivel 3: sí · foco al título: sí · migas de 3 niveles: sí · Esc sube UN nivel: sí · hash vuelve a capa 2: sí · foco vuelve al botón: sí · Esc final cierra: sí · deep-link abre en capa 3: sí · deep-link Esc sube a capa 2: sí · deep-link Esc cierra sin salir: sí
+  OK    11 · frescura de datos (y el ensayo del dato rancio) — manifest de hace 20.6 h · fresco (no procede confesar) · ensayo a 72 h: confiesa
+  OK    12 · enlaces internos + og:image + sitemap — 16 destinos, todos 200
+  OK    13 · prefers-reduced-motion + consola/red @375 + nav sin deslizamiento — preferencia aplicada · 0 movimiento · 0 vídeos · 0 errores/red externa · nav sin transición ni deslizamiento al cargar
+  OK    14 · degradación elegante: sección en revisión, nunca fallo total — 7 casos · 0 eco · 0 fallo cerrado · 0 error no controlado
+
+RESULTADO · 26 OK · 0 DEUDA · 0 FALLO
+Done in 1073.45s.
+```
+
 ## 2026-11-30
 
 - **La noche del clon ya respira en vídeo** — «Esta noche, mientras MAD dormía» estrena un cielo generado con Seedance: candidato `estrellas` (seed `223582686`), estrellas titilando suavemente junto a la luna, en un palíndromo de **10,084 s** que cierra sin salto. WebM VP9 de **93.644 bytes**, respaldo MP4 de **263.343 bytes** y póster propio de **97.015 bytes**; la key permanece solo en el Llavero. **Web moderna** (guías consultadas en vivo con telemetría apagada): `efficient-background-processing` — vídeo y canvas se pausan fuera de pantalla y con la pestaña oculta; `motion` — control visible y bilingüe Parar/Reanudar de 44 × 44 px, fuera de la capa decorativa, y con `prefers-reduced-motion` no se monta ningún vídeo; `lazy-load-video-and-audio` — carga diferida, dimensiones explícitas y `preload="metadata"`, con IntersectionObserver como fallback. Suite **124/124**; Playwright local y producción desktop/móvil/reduced-motion sin errores ni overflow; gate completo **25 OK · 0 DEUDA · 0 FALLO**. Commit `5f1b652`; deploy `46513193842` en verde; WebM público confirmado (200 por HTTP y 206 en reproducción). Reversión: `git revert 5f1b652`.
