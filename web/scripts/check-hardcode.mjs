@@ -13,9 +13,11 @@ import { cadenasDeCopy } from './lib/cadenas.mjs'
 const EN_LETRA_ES = [
   'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'doce',
   'veinte', 'treinta', 'cien', 'ciento', 'cientos', 'mil', 'miles', 'millón', 'millones',
+
   // «once» (11) queda fuera a propósito: choca con el «once» inglés (= una vez).
   'decena', 'decenas', 'centenar', 'centenares', 'docena', 'docenas', 'octavo', 'séptimo'
 ]
+
 const EN_LETRA_EN = [
   'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
   'twenty', 'thirty', 'hundred', 'hundreds', 'thousand', 'thousands', 'million', 'millions',
@@ -36,6 +38,7 @@ const BLANCA = [
   { re: /\bcinco (nodos|preguntas)\b|\bfive (nodes|questions)\b/i, motivo: 'constante de la marca (M constelación) y del checklist' },
   { re: /\b30 (días|days|d)\b/i, motivo: 'ventana fija de medición del exportador, no una cifra medida' },
   { re: /(^|[\s:])0\s?€|€0\b/, motivo: 'el cero es un hecho verificable, no una estimación que envejezca' },
+
   // Saldadas o justificadas en la entrega 4 (2026-08-01):
   // ⛔ RETIRADA en la ronda R7 (2026-08-12). La exención cubría el fichero ENTERO
   // para proteger las fechas de los hitos, y con ellas coló un contador de
@@ -45,7 +48,7 @@ const BLANCA = [
   // /historia ya no necesita ninguna exención: cualquier cifra a mano FALLA.
   { re: /\b(dos|two) (voces|voices)\b/i, motivo: 'constante estructural del gráfico: siempre son dos series (piensa / termina)' },
   { re: /\b(un aviso o dos|a warning or two)\b/i, motivo: 'modismo, no un recuento' },
-  { re: /\b(capa|layer) [12]\b/i, motivo: 'nombre de la capa de navegación, no una cifra medida' },
+  { re: /\b(capa|layer) [123]\b/i, motivo: 'nombre de la capa de navegación, no una cifra medida' },
   { re: /\b(de cada|out of every) (10|1\.000|1,000|diez|ten)\b/i, motivo: 'base fija de la proporción; el numerador sí sale del JSON' },
   { re: /token ≈|un token|one token/i, motivo: 'definición de la unidad (≈3-4 letras, ~500 por página): constante del mundo' },
   { re: /\b0?3:00\b/, motivo: 'hora del reloj a la que corre la rutina, no una medida' },
@@ -88,12 +91,14 @@ export function comprobarHardcode(base = process.cwd()) {
     const letras = limpio.match(reLetra)
 
     if (!digitos && !letras) continue
+
     const hallazgo = {
       fichero,
       linea,
       cifra: (digitos || []).concat(letras ? [letras[0]] : []).join(', '),
       evidencia: texto.slice(0, 100)
     }
+
     const deuda = enDeuda(fichero)
 
     if (deuda) deudas.push({ ...hallazgo, motivo: deuda.motivo })
@@ -108,6 +113,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   console.log(`check-hardcode · ${r.cadenas} cadenas de copy analizadas`)
   r.fallos.forEach(f => console.log(`  FALLO ${f.fichero}:${f.linea} → «${f.evidencia}» (cifra: ${f.cifra})`))
+
   if (process.argv.includes('--deudas')) {
     r.deudas.forEach(d => console.log(`  deuda ${d.fichero}:${d.linea} → «${d.evidencia}» (cifra: ${d.cifra})`))
   }

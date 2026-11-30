@@ -141,7 +141,7 @@ export default function HardwarePage() {
     })}
     <Grid size={12}><Card><CardContent>
       <Typography component='h2' variant='h5' className='mbe-3'>{es('Cuánto pueden procesar', 'Processing capacity')}</Typography>
-      <Typography className='mbe-3'>{es('El máximo práctico depende del modelo, la precisión, el contexto y la concurrencia. No hay un máximo universal medido. La RAM y la GPU de cada máquina comparten memoria; no se suman como reservas independientes ni como un único equipo.', 'Practical capacity depends on the model, precision, context and concurrency. No universal maximum has been measured. RAM and GPU on each machine share memory; they are not separate pools or a single combined machine.')}</Typography>
+      <Typography className='mbe-3'>{es('El máximo práctico depende del modelo —la mente de IA que corre en la máquina—, la precisión, el contexto y la concurrencia. No hay un máximo universal medido. La RAM y la GPU de cada máquina comparten memoria; no se suman como reservas independientes ni como un único equipo.', 'Practical capacity depends on the model —the AI mind running on the machine—, precision, context and concurrency. No universal maximum has been measured. RAM and GPU on each machine share memory; they are not separate pools or a single combined machine.')}</Typography>
       <Typography variant='body2' color='text.secondary' className='mbe-5'>
         {es('NVIDIA publica hasta', 'NVIDIA specifies up to')} {format(FP4_PFLOPS, 'PFLOP')} {es('con precisión FP4 y dispersión: es una cifra teórica, no velocidad de generación de texto ni una medición de este equipo.', 'at FP4 precision with sparsity: a theoretical figure, not text generation speed or a measurement of this machine.')}
       </Typography>

@@ -4,7 +4,7 @@
 > detrás, no entra aquí. Lo que se puede medir, lo mide `web/scripts/gate.mjs`; lo que
 > no, se revisa a mano en `CHECKLIST-RECIEN-LLEGADO.md`.
 
-Última revisión: **2026-11-30** (§5 ter, aviso de solo lectura; antes, 2026-11-22, arco «para quien decide»).
+Última revisión: **2026-11-30** (capa 3 de la flota: navegación a tres niveles y «modelo» glosado; antes, §5 ter, aviso de solo lectura).
 
 ---
 
@@ -38,6 +38,7 @@ reaparece «Delgado» — un apellido equivocado que llegué a publicar y que co
   | prompt | «instrucción» / *instruction* |
   | commit | «cambio guardado» / *saved change* |
   | router | «reparte» / *routes* |
+  | modelo | «una mente de IA» / *an AI mind* |
 
 - Añadir una palabra técnica nueva = añadirla a esa tabla **y** a `TECNICISMOS` en `check-copy.mjs`.
 
@@ -67,23 +68,33 @@ reaparece «Delgado» — un apellido equivocado que llegué a publicar y que co
 
 ## 4 · Navegación por capas — *ninguna capa puede ser una trampa*
 
-Regla general, aplicable también a capas futuras. Toda capa expone **cuatro cosas**:
+Regla general, aplicable a cualquier número de niveles (hoy hay tres). Toda capa expone **cuatro cosas**:
 
-1. **Dónde estoy** — migas de pan siempre visibles (`Flota (capa 1) › Clon patrimonio (capa 2)`),
-   con la capa superior **pulsable de verdad**, no solo una «✕».
+1. **Dónde estoy** — migas de pan siempre visibles, de tantos niveles como profundidad haya
+   (`Flota (capa 1) › Clon patrimonio (capa 2) › Su cerebro (capa 3)`), con **cada nivel superior
+   pulsable de verdad**, no solo una «✕».
 2. **De quién es esto** — distintivo de capa y dueño permanente (chip *sticky* con el color y
-   el icono del subclon). Ninguna cifra de la capa 2 se lee sin ese distintivo a la vista,
-   ni siquiera al hacer scroll dentro del panel.
+   el icono del subclon). Ninguna cifra de la capa 2 o 3 se lee sin ese distintivo a la vista,
+   ni siquiera al hacer scroll dentro del panel. En la capa 3 el nivel actual es una pieza
+   («su cerebro»), pero el dueño que se anuncia sigue siendo el clon.
 3. **Cómo subo** — Esc, la miga de pan, el botón «← volver» y el **gesto de atrás del navegador**
-   hacen todos lo mismo. El hash es historia real (`pushState`), no `replaceState`.
+   hacen todos lo mismo, y suben **UN nivel, no todos**: desde la capa 3 se vuelve a la 2, no a
+   la flota. El hash es historia real (`pushState`) y crece con la profundidad
+   (`#clon-patrimonio` → `#clon-patrimonio/cerebro`); los enlaces viejos de un nivel siguen
+   abriendo lo mismo. Solo se invita a bajar donde hay dato nuevo debajo: una invitación que
+   lleva a un callejón sin salida es otra forma de trampa.
 4. **Cómo me muevo en horizontal** — «← anterior / siguiente →» entre hermanos, con flechas de
-   teclado; el foco y las migas se actualizan y se anuncian con `aria-live`.
+   teclado; el salto conserva la profundidad (con la capa 3 abierta, cambia el clon, no la
+   pieza), y el foco y las migas se actualizan y se anuncian con `aria-live`.
 
 Y una quinta, de contexto: **la capa superior no queda muerta**. En escritorio y tablet la capa 2
 se abre como panel lateral con la capa 1 legible al lado; en móvil (< 834) a pantalla completa,
-pero con la miga arriba y el gesto de atrás cableado.
+pero con la miga arriba y el gesto de atrás cableado. La capa 3 vive dentro del mismo panel:
+misma ventana, un nivel más de visita, con una transición por debajo de 250 ms que se apaga
+entera con `prefers-reduced-motion`.
 
-Estado a 2026-08-01: **saldado** en la entrega 3. Las comprobaciones 9 y 10 del gate ya tumban el build.
+Estado a 2026-11-30: **saldado a tres niveles** en la entrega de la capa 3 de la flota (el saldo
+de la entrega 3, 2026-08-01, cubría dos). Las comprobaciones 9, 10 y 26 del gate tumban el build.
 
 ## 5 · Reglas de forma que ya son ley (nacidas de la entrega 1)
 

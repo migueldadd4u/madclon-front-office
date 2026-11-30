@@ -25,7 +25,8 @@ const TECNICISMOS = {
   commit: ['cambio guardado', 'saved change'],
   staged: ['preparado', 'ready to'],
   router: ['reparte', 'routes'],
-  pipeline: ['cadena de pasos', 'chain of steps']
+  pipeline: ['cadena de pasos', 'chain of steps'],
+  modelo: ['mente', 'mind']
 }
 
 // ── PROHIBIDAS ──────────────────────────────────────────────────────────────────
@@ -100,6 +101,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   console.log(`check-copy · ${r.cadenas} cadenas de copy analizadas`)
   r.fallos.forEach(f => console.log(`  FALLO [${f.regla}] ${f.fichero}:${f.linea} → «${f.evidencia}»`))
+
   if (process.argv.includes('--deudas')) {
     r.deudas.forEach(d => console.log(`  deuda [${d.regla}] ${d.fichero}:${d.linea} → «${d.evidencia}»`))
   }
