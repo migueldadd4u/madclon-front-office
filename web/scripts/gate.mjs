@@ -1068,31 +1068,40 @@ async function navegador() {
       )
 
       // La capa 3 ABIERTA también se audita — la misma lección que la capa 2:
-      // lo que no se abre, no se mide. Se baja por la primera invitación real
-      // (`data-capa3-abrir`), se audita con axe y se mide el desborde con el
-      // panel a su peor anchura; después Esc sube UN nivel y el de fuera cierra.
-      const abridorC3 = pg.locator('[data-capa3-abrir]').first()
+      // lo que no se abre, no se mide. Se baja por CADA invitación real
+      // (`data-capa3-abrir`) con un click de ratón de verdad: el 01/12/2026 las
+      // invitaciones que quedaban bajo el pliegue del drawer (cerebro, rutinas)
+      // eran inalcanzables a ≥834 px porque el paper fijo crecía más allá del
+      // viewport y el body tenía el scroll bloqueado — y el gate no lo vio por
+      // clicar solo la primera. La primera además se audita con axe y se mide
+      // el desborde con el panel a su peor anchura; tras cada una, Esc sube UN
+      // nivel y al final el de fuera cierra.
+      const abridoresC3 = pg.locator('[data-capa3-abrir]')
+      const totalAbridoresC3 = await abridoresC3.count()
 
-      if ((await abridorC3.count()) > 0) {
-        await abridorC3.click()
+      for (let i = 0; i < totalAbridoresC3; i++) {
+        await abridoresC3.nth(i).click()
         await pg.waitForTimeout(500)
-        await pg.evaluate(axeSrc)
-        pasadasAxe[modo.id] += 1
 
-        const r3 = await pg.evaluate(async () =>
-          axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
-        )
+        if (i === 0) {
+          await pg.evaluate(axeSrc)
+          pasadasAxe[modo.id] += 1
 
-        r3.violations.forEach(v =>
-          violaciones.push(
-            `capa3 @${w} ${variante}: ${v.id} (${v.impact || 'sin impacto'}) (${v.nodes.length})${resumirViolacionAxe(v)}`
+          const r3 = await pg.evaluate(async () =>
+            axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
           )
-        )
 
-        if (modo.referencia) {
-          const desborde3 = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+          r3.violations.forEach(v =>
+            violaciones.push(
+              `capa3 @${w} ${variante}: ${v.id} (${v.impact || 'sin impacto'}) (${v.nodes.length})${resumirViolacionAxe(v)}`
+            )
+          )
 
-          if (desborde3 > 1) overflow.push(`flota/capa3 @${w} +${desborde3}px (${variante})`)
+          if (modo.referencia) {
+            const desborde3 = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+
+            if (desborde3 > 1) overflow.push(`flota/capa3 @${w} +${desborde3}px (${variante})`)
+          }
         }
 
         await pg.keyboard.press('Escape')

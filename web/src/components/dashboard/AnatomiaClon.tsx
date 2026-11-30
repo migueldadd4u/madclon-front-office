@@ -319,7 +319,13 @@ const AnatomiaClon = ({
             // El umbral es 834 px (el del eje 3), no un breakpoint de MUI: por
             // debajo no cabe nada al lado y el drawer va a pantalla completa.
             inlineSize: estrecho ? '100%' : 'min(560px, 62vw)',
-            blockSize: estrecho ? '100%' : 'auto',
+
+            // Siempre al 100% del alto del viewport: con 'auto' el paper fijo
+            // crecía con el contenido más allá de la pantalla, MUI bloqueaba el
+            // scroll del body y lo que quedaba bajo el pliegue era inalcanzable
+            // por ratón (cazado en producción el 01/12/2026 a 1440 px).
+            blockSize: '100%',
+            overflowY: 'auto',
             boxShadow: 24,
             borderStartStartRadius: { xs: 0, md: 8 },
             borderEndStartRadius: { xs: 0, md: 8 }
