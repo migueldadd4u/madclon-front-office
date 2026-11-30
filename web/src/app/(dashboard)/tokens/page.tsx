@@ -21,6 +21,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 
 import DataGate from '@/components/dashboard/DataGate'
 import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import CountUp from '@/components/dashboard/CountUp'
+import AvisoSoloLectura from '@/components/dashboard/AvisoSoloLectura'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -67,6 +68,7 @@ const TokensPage = () => {
             <Typography color='text.secondary' className='max-is-3xl'>
               {t('tokens_intro_1')} {t('consumo_alcance')}
             </Typography>
+            <AvisoSoloLectura />
           </Grid>
 
           <Grid size={12}>

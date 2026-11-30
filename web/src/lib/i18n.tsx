@@ -524,6 +524,14 @@ const STR = {
     en: 'The fleet’s mechanic: if the others think without stumbling, it is because it spent the night tuning.'
   },
 
+  // ------------------------------------------------------------- solo lectura
+  // Las páginas sin controles propios avisan de que no hay nada que pulsar
+  // (CHECKLIST-RECIEN-LLEGADO.md, abierto desde el 01/08/2026).
+  solo_lectura_aviso: {
+    es: 'Esta página solo muestra; lo que se puede pulsar está en la Flota y en Preguntas.',
+    en: 'This page only shows; what you can press is in the Fleet and in FAQ.'
+  },
+
   // ------------------------------------------------------------- salud
   salud_titulo: { es: 'Salud del sistema', en: 'System health' },
   salud_intro: {

@@ -15,6 +15,7 @@ import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'rec
 import DataGate from '@/components/dashboard/DataGate'
 import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import AntesDespues from '@/components/dashboard/AntesDespues'
+import AvisoSoloLectura from '@/components/dashboard/AvisoSoloLectura'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -60,6 +61,7 @@ const EficienciaPage = () => {
                 {t('ef_soporte')}: {tokens.soporte}
               </Typography>
             )}
+            <AvisoSoloLectura />
           </Grid>
 
           <Grid size={12}>

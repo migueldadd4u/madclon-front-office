@@ -18,6 +18,7 @@ import DataGate from '@/components/dashboard/DataGate'
 import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import StatCard from '@/components/dashboard/StatCard'
 import CountUp from '@/components/dashboard/CountUp'
+import AvisoSoloLectura from '@/components/dashboard/AvisoSoloLectura'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -81,6 +82,7 @@ const ActividadPage = () => {
             <Typography variant='caption' color='text.secondary' className='mbs-2 block'>
               {t('act_medido').replace('{fecha}', fmtFecha(manifest.generado))}
             </Typography>
+            <AvisoSoloLectura />
           </Grid>
 
           <Grid size={{ xs: 12, sm: 6, lg: 3 }}>

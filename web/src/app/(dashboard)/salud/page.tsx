@@ -19,6 +19,7 @@ import DataGate from '@/components/dashboard/DataGate'
 import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import Latido from '@/components/dashboard/Latido'
 import PuntoVivo from '@/components/dashboard/PuntoVivo'
+import AvisoSoloLectura from '@/components/dashboard/AvisoSoloLectura'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -49,6 +50,7 @@ const SaludPage = () => {
             <Typography color='text.secondary' className='max-is-2xl'>
               {t('salud_intro')}
             </Typography>
+            <AvisoSoloLectura />
           </div>
           <div className='flex items-center gap-4 flex-wrap'>
             <Latido crons={overview.crons} generado={manifest.generado} />

@@ -4,7 +4,7 @@
 > detrás, no entra aquí. Lo que se puede medir, lo mide `web/scripts/gate.mjs`; lo que
 > no, se revisa a mano en `CHECKLIST-RECIEN-LLEGADO.md`.
 
-Última revisión: **2026-11-22** (arco «para quien decide»; antes, 2026-08-01, entregas 1-5 de la tanda v5).
+Última revisión: **2026-11-30** (§5 ter, aviso de solo lectura; antes, 2026-11-22, arco «para quien decide»).
 
 ---
 
@@ -114,6 +114,19 @@ duplicadas— y quien dirige una institución no se reconocía en él. Desde ese
 | **El texto vive en `exporter/casos.md`, no en React.** Añadir un cargo es añadir un bloque `caso-<clave>` y su clave en `cargos.orden`. | `check-contrato.mjs`, reglas `casos-en-codigo` y `casos-horneados-desfasados` |
 | **Cada caso tiene dirección propia** (`…/#caso-alcaldia`) y cada página del sistema lleva su bloque «Si diriges una institución». | `test-casos.mjs` |
 | **Una exención de `check-hardcode` por frase o por fichero no vuelve**: el guion sintético ya no vive en las raíces de copy. | `check-hardcode.test.mjs` |
+
+## 5 ter · Páginas de solo lectura — se avisa donde se lee (nacida del 30/11/2026)
+
+Salud, Tokens, Eficiencia y Actividad no tienen controles propios: se miran y ya. El
+checklist del recién llegado lo tenía anotado como deuda desde el 01/08/2026 («un
+recién llegado puede quedarse esperando a que algo pase»). Desde el 30/11/2026:
+
+| Regla | Cómo se comprueba |
+|---|---|
+| Toda página sin controles propios lleva bajo la entradilla el aviso «Esta página solo muestra…» (`AvisoSoloLectura`: icono `ri-information-line`, texto `caption` sin animación ni estado). | revisión manual + checklist del recién llegado |
+| El aviso dice dónde está lo que sí se puede pulsar (la Flota y Preguntas) y nada más: no promete ni vende. | `check-copy.mjs` |
+| **Una página que gana un control propio pierde el aviso** en el mismo commit (aviso y control no conviven). | checklist del recién llegado |
+| Historia NO lo lleva por decisión revisada: ya responde «qué puedo hacer» con su enlace «Qué es un reto →». | checklist del recién llegado |
 
 ## 6 · Cómo se publica
 

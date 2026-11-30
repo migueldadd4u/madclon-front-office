@@ -26,10 +26,10 @@ marca la página con `aria-current="page"` en ES y EN.
 |---|---|---|---|---|---|
 | Inicio | ✅ «Todo lo que te llega, convertido en un siguiente paso claro» | ✅ «El clon de Miguel Ángel Domínguez (MAD)» con foto rotulada como generada con IA | ✅ tres gestos al principio (caso, retos, privacidad) | ✅ pie con versión de los datos | ✅ menú |
 | La flota | ✅ «La flota: 7 clones, 7 oficios» | ✅ «El Clon de MAD…» | ✅ «Pulsa cualquier tarjeta» | ✅ «trabajo 30 d» por clon | ✅ menú |
-| Salud | ✅ «Salud del sistema» | ✅ pie de marca | ⚠️ solo lectura y no lo dice | ✅ «última señal de vida · hace 20 h» y hora por acceso | ✅ menú |
-| Tokens | ✅ «¿Cuánto trabaja y quién lo hace?» | ✅ pie de marca | ⚠️ solo lectura y no lo dice | ⚠️ medido/estimado separado, pero el valor en euros se lee mal (ver abajo) | ✅ menú |
-| Eficiencia | ✅ «¿Está mejorando el clon?» | ✅ pie de marca | ⚠️ solo lectura y no lo dice | ❌ la entradilla dice que la fecha de la línea base «no viene en los datos» y el comparador la da (26/07). Arreglado en la rama `cc/loop-frontales-20261125` (E-01), sin publicar | ✅ menú |
-| Actividad | ✅ «¿Qué espera de MAD ahora mismo?» | ✅ MAD en el título | ⚠️ solo lectura y no lo dice | ✅ «medido el 27 nov, 03:44 · se regenera solo cada noche» | ✅ menú |
+| Salud | ✅ «Salud del sistema» | ✅ pie de marca | ✅ aviso «Esta página solo muestra…» (30/11) | ✅ «última señal de vida · hace 20 h» y hora por acceso | ✅ menú |
+| Tokens | ✅ «¿Cuánto trabaja y quién lo hace?» | ✅ pie de marca | ✅ aviso «Esta página solo muestra…» (30/11) | ⚠️→✅ medido/estimado separado; el valor en euros se leía «~ 478,325 €» — arreglado en main (rama `cc/loop-frontales-20261129`, enteros con separador del idioma), pendiente de verificar en producción | ✅ menú |
+| Eficiencia | ✅ «¿Está mejorando el clon?» | ✅ pie de marca | ✅ aviso «Esta página solo muestra…» (30/11) | ❌→✅ la entradilla decía que la fecha de la línea base «no viene en los datos» y el comparador la daba (26/07). Arreglado en main (E-01, rama `cc/loop-frontales-20261125`, una sola fecha compartida), pendiente de verificar en producción | ✅ menú |
+| Actividad | ✅ «¿Qué espera de MAD ahora mismo?» | ✅ MAD en el título | ✅ aviso «Esta página solo muestra…» (30/11) | ✅ «medido el 27 nov, 03:44 · se regenera solo cada noche» | ✅ menú |
 | Historia | ✅ «La historia del clon» | ✅ pie de marca | ✅ «Qué es un reto →» | ✅ cada hito con su fecha | ✅ menú |
 | Preguntas | ✅ «Preguntas que la gente hace» | ✅ nombre completo en la primera respuesta | ✅ acordeones, el primero abierto | ✅ cifras vivas | ✅ menú |
 | Retos | ✅ «Un reto es algo que se empieza para terminarlo» | ✅ «su dueño ha decidido enseñar» | ✅ enlaces de cada reto | ✅ «Dato del 27 de noviembre de 2026» y quién calcula el avance | ✅ menú |
@@ -39,14 +39,16 @@ marca la página con `aria-current="page"` en ES y EN.
 
 - **Hardware se contradecía:** «Disco no disponible 95,8 %» y «Disco no disponible 887,5 GiB». Ahora
   dice «Disco ocupado», con la misma nota al pie (total menos disponible, incluye reservas del
-  sistema). Rama `cc/loop-frontales-20261127`, sin publicar.
+  sistema). Rama `cc/loop-frontales-20261127`, **fusionada a main el 30/11** (pendiente de publicar).
 - **Tokens, el valor en euros:** «~ 478,325 €» son unos 478 €, pero en inglés (y para muchos ojos
-  en español) se lee como 478 mil. Pendiente: redondear a euros enteros y formatear con el idioma.
+  en español) se lee como 478 mil. **Hecho el 29/11** (rama `cc/loop-frontales-20261129`, euros
+  enteros con el separador del idioma), **fusionada a main el 30/11** (pendiente de publicar).
 - **Tokens, dos escalas sin puente:** «159 M» de 30 días junto a «Mayor registro disponible de
-  30 días: 18202 M tokens». Falta decir por qué difieren tanto.
-- **Eficiencia:** E-01 sigue en producción hasta que se publique su rama.
-- **Solo lectura:** Salud, Tokens, Eficiencia y Actividad siguen sin decir que no hay nada que pulsar
-  (abierto desde el 01/08).
+  30 días: 18202 M tokens». Falta decir por qué difieren tanto. **Sigue abierto.**
+- **Eficiencia:** E-01 **fusionado a main el 30/11** (rama `cc/loop-frontales-20261125`, una sola
+  fecha de línea base compartida por entradilla y comparador; pendiente de publicar).
+- **Solo lectura:** Salud, Tokens, Eficiencia y Actividad ya dicen que no hay nada que pulsar
+  (**cerrado el 30/11**, entrega «aviso de solo lectura» de kimi-v5, regla §5 ter).
 
 ## Lo que encontró la pasada del 01/08/2026 (y se arregló el mismo día)
 
@@ -60,8 +62,6 @@ marca la página con `aria-current="page"` en ES y EN.
 
 ## Lo que queda abierto (no es fallo, es honestidad)
 
-- Cuatro de las diez páginas (Salud, Tokens, Eficiencia, Actividad; el 01/08 eran cinco de ocho) son de **solo lectura** y no lo advierten. No engaña a nadie, pero un
-  recién llegado puede quedarse esperando a que algo pase. Candidato a la próxima tanda: una línea
-  discreta del tipo «esta página solo muestra; lo que se puede pulsar está en la Flota».
+- ~~Cuatro de las diez páginas (Salud, Tokens, Eficiencia, Actividad; el 01/08 eran cinco de ocho) son de **solo lectura** y no lo advierten.~~ **Cerrado el 30/11/2026** con la entrega «aviso de solo lectura» (kimi-v5): las cuatro páginas llevan bajo la entradilla la línea discreta «Esta página solo muestra; lo que se puede pulsar está en la Flota y en Preguntas» (`AvisoSoloLectura`, bilingüe ES/EN, regla §5 ter de REGLAS-COPY.md). Hash real en MEJORAS.md.
 - La pregunta 4 se cumple **en la página**, pero no siempre **junto a cada cifra**: hay cifras cuya
   fecha vive en la cabecera o en el pie, no en su propio `title`.
