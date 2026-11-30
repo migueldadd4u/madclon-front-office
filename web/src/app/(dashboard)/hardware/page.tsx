@@ -87,8 +87,8 @@ export default function HardwarePage() {
       const status = busy ? es('Cargando muestra', 'Loading sample') : !valid ? es('Sin muestra disponible', 'No sample available') : stale ? es('Muestra antigua', 'Old sample') : partial ? es('Muestra parcial', 'Partial sample') : es('Muestra publicada', 'Published sample')
       const ramUsed = sample?.ram_total_bytes != null && sample.ram_available_bytes != null ? sample.ram_total_bytes - sample.ram_available_bytes : null
       const ramPercent = ramUsed !== null && sample?.ram_total_bytes ? 100 * ramUsed / sample.ram_total_bytes : null
-      const diskUnavailable = sample?.disk_total_bytes != null && sample.disk_available_bytes != null ? sample.disk_total_bytes - sample.disk_available_bytes : null
-      const diskPercent = diskUnavailable !== null && sample?.disk_total_bytes ? 100 * diskUnavailable / sample.disk_total_bytes : null
+      const diskInUse = sample?.disk_total_bytes != null && sample.disk_available_bytes != null ? sample.disk_total_bytes - sample.disk_available_bytes : null
+      const diskPercent = diskInUse !== null && sample?.disk_total_bytes ? 100 * diskInUse / sample.disk_total_bytes : null
 
       return <Grid key={machine.id} size={{ xs: 12, lg: 6 }}>
         <Card sx={{ height: '100%', borderTop: '3px solid', borderColor: 'primary.main' }}><CardContent>
@@ -109,10 +109,10 @@ export default function HardwarePage() {
             <Gauge label={es('CPU utilizada', 'CPU usage')} value={sample?.cpu_percent ?? null} missing={missing} locale={locale} />
             <Gauge label={es('GPU utilizada', 'GPU usage')} value={sample?.gpu_percent ?? null} missing={missing} locale={locale} />
             <Gauge label={es('RAM usada estimada', 'Estimated RAM used')} value={ramPercent} missing={missing} locale={locale} />
-            <Gauge label={es('Disco no disponible', 'Disk unavailable')} value={diskPercent} missing={missing} locale={locale} />
+            <Gauge label={es('Disco ocupado', 'Disk in use')} value={diskPercent} missing={missing} locale={locale} />
           </Box>
           <Facts rows={[
-            [es('Disco no disponible', 'Disk unavailable'), gib(diskUnavailable)],
+            [es('Disco ocupado', 'Disk in use'), gib(diskInUse)],
             [es('Disco disponible', 'Disk available'), gib(sample?.disk_available_bytes)],
             [es('Disco raíz total', 'Root disk total'), gib(sample?.disk_total_bytes)],
             [es('RAM usada estimada', 'Estimated used RAM'), gib(ramUsed)],
@@ -156,6 +156,6 @@ export default function HardwarePage() {
       ]} />
       <Typography variant='body2' color='text.secondary' className='mbs-4'>{es('Fuente: registro corregido de puesta en marcha. Ensayos separados bajo esas condiciones; no son una medición actual, una suma de equipos ni una prueba de concurrencia máxima.', 'Source: corrected commissioning record. Separate tests under those conditions; not current measurements, a combined-machine total or a maximum-concurrency test.')}</Typography>
     </CardContent></Card></Grid>
-    <Grid size={12}><Typography variant='body2' color='text.secondary'>{es('CPU: muestra breve. RAM disponible: estimación del sistema operativo; GPU y RAM comparten memoria. Disco no disponible = total menos disponible, e incluye reservas del sistema: no equivale solo a archivos ocupados. Solo se mide el disco raíz, sin discos externos. No disponible en una cifra significa que la fuente no ofrece el dato o que la lectura falló; nunca se sustituye por cero. Funciones generales, no una lista de trabajos en curso. Solo se publican agregados.', 'CPU: short sample. Available RAM: OS estimate; GPU and RAM share memory. Unavailable disk = total minus available and includes system reservations, not just stored files. Only the root disk is measured, without external drives. An unavailable value means the source does not provide it or the reading failed; it is never replaced with zero. General roles, not a list of current jobs. Only aggregates are published.')}</Typography></Grid>
+    <Grid size={12}><Typography variant='body2' color='text.secondary'>{es('CPU: muestra breve. RAM disponible: estimación del sistema operativo; GPU y RAM comparten memoria. Disco ocupado = total menos disponible, e incluye reservas del sistema: no equivale solo a archivos guardados. Solo se mide el disco raíz, sin discos externos. No disponible en una cifra significa que la fuente no ofrece el dato o que la lectura falló; nunca se sustituye por cero. Funciones generales, no una lista de trabajos en curso. Solo se publican agregados.', 'CPU: short sample. Available RAM: OS estimate; GPU and RAM share memory. Disk in use = total minus available and includes system reservations, not just stored files. Only the root disk is measured, without external drives. An unavailable value means the source does not provide it or the reading failed; it is never replaced with zero. General roles, not a list of current jobs. Only aggregates are published.')}</Typography></Grid>
   </Grid>
 }
