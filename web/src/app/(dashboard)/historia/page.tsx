@@ -1,5 +1,11 @@
 'use client'
 
+// React Imports
+import { useEffect, useRef, useState } from 'react'
+
+// Third-party Imports
+import classnames from 'classnames'
+
 // MUI Imports
 import Grid from '@mui/material/Grid'
 import Card from '@mui/material/Card'
@@ -94,8 +100,44 @@ const Capitulo = ({
   dot: Color
   ultimo: boolean
   destacado?: boolean
-}) => (
-  <TimelineItem>
+}) => {
+  // Revelado al hacer scroll (guía scroll-entry-exit-effects): donde el
+  // navegador tiene scroll-driven animations lo hace el CSS solo (.fo-hito-revela);
+  // donde no, este IntersectionObserver es el fallback que la propia guía da —
+  // arma .fo-hito-io (sin JS no hay estado oculto: la línea se ve entera) y
+  // .fo-hito-visto al entrar. Con prefers-reduced-motion no se arma nada.
+  const ref = useRef<HTMLElement | null>(null)
+  const [clases, setClases] = useState('')
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)')) return
+
+    setClases('fo-hito-io')
+
+    const el = ref.current
+
+    if (!el) return
+
+    const io = new IntersectionObserver(
+      entradas => {
+        for (const entrada of entradas) {
+          if (entrada.isIntersecting) {
+            setClases('fo-hito-io fo-hito-visto')
+            io.disconnect()
+          }
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' }
+    )
+
+    io.observe(el)
+
+    return () => io.disconnect()
+  }, [])
+
+  return (
+  <TimelineItem ref={ref} className={classnames('fo-hito-revela', clases)}>
     <TimelineOppositeContent
       sx={{ flex: { xs: 0.25, sm: 0.2 }, m: 'auto 0' }}
       color='text.secondary'
@@ -119,7 +161,8 @@ const Capitulo = ({
       </Typography>
     </TimelineContent>
   </TimelineItem>
-)
+  )
+}
 
 /** Texto del capítulo vivo: solo cifras de los JSON, cero literales. */
 const textoDeHoy = (data: PanelData, t: (k: StrKey) => string) =>
@@ -233,7 +276,11 @@ const HistoriaPage = () => {
             )}
 
             <Grid size={12}>
-              <Card>
+              {/* overflow: visible a propósito — Paper lleva overflow: hidden y eso
+                  la convierte en scrollport: animation-timeline: view() mediría la
+                  entrada respecto a la tarjeta (que no se desplaza) y todos los
+                  capítulos nacerían «ya entrados», sin revelado. */}
+              <Card sx={{ overflow: 'visible' }}>
                 <CardContent className='flex flex-col gap-3'>
                   {hitos.length === 0 ? (
                     <Typography color='text.secondary' role='status'>

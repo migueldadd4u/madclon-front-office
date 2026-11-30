@@ -245,6 +245,54 @@ code {
   border-radius: 8px;
 }
 
+/* La línea de tiempo de Historia se revela sola al entrar en pantalla.
+   Guía scroll-entry-exit-effects (Modern Web Guidance): efecto decorativo de
+   ENTRADA — el capítulo aparece al entrar en el scrollport y se queda; nada se
+   esconde al salir. Opt-in: solo si la persona no pide movimiento reducido.
+   1) Donde hay scroll-driven animations (Baseline «newly»), CSS puro con la
+      doble detección que exige la guía — funciona hasta sin JavaScript.
+   2) Sin soporte, el fallback de la propia guía: IntersectionObserver en
+      Capitulo, que añade .fo-hito-io (recién entonces existe el estado oculto:
+      sin JS la línea se ve entera) y .fo-hito-visto al entrar. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Solo translate, NUNCA opacity: el revelado ligado al scroll puede quedar
+       «aparcado» a medias, y un texto al 40 % de opacidad no llega a 4.5:1 —
+       lo midió axe (check 5 del gate) en la fecha de los capítulos. Con el
+       desplazamiento solo, el contraste es pleno durante todo el recorrido. */
+    @keyframes fo-hito-entra {
+      from {
+        translate: 0 24px;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+    .fo-hito-revela {
+      animation: fo-hito-entra auto ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  @supports (not ((animation-timeline: view()) and (animation-range: entry))) {
+    .fo-hito-io {
+      translate: 0 24px;
+      transition: translate 0.55s ease-out;
+    }
+    .fo-hito-io.fo-hito-visto {
+      translate: 0 0;
+    }
+  }
+}
+/* En papel ningún capítulo puede salir desplazado. */
+@media print {
+  .fo-hito-revela,
+  .fo-hito-io {
+    animation: none;
+    translate: none;
+  }
+}
+
 /* Pista «desliza» de la franja 24 h — flecha que empuja hasta el primer scroll */
 @keyframes fo-desliza-x {
   0%,
