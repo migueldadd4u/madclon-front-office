@@ -1,11 +1,12 @@
 'use client'
 
 // React Imports
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 // MUI Imports
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import Drawer from '@mui/material/Drawer'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
@@ -18,6 +19,8 @@ import CountUp from '@/components/dashboard/CountUp'
 import BarraEntra from '@/components/dashboard/BarraEntra'
 import PuntoVivo from '@/components/dashboard/PuntoVivo'
 import MigaDeCapas from '@/components/dashboard/MigaDeCapas'
+import CapaTresClon, { NOMBRE_PIEZA, TITULO_PIEZA } from '@/components/dashboard/CapaTresClon'
+import type { PiezaCapa3 } from '@/components/dashboard/CapaTresClon'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -39,9 +42,14 @@ import { OFICIOS_BUILD, CONEXIONES_BUILD } from '@/lib/copia-publica'
 // (a pantalla completa por debajo de 834 px, donde no cabe otra cosa), con migas
 // de pan pulsables, distintivo de dueño pegado arriba al hacer scroll, salto
 // lateral entre clones y el gesto de atrás del navegador cableado.
-// Accesibilidad: foco atrapado, Esc y clic fuera cierran, el foco vuelve a la
-// tarjeta al cerrar, aria-labelledby con el nombre del clon, y transición
-// desactivada con prefers-reduced-motion.
+// Tres piezas con dato nuevo debajo (cerebro, conexiones y rutinas) invitan a
+// bajar a la CAPA 3 dentro del mismo drawer (CapaTresClon): «atrás» sube UN
+// nivel, las migas crecen a tres niveles y el salto lateral ←→ conserva la
+// pieza. Puertas y peso no llevan invitación: no hay dato nuevo debajo.
+// Accesibilidad: foco atrapado, Esc y clic fuera suben un nivel (o cierran en
+// la capa 2), el foco vuelve a la tarjeta al cerrar y al botón que abrió la
+// pieza al subir de la capa 3, aria-labelledby con el nombre del clon (o el
+// titular de la pieza), y transición desactivada con prefers-reduced-motion.
 
 type Color = 'primary' | 'success' | 'warning' | 'error' | 'info' | 'secondary'
 
@@ -73,6 +81,11 @@ type Props = {
   color: Color
   open: boolean
   onClose: () => void
+
+  /** Capa 3: la pieza abierta, si la hay, y cómo bajar y subir de nivel. */
+  pieza?: PiezaCapa3 | null
+  onAbrirPieza?: (pieza: PiezaCapa3) => void
+  onSubirNivel?: () => void
 
   /** Salto lateral entre clones hermanos, sin volver a la capa 1. */
   onAnterior?: () => void
@@ -131,12 +144,34 @@ const PuntoRojo = ({ size = 9 }: { size?: number }) => (
   />
 )
 
-const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, onSiguiente, posicion }: Props) => {
+const AnatomiaClon = ({
+  clon,
+  datos,
+  icono,
+  color,
+  open,
+  onClose,
+  pieza,
+  onAbrirPieza,
+  onSubirNivel,
+  onAnterior,
+  onSiguiente,
+  posicion
+}: Props) => {
   const { lang, t } = useLang()
   const theme = useTheme()
   const estrecho = useMediaQuery('(max-width: 833px)')
   const [ahora, setAhora] = useState(() => Date.now())
   const [reduced, setReduced] = useState(false)
+
+  // La capa 3 solo existe si la página sabe bajar y subir de nivel.
+  const piezaActiva = pieza && onSubirNivel ? pieza : null
+
+  // Botones que abren cada pieza (para devolverles el foco al subir) y título
+  // de la capa 3 (para recibirlo al bajar).
+  const abridores = useRef<Partial<Record<PiezaCapa3, HTMLButtonElement | null>>>({})
+  const tituloC3 = useRef<HTMLHeadingElement | null>(null)
+  const piezaPrevia = useRef<PiezaCapa3 | null>(null)
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -145,7 +180,22 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
     return () => clearInterval(id)
   }, [])
 
-  // Flechas ← → para moverse entre clones sin salir de la capa 2.
+  // Foco de la capa 3: al bajar, al título de la pieza (tabIndex -1, solo
+  // programático); al subir, de vuelta al botón que la abrió. Si ese botón no
+  // existe (deep-link a una pieza sin invitación, p. ej. conexiones vacías),
+  // el foco se queda donde estaba: las migas siguen montadas y operativas.
+  useEffect(() => {
+    if (piezaActiva && piezaActiva !== piezaPrevia.current) {
+      tituloC3.current?.focus()
+    } else if (!piezaActiva && piezaPrevia.current) {
+      abridores.current[piezaPrevia.current]?.focus()
+    }
+
+    piezaPrevia.current = piezaActiva
+  }, [piezaActiva])
+
+  // Flechas ← → para moverse entre clones sin salir de la capa. Con la capa 3
+  // abierta el salto conserva la pieza (lo resuelve la página en `saltar`).
   // Nunca actúa dentro de un campo de texto ni con modificadores.
   useEffect(() => {
     if (!open || !onAnterior || !onSiguiente) return
@@ -226,15 +276,38 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
   const tituloId = `anat-titulo-${clon.perfil}`
   const nombreVisible = clon.perfil.charAt(0).toUpperCase() + clon.perfil.slice(1)
 
+  // La invitación a bajar a la capa 3: un botón de verdad (≥44 px, foco visible,
+  // data-capa3-abrir para el gate), no un texto que parece enlace. Solo en las
+  // tres piezas con dato nuevo debajo; puertas y peso no llevan a ningún sitio.
+  const invitacion = (p: PiezaCapa3) =>
+    onAbrirPieza ? (
+      <div className='mbs-1'>
+        <Button
+          size='small'
+          variant='text'
+          data-capa3-abrir={p}
+          ref={(el: HTMLButtonElement | null) => {
+            abridores.current[p] = el
+          }}
+          onClick={() => onAbrirPieza(p)}
+          aria-label={`${t('anat_profundizar_aria').replace('{pieza}', t(NOMBRE_PIEZA[p]))} — ${nombreVisible}`}
+          endIcon={<i className='ri-arrow-right-line' aria-hidden />}
+          sx={{ minBlockSize: 44, paddingInline: 2, color: 'text.primary', '& i': { color: 'primary.light' } }}
+        >
+          {t('anat_profundizar')}
+        </Button>
+      </div>
+    ) : null
+
   return (
     <Drawer
       open={open}
-      onClose={onClose}
+      onClose={piezaActiva && onSubirNivel ? onSubirNivel : onClose}
       anchor={estrecho ? 'bottom' : 'right'}
       transitionDuration={reduced ? 0 : 225}
 
       // Sin velo oscuro a propósito: la capa 1 sigue siendo contexto legible,
-      // no un fondo apagado. El clic fuera cierra igual.
+      // no un fondo apagado. El clic fuera sube un nivel (o cierra) igual.
       sx={{ '& .MuiBackdrop-root.MuiBackdrop-root': { backgroundColor: 'transparent' } }}
       slotProps={{
         paper: {
@@ -244,7 +317,7 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
           'aria-labelledby': tituloId,
           sx: {
             // El umbral es 834 px (el del eje 3), no un breakpoint de MUI: por
-            // debajo no cabe nada al lado y la capa 2 va a pantalla completa.
+            // debajo no cabe nada al lado y el drawer va a pantalla completa.
             inlineSize: estrecho ? '100%' : 'min(560px, 62vw)',
             blockSize: estrecho ? '100%' : 'auto',
             boxShadow: 24,
@@ -254,17 +327,49 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
         }
       }}
     >
-      {/* 1-2-4 de la regla de capas: dónde estoy, de quién es, cómo me muevo */}
+      {/* 1-2-4 de la regla de capas: dónde estoy, de quién es, cómo me muevo.
+          Con la capa 3 abierta las migas crecen un nivel y «volver» sube UNO. */}
       <MigaDeCapas
-        superior={t('capa_flota')}
-        actual={nombreVisible}
+        niveles={
+          piezaActiva && onSubirNivel
+            ? [
+                { nombre: t('capa_flota'), capa: t('capa_1'), alSubir: onClose },
+                { nombre: nombreVisible, capa: t('capa_2'), alSubir: onSubirNivel },
+                { nombre: t(TITULO_PIEZA[piezaActiva]), capa: t('capa_3') }
+              ]
+            : [
+                { nombre: t('capa_flota'), capa: t('capa_1'), alSubir: onClose },
+                { nombre: nombreVisible, capa: t('capa_2') }
+              ]
+        }
+        dueno={nombreVisible}
         icono={icono}
         color={color}
-        alSubir={onClose}
+        alSubir={piezaActiva && onSubirNivel ? onSubirNivel : onClose}
         alAnterior={onAnterior}
         alSiguiente={onSiguiente}
         posicion={posicion}
       />
+
+      {piezaActiva ? (
+
+        /* ——— CAPA 3: lo que hay debajo de la pieza ——— */
+        <div key={piezaActiva} data-capa='3' className='fo-capa3-entra flex flex-col gap-4 plb-5 pli-5 sm:pli-6'>
+          <Typography
+            variant='h5'
+            component='h3'
+            id={tituloId}
+            tabIndex={-1}
+            ref={tituloC3}
+            sx={{ outline: 'none' }}
+          >
+            {t(TITULO_PIEZA[piezaActiva])}
+          </Typography>
+          <CapaTresClon pieza={piezaActiva} clon={clon} datos={datos} color={color} ahora={ahora} />
+        </div>
+      ) : (
+
+      /* ——— CAPA 2: la anatomía entera ——— */
       <div className='flex flex-col gap-5 plb-5 pli-5 sm:pli-6'>
         {/* cabecera: nombre, oficio y misión */}
         <div className='flex items-start gap-3'>
@@ -332,6 +437,8 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
               {reemplaza(t('anat_sin_conexiones'), 'canales', clon.canales.join(', '))}
             </Typography>
           )}
+          {/* solo si hay conexiones que mirar debajo: la invitación nunca miente */}
+          {conexiones.length > 0 && invitacion('conexiones')}
         </Seccion>
 
         <Divider />
@@ -358,6 +465,7 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
               )
             })}
           </ul>
+          {invitacion('rutinas')}
         </Seccion>
 
         <Divider />
@@ -379,6 +487,7 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
                 : t('anat_cerebro_ausente')}
             </Typography>
           </div>
+          {invitacion('cerebro')}
         </Seccion>
 
         <Divider />
@@ -522,6 +631,7 @@ const AnatomiaClon = ({ clon, datos, icono, color, open, onClose, onAnterior, on
           </>
         )}
       </div>
+      )}
     </Drawer>
   )
 }

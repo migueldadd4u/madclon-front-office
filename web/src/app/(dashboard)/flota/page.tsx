@@ -1,7 +1,7 @@
 'use client'
 
 // React Imports
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // MUI Imports
 import Grid from '@mui/material/Grid'
@@ -19,6 +19,8 @@ import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import CountUp from '@/components/dashboard/CountUp'
 import BarraEntra from '@/components/dashboard/BarraEntra'
 import AnatomiaClon, { COLORES_CLON as COLORES, ICONOS_CLON as ICONOS } from '@/components/dashboard/AnatomiaClon'
+import { NOMBRE_PIEZA } from '@/components/dashboard/CapaTresClon'
+import type { PiezaCapa3 } from '@/components/dashboard/CapaTresClon'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -27,24 +29,48 @@ import { useLang } from '@/lib/i18n'
 import { fmtCorto } from '@/lib/data'
 import { OFICIOS_BUILD } from '@/lib/copia-publica'
 
+// Deep-link compartible, en dos niveles:
+//   #clon-<perfil>          → la anatomía (capa 2)
+//   #clon-<perfil>/<pieza>  → una pieza de la anatomía (capa 3)
+// Los enlaces viejos (#clon-<perfil>) siguen abriendo la capa 2: la parte de la
+// pieza es opcional en la regex y nunca rompe el formato anterior.
+const RE_HASH = /^#clon-([a-z]+)(?:\/(cerebro|conexiones|rutinas))?$/
+
 const FlotaPage = () => {
   const { t, lang } = useLang()
   const [perfilAbierto, setPerfilAbierto] = useState<string | null>(null)
+  const [piezaAbierta, setPiezaAbierta] = useState<PiezaCapa3 | null>(null)
   const [anuncio, setAnuncio] = useState('')
 
-  // Deep-link compartible: #clon-<perfil> abre la anatomía directamente.
-  // El hash es HISTORIA REAL (pushState al abrir): así el gesto de atrás del
-  // navegador cierra la capa 2 y devuelve a la Flota en vez de sacarte de la web.
+  // Cuántas entradas del historial empujó ESTA sesión (0, 1 = capa 2, 2 = capa
+  // 3). Es la única forma de no sacar a nadie de la web al subir niveles: si se
+  // llegó por deep-link, las entradas de detrás no son nuestras y se sube con
+  // replaceState en vez de con history.back().
+  const empujadas = useRef(0)
+
+  // El hash es HISTORIA REAL (pushState al abrir cada nivel): así el gesto de
+  // atrás del navegador sube UN nivel (3→2, 2→1) en vez de sacarte de la web.
   // Los saltos laterales entre clones, en cambio, van con replaceState: son un
-  // movimiento DENTRO de la misma capa, y «atrás» debe seguir subiendo a la capa 1.
+  // movimiento DENTRO de la misma capa, y «atrás» debe seguir subiendo niveles.
   useEffect(() => {
     const desdeHash = () => {
-      const m = /^#clon-([a-z]+)$/.exec(window.location.hash)
+      const m = RE_HASH.exec(window.location.hash)
 
       setPerfilAbierto(m ? m[1] : null)
+      setPiezaAbierta(m && m[2] ? (m[2] as PiezaCapa3) : null)
+
+      // atrás/adelante sí camina por entradas nuestras: las que quedan vivas a
+      // este nivel son las que empujamos al bajar
+      empujadas.current = m ? (m[2] ? 2 : 1) : 0
     }
 
-    desdeHash()
+    // Primera carga: se abre lo que pida el hash, pero empujadas se queda en 0
+    // a propósito (un deep-link no creó las entradas que tiene detrás).
+    const m0 = RE_HASH.exec(window.location.hash)
+
+    setPerfilAbierto(m0 ? m0[1] : null)
+    setPiezaAbierta(m0 && m0[2] ? (m0[2] as PiezaCapa3) : null)
+
     window.addEventListener('hashchange', desdeHash)
 
     return () => window.removeEventListener('hashchange', desdeHash)
@@ -52,16 +78,40 @@ const FlotaPage = () => {
 
   const abrir = (perfil: string) => {
     setPerfilAbierto(perfil)
+    setPiezaAbierta(null)
     window.history.pushState(null, '', `#clon-${perfil}`)
+    empujadas.current = 1
   }
 
-  // Subir a la capa 1. Si la capa 2 la abrió esta sesión, se sube por el historial
-  // para que «atrás» y este botón sean literalmente lo mismo; si se llegó por
-  // deep-link (no hay nada detrás), se limpia el hash sin dejar rastro.
+  // Bajar a la capa 3: mismo drawer, un nivel más de hash e historia real.
+  const abrirPieza = (pieza: PiezaCapa3) => {
+    if (!perfilAbierto) return
+    setPiezaAbierta(pieza)
+    window.history.pushState(null, '', `#clon-${perfilAbierto}/${pieza}`)
+    empujadas.current = 2
+  }
+
+  // Subir de la capa 3 a la 2 (UN nivel, no todos). Por el historial si la
+  // entrada es nuestra — así «atrás» y este botón son literalmente lo mismo —;
+  // con replaceState si se llegó por deep-link, para no sacar a nadie de la web.
+  const subirNivel = () => {
+    setPiezaAbierta(null)
+    if (!/\/(cerebro|conexiones|rutinas)$/.test(window.location.hash)) return
+
+    if (empujadas.current >= 2) window.history.back()
+    else window.history.replaceState(null, '', `#clon-${perfilAbierto}`)
+  }
+
+  // Subir a la capa 1 desde donde sea. Si las capas las abrió esta sesión, se
+  // sube por el historial; si se llegó por deep-link (no hay nada nuestro
+  // detrás), se limpia el hash sin dejar rastro.
   const cerrar = () => {
     setPerfilAbierto(null)
+    setPiezaAbierta(null)
     setAnuncio('')
-    if (window.location.hash.startsWith('#clon-')) window.history.back()
+    if (!window.location.hash.startsWith('#clon-')) return
+
+    if (empujadas.current > 0) window.history.go(-empujadas.current)
     else window.history.replaceState(null, '', window.location.pathname + window.location.search)
   }
 
@@ -77,19 +127,26 @@ const FlotaPage = () => {
       // ocho, el titular cambia solo esa noche.
       const cifra = (texto: string) => texto.replaceAll('{n}', String(clones.clones.length))
 
-      // Movimiento lateral DENTRO de la capa 2: cambia de clon sin volver a la capa 1.
-      // Va con replaceState a propósito (ver arriba) y se anuncia con aria-live.
+      // Movimiento lateral DENTRO de la misma capa: cambia de clon sin volver a
+      // la capa 1 y CONSERVA la pieza si la capa 3 está abierta. Va con
+      // replaceState a propósito (ver arriba) y se anuncia con aria-live.
       const saltar = (paso: number) => {
         const n = clones.clones.length
         const destino = clones.clones[(iSel + paso + n) % n]
         const nombre = destino.perfil.charAt(0).toUpperCase() + destino.perfil.slice(1)
 
         setPerfilAbierto(destino.perfil)
-        window.history.replaceState(null, '', `#clon-${destino.perfil}`)
+        window.history.replaceState(null, '', `#clon-${destino.perfil}${piezaAbierta ? `/${piezaAbierta}` : ''}`)
+
+        const pos = t('capa_posicion').replace('{i}', String(((iSel + paso + n) % n) + 1)).replace('{total}', String(n))
+
         setAnuncio(
-          t('capa_anuncio')
-            .replace('{nombre}', nombre)
-            .replace('{pos}', t('capa_posicion').replace('{i}', String(((iSel + paso + n) % n) + 1)).replace('{total}', String(n)))
+          piezaAbierta
+            ? t('capa_anuncio_pieza')
+                .replace('{pieza}', t(NOMBRE_PIEZA[piezaAbierta]))
+                .replace('{nombre}', nombre)
+                .replace('{pos}', pos)
+            : t('capa_anuncio').replace('{nombre}', nombre).replace('{pos}', pos)
         )
       }
 
@@ -207,6 +264,9 @@ const FlotaPage = () => {
               color={COLORES[clonSel.perfil] ?? 'primary'}
               open
               onClose={cerrar}
+              pieza={piezaAbierta}
+              onAbrirPieza={abrirPieza}
+              onSubirNivel={subirNivel}
               onAnterior={() => saltar(-1)}
               onSiguiente={() => saltar(1)}
               posicion={{ i: iSel + 1, total: clones.clones.length }}

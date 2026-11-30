@@ -238,6 +238,28 @@ code {
   }
 }
 
+/* Entrada de la capa 3 de la anatomía al bajar un nivel dentro del drawer:
+   un fundido corto (<250 ms, regla de capas) que no desorienta, y nada con
+   prefers-reduced-motion */
+@keyframes fo-capa3-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fo-capa3-entra {
+  animation: fo-capa3-entra 0.18s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fo-capa3-entra {
+    animation: none;
+  }
+}
+
 /* Pulso explorable — anillo de foco visible al recorrer el gráfico con teclado */
 .fo-pulso:focus-visible {
   outline: 2px solid var(--mui-palette-primary-main);

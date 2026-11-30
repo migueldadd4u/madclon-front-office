@@ -403,12 +403,19 @@ const STR = {
   anat_ver: { es: 'ver qué hay debajo', en: 'see what’s underneath' },
   anat_abrir_aria: { es: 'Ver qué hay debajo de {nombre}', en: 'See what’s underneath {nombre}' },
   anat_cerrar: { es: 'Cerrar', en: 'Close' },
+  anat_profundizar: { es: 'lo que hay debajo', en: 'what lies underneath' },
+  anat_profundizar_aria: { es: 'Ver lo que hay debajo de {pieza}', en: 'See what lies underneath {pieza}' },
 
   // navegación por capas — ninguna capa puede ser una trampa (ver REGLAS-COPY.md §4)
   capa_migas_aria: { es: 'Dónde estás', en: 'Where you are' },
   capa_flota: { es: 'Flota', en: 'Fleet' },
   capa_1: { es: 'capa 1', en: 'layer 1' },
   capa_2: { es: 'capa 2', en: 'layer 2' },
+  capa_3: { es: 'capa 3', en: 'layer 3' },
+  capa_anuncio_pieza: {
+    es: 'Ahora ves {pieza} de {nombre}, {pos} de la flota. Sigues dentro de la capa 3.',
+    en: 'Now viewing {pieza} of {nombre}, {pos} of the fleet. You are still inside layer 3.'
+  },
   capa_volver: { es: 'volver a la flota', en: 'back to the fleet' },
   capa_volver_pista: { es: 'o pulsa Esc, o el gesto de atrás', en: 'or press Esc, or the back gesture' },
   capa_anterior: { es: 'Clon anterior', en: 'Previous clone' },
@@ -531,6 +538,40 @@ const STR = {
     es: 'Esta página solo muestra; lo que se puede pulsar está en la Flota y en Preguntas.',
     en: 'This page only shows; what you can press is in the Fleet and in FAQ.'
   },
+
+  // capa 3 — lo que hay debajo de tres piezas de la anatomía (PROMPT-CAPA3).
+  // Solo cerebro, conexiones y rutinas tienen piso propio: son las únicas con
+  // dato nuevo debajo. Puertas y peso no invitan a un callejón sin salida.
+  c3_cerebro_titulo: { es: 'Las mentes que piensan por él', en: 'The minds that think for it' },
+  c3_cerebro_sub: {
+    es: 'un modelo es una mente de IA distinta: este clon reparte su pensamiento entre varias — el reparto de los últimos 30 días, tal cual lo mide el sistema',
+    en: 'a model is a distinct AI mind: this clone spreads its thinking across several — the split over the last 30 days, exactly as the system measures it'
+  },
+  c3_cerebro_sin_medicion: {
+    es: 'Este mes aún no ha pensado lo bastante para salir en la medición.',
+    en: 'It has not thought enough this month to show up in the measurement.'
+  },
+  c3_conexiones_titulo: { es: 'Su historial de salud', en: 'Its health record' },
+  c3_conexiones_sub: {
+    es: 'por cada conexión, sin maquillar: la última señal buena y el último fallo',
+    en: 'for each connection, unpolished: the last good signal and the last failure'
+  },
+  c3_conexion_ok: { es: 'última señal buena {x}', en: 'last good signal {x}' },
+  c3_conexion_sin_fallo: { es: 'sin fallos registrados en la medición', en: 'no failures on record' },
+  c3_conexion_ultimo_fallo: { es: 'último fallo {x}', en: 'last failure {x}' },
+  c3_rutinas_titulo: { es: 'Qué hace y cuándo corrió', en: 'What it does and when it last ran' },
+  c3_rutinas_sub: {
+    es: 'cada rutina con su estado y su última corrida; lo que hace lo dice su propio nombre público — si el nombre no lo explica, no se inventa',
+    en: 'each routine with its state and its last run; what it does is told by its own public name — if the name does not explain it, nothing is made up'
+  },
+  c3_rutina_estado_ok: { es: 'al día', en: 'up to date' },
+  c3_rutina_estado_error: { es: 'con un fallo a la vista', en: 'with a visible failure' },
+
+  // nombres cortos en posesivo, para componer frases («de su cerebro»):
+  // el aria-label del botón que baja a la capa 3 y el anuncio aria-live del salto lateral
+  c3_nombre_cerebro: { es: 'su cerebro', en: 'its brain' },
+  c3_nombre_conexiones: { es: 'sus conexiones', en: 'its connections' },
+  c3_nombre_rutinas: { es: 'sus rutinas', en: 'its routines' },
 
   // ------------------------------------------------------------- salud
   salud_titulo: { es: 'Salud del sistema', en: 'System health' },
