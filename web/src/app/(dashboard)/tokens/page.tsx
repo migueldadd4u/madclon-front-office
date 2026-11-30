@@ -27,6 +27,7 @@ import { useLang } from '@/lib/i18n'
 
 // Data Imports
 import { fmt, fmtCorto } from '@/lib/data'
+import { fmtImporte } from '@/lib/importe.mjs'
 
 const COLORES_CLON = [
   'var(--mui-palette-primary-main)',
@@ -40,7 +41,7 @@ const COLORES_CLON = [
 ]
 
 const TokensPage = () => {
-  const { t } = useLang()
+  const { t, lang } = useLang()
 
   return (
   <DataGate necesita={['tokens']}>
@@ -157,7 +158,7 @@ const TokensPage = () => {
                     <Typography variant='body2' color='text.secondary'>{t('eur_valor')}</Typography>
                   </div>
                   <Typography variant='h3' className='font-mono' sx={{ background: 'linear-gradient(90deg,#7A7FFF,#06C9A8)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
-                    <CountUp to={eurosMayor?.amount ?? eurosRegistro} format={n => `~ ${fmt(n)} €`} />
+                    <CountUp to={eurosMayor?.amount ?? eurosRegistro} format={n => `~ ${fmtImporte(n, lang)} €`} />
                   </Typography>
                 </div>
                 <Typography variant='caption' color='text.secondary'>
@@ -167,7 +168,7 @@ const TokensPage = () => {
                   {t('consumo_mayor')}: {fmtCorto(Math.max(c.ventana_30d ?? 0, mayorTokens?.tokens ?? 0))} tokens. {t('consumo_solape')}
                 </Typography>}
                 {observaciones.map(o => <Typography key={o.source} variant='caption' color='text.secondary'>
-                  {o.source}: {o.approximate_tokens ? '≈ ' : ''}{fmtCorto(o.tokens)} tokens · ≈ {fmt(o.amount)} {o.currency} {t('consumo_lista')} · {o.manual ? o.observed_at.slice(0, 10) : o.observed_at} · {o.manual ? t('consumo_captura') : t('consumo_local')}
+                  {o.source}: {o.approximate_tokens ? '≈ ' : ''}{fmtCorto(o.tokens)} tokens · ≈ {fmtImporte(o.amount, lang)} {o.currency} {t('consumo_lista')} · {o.manual ? o.observed_at.slice(0, 10) : o.observed_at} · {o.manual ? t('consumo_captura') : t('consumo_local')}
                 </Typography>)}
                 <Typography variant='caption' color='customColors.textoLogro' fontWeight={600}>{t('consumo_no_factura')}</Typography>
               </CardContent>
