@@ -365,6 +365,7 @@ function servir() {
   if (lstatSync(raizOut).isSymbolicLink()) throw new Error('out no admite symlinks en la atestación P03')
   const filas = []
   const hash = contenido => createHash('sha256').update(contenido).digest('hex')
+
   const recorrer = (directorio, prefijo = '') => {
     const entradas = readdirSync(directorio, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
 
@@ -389,11 +390,14 @@ function servir() {
 
         return
       }
+
+
       // Nonce propio del closure: la petición no lo contiene ni se refleja.
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(atestacionP03))
 
       return
     }
+
     let ruta = decodeURIComponent(req.url.split('?')[0])
 
     if (!ruta.startsWith(BASE)) {
@@ -584,53 +588,66 @@ async function navegador() {
   }
 
   log('\n▸ Navegador')
+
   // P-01: el siguiente gesto debe caber en la primera pantalla, también en EN.
   const problemasBienvenida = []
 
   for (const lang of ['es', 'en']) {
     for (const [width, height] of [[390, 844], [1440, 900]]) {
       const ctxInicio = await navegadorPw.newContext({ viewport: { width, height } })
+
       await ctxInicio.addInitScript(l => localStorage.setItem('madclon-lang', l), lang)
       const inicio = await ctxInicio.newPage()
 
       try {
         await inicio.goto(url(''))
         const explorar = inicio.locator('[data-bienvenida-explorar]')
+
         await explorar.waitFor({ state: 'visible' })
         const caja = await explorar.boundingBox()
 
         if (!caja || caja.x < 0 || caja.x + caja.width > width || caja.y < 0 || caja.y + caja.height > height || caja.height < 44) {
           problemasBienvenida.push(`${lang}@${width}: acceso a retos fuera de pantalla o menor de 44px`)
         }
+
         const como = inicio.locator('[data-bienvenida] a[href$="#demostracion"]')
         const cajaComo = await como.boundingBox()
 
         if (!cajaComo || cajaComo.x < 0 || cajaComo.x + cajaComo.width > width || cajaComo.y < 0 || cajaComo.y + cajaComo.height > height || cajaComo.height < 44) {
           problemasBienvenida.push(`${lang}@${width}: explicación fuera de pantalla o menor de 44px`)
         }
+
         await inicio.locator('h1').evaluate(el => { el.setAttribute('tabindex', '-1'); el.focus() })
+
         for (const accion of [como, explorar]) {
           await inicio.keyboard.press('Tab')
+
           const foco = await accion.evaluate(el => {
             const estilo = getComputedStyle(el)
+
             return el === document.activeElement && el.matches(':focus-visible') && estilo.outlineStyle !== 'none' && parseFloat(estilo.outlineWidth) >= 2
           })
+
           if (!foco) problemasBienvenida.push(`${lang}@${width}: acción sin foco visible al tabular`)
         }
+
         await como.press('Enter')
         await inicio.waitForURL('**/#demostracion')
         await inicio.waitForFunction(() => document.activeElement?.id === 'demostracion')
         const destino = inicio.locator('h2#demostracion')
         const focoDestino = await destino.evaluate(el => el === document.activeElement)
+
         await inicio.waitForTimeout(500)
         const cajaDestino = await destino.boundingBox()
 
         if (!(await destino.isVisible()) || !focoDestino || !cajaDestino || cajaDestino.y < 80 || cajaDestino.y + cajaDestino.height > height || !inicio.url().endsWith('#demostracion')) {
           problemasBienvenida.push(`${lang}@${width}: explicación sin navegación o foco`)
         }
+
         await inicio.goto(url(''))
         await inicio.getByRole('button', { name: lang === 'es' ? 'Ver el sistema por dentro' : 'See inside the system', exact: true }).click()
         const resumen = inicio.locator('#sistema-contenido details > summary')
+
         await resumen.focus()
         await resumen.press('Enter')
         if (!(await inicio.locator('details[open]').count())) problemasBienvenida.push(`${lang}@${width}: estado no abre con teclado`)
@@ -645,6 +662,7 @@ async function navegador() {
       }
     }
   }
+
   marca(16, 'bienvenida: siguiente gesto, explicación y estado con teclado', problemasBienvenida.length === 0, problemasBienvenida.join(' | ') || 'ES/EN · 390×844 y 1440×900')
 
   // P02: la conservación de los cuatro bloques y los controles es una puerta
@@ -661,6 +679,7 @@ async function navegador() {
   } catch (error) {
     errorPortadaP02 = String(error.stderr || error.message).slice(-2500)
   }
+
   marca(22, 'P02: cuatro bloques al final, datos honestos y controles con teclado', !errorPortadaP02, errorPortadaP02 || 'ES/EN · 390/1440 · claro/oscuro/alto contraste · pulso/modo/menú')
 
   // P03: mismo export; standalone9354/55 o listener propio acreditado del gate.
@@ -676,6 +695,7 @@ async function navegador() {
   } catch (error) {
     errorPruebaP03 = `${error.stdout || ''}\n${error.stderr || error.message}`.slice(-3500)
   }
+
   marca(23, 'P03: casos ilustrativos rotulados, dos gestos a límites y caché real aislada', !errorPruebaP03, errorPruebaP03 || 'ES/EN · 390/1440 · teclado/historial · procedencia y SW con destino acotado')
 
   // «Para quien decide» (22/11/2026): casos por cargo con sus pestañas y su enlace
@@ -693,6 +713,7 @@ async function navegador() {
   } catch (error) {
     errorCasos = `${error.stdout || ''}\n${error.stderr || error.message}`.slice(-3000)
   }
+
   marca(24, 'para quien decide: casos por cargo, lectura por página y huecos', !errorCasos, errorCasos || 'ES/EN · 375/1440 · diez rutas · teclado · enlace por cargo · cifras contra el JSON')
 
   const problemasHardware = []
@@ -700,24 +721,32 @@ async function navegador() {
   for (const lang of ['es', 'en']) {
     for (const width of [390, 1440]) {
       const ctx = await navegadorPw.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' })
+
       await ctx.addInitScript(l => localStorage.setItem('madclon-lang', l), lang)
       vigilarSuperficie(ctx, `hardware@${width}/${lang}`)
+
+
       // Synthetic numeric fixture: a host being offline must not break the gate.
       const hardwareFixture = { version: 1, hosts: ['mac', 'dgx'].map(id => ({
         id, sampled_at: new Date().toISOString(), cpu_percent: 20, gpu_percent: 0,
         ram_total_bytes: 1024, ram_available_bytes: 512, swap_used_bytes: 0,
         gpu_temperature_c: null, gpu_power_w: null, disk_total_bytes: null, disk_available_bytes: null
       })) }
+
       const overviewFixture = JSON.parse(readFileSync(join(RAIZ, 'public/data/overview.json'), 'utf8'))
+
       await ctx.route('**/data/overview.json', route => route.fulfill({ json: { ...overviewFixture, hardware: hardwareFixture } }))
       const p = await ctx.newPage()
+
       try {
         await p.goto(url(''))
         await p.getByRole('button', { name: lang === 'es' ? 'Ver el sistema por dentro' : 'See inside the system', exact: true }).click()
         const section = p.locator('section[aria-labelledby="hardware-home-title"]')
+
         await section.getByRole('progressbar').first().waitFor()
         if (await section.getByRole('progressbar').count() !== 6) problemasHardware.push(`indicadores@${width}/${lang}`)
         const card = section.getByRole('link', { name: /Mac Studio/ })
+
         if (!(await card.getAttribute('href'))?.endsWith('/hardware/')) problemasHardware.push('destino público incorrecto')
         await card.focus()
         await card.press('Enter')
@@ -732,9 +761,11 @@ async function navegador() {
       } catch (e) {
         problemasHardware.push(`${width}/${lang}: ${String(e.message).slice(0, 120)}`)
       }
+
       await ctx.close()
     }
   }
+
   marca(17, 'Hardware: portada → detalle anónimo y tolerancia a fallo ajeno', problemasHardware.length === 0, problemasHardware.join(' | ') || 'ES/EN · 390/1440 · CPU/GPU/RAM por host · tokens503 no lo oculta')
 
   // 18 · /retos cuenta el avance que llega del dato, y solo eso (arco cero-a-cien, fase 7).
@@ -865,6 +896,7 @@ async function navegador() {
     for (const p of PAGINAS) {
       await pg.goto(url(p), { waitUntil: 'domcontentloaded' })
       await pg.waitForTimeout(1600)
+
       // La página ENTERA antes de medir nada, no sólo el reloj. Hace falta para
       // la comparación de tinta de más abajo: si una pasada audita una página a
       // medio construir y la otra no, los dos modos ven distinto número de
@@ -925,6 +957,7 @@ async function navegador() {
           // Un desborde dice QUIÉN desborda: sin el culpable, un rojo obliga a adivinar.
           const { desborde, culpable } = await pg.evaluate(() => {
             const ancho = window.innerWidth
+
             const fuera = [...document.querySelectorAll('body *')].filter(e => {
               const r = e.getBoundingClientRect()
 
@@ -1033,6 +1066,39 @@ async function navegador() {
           `capa2 @${w} ${variante}: ${v.id} (${v.impact || 'sin impacto'}) (${v.nodes.length})${resumirViolacionAxe(v)}`
         )
       )
+
+      // La capa 3 ABIERTA también se audita — la misma lección que la capa 2:
+      // lo que no se abre, no se mide. Se baja por la primera invitación real
+      // (`data-capa3-abrir`), se audita con axe y se mide el desborde con el
+      // panel a su peor anchura; después Esc sube UN nivel y el de fuera cierra.
+      const abridorC3 = pg.locator('[data-capa3-abrir]').first()
+
+      if ((await abridorC3.count()) > 0) {
+        await abridorC3.click()
+        await pg.waitForTimeout(500)
+        await pg.evaluate(axeSrc)
+        pasadasAxe[modo.id] += 1
+
+        const r3 = await pg.evaluate(async () =>
+          axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
+        )
+
+        r3.violations.forEach(v =>
+          violaciones.push(
+            `capa3 @${w} ${variante}: ${v.id} (${v.impact || 'sin impacto'}) (${v.nodes.length})${resumirViolacionAxe(v)}`
+          )
+        )
+
+        if (modo.referencia) {
+          const desborde3 = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+
+          if (desborde3 > 1) overflow.push(`flota/capa3 @${w} +${desborde3}px (${variante})`)
+        }
+
+        await pg.keyboard.press('Escape')
+        await pg.waitForTimeout(400)
+      }
+
       await pg.keyboard.press('Escape')
     }
 
@@ -1166,6 +1232,7 @@ async function navegador() {
       }
 
       casillasComunes += 1
+
       if (enReferencia !== nodos) {
         desajustesTinta.push(`${casilla}: ${referenciaAxe.id} evaluó ${enReferencia} nodos y ${modo.id} ${nodos}`)
       }
@@ -1175,6 +1242,7 @@ async function navegador() {
   const tintaVista = MODOS_AXE.map(
     m => `${m.id} ${pasadasAxe[m.id]} pasadas/${[...tintaPorModo[m.id].values()].reduce((a, b) => a + b, 0)} nodos de tinta`
   ).join(' · ')
+
   const recuento = tintaVista
 
   marca(
@@ -1342,6 +1410,102 @@ async function navegador() {
   } else {
     marca(10, 'capas: migas + distintivo sticky + «atrás» cierra', false, 'sin capa interactiva ni estado retenido válido')
   }
+
+  // 26 · capa 3 (eje 6, tres niveles): teclado Flota → 2 → 3 → subir de uno en
+  // uno, foco al título al bajar y de vuelta al botón al subir, y deep-link de
+  // nivel 3 en carga FRESCA (página nueva: las entradas de detrás no son de la
+  // sesión y subir no puede sacar de la web).
+  const pasosC3 = []
+  let c3ok = false
+
+  if (hayAbridor) {
+    await k.goto(url('flota'), { waitUntil: 'domcontentloaded' })
+    await k.waitForTimeout(1400)
+    await esperarDomAsentado(k)
+    await esperarQuietudDeMovimiento(k)
+    await abridor.click()
+    await k.waitForTimeout(700)
+
+    // Tab de verdad hasta la invitación del cerebro (foco atrapado en el panel)
+    let llegaC3 = false
+
+    for (let i = 0; i < 60 && !llegaC3; i++) {
+      await k.keyboard.press('Tab')
+      llegaC3 = await k.evaluate(() => document.activeElement?.matches('[data-capa3-abrir="cerebro"]') ?? false)
+    }
+
+    pasosC3.push(`Tab llega a la invitación: ${llegaC3 ? 'sí' : 'NO'}`)
+    await k.keyboard.press('Enter')
+    await k.waitForTimeout(600)
+
+    const enCapa3 = await k.evaluate(() => !!document.querySelector('[data-capa="3"]'))
+    const hashConPieza = /#clon-[a-z]+\/cerebro$/.test(new URL(k.url()).hash)
+    const focoTitulo = await k.evaluate(() => !!document.activeElement?.closest('[data-capa="3"]'))
+    const migas3 = await k.evaluate(() => document.querySelectorAll('[data-migas] li').length >= 3)
+
+    pasosC3.push(
+      `Enter abre la capa 3: ${enCapa3 ? 'sí' : 'NO'}`,
+      `hash de nivel 3: ${hashConPieza ? 'sí' : 'NO'}`,
+      `foco al título: ${focoTitulo ? 'sí' : 'NO'}`,
+      `migas de 3 niveles: ${migas3 ? 'sí' : 'NO'}`
+    )
+
+    // Esc sube UN nivel: el panel sigue, la pieza se va, el foco vuelve al botón
+    await k.keyboard.press('Escape')
+    await k.waitForTimeout(600)
+
+    const vuelveA2 = await k.evaluate(() => !!document.querySelector('[data-capa="2"]') && !document.querySelector('[data-capa="3"]'))
+    const hashSinPieza = /^#clon-[a-z]+$/.test(new URL(k.url()).hash)
+    const focoAlBoton = await k.evaluate(() => document.activeElement?.matches('[data-capa3-abrir="cerebro"]') ?? false)
+
+    pasosC3.push(
+      `Esc sube UN nivel: ${vuelveA2 ? 'sí' : 'NO'}`,
+      `hash vuelve a capa 2: ${hashSinPieza ? 'sí' : 'NO'}`,
+      `foco vuelve al botón: ${focoAlBoton ? 'sí' : 'NO'}`
+    )
+
+    // y Esc otra vez cierra
+    await k.keyboard.press('Escape')
+    await k.waitForTimeout(500)
+
+    const cerradaC3 = await k.evaluate(() => !document.querySelector('[role="dialog"], [data-capa="2"]'))
+
+    pasosC3.push(`Esc final cierra: ${cerradaC3 ? 'sí' : 'NO'}`)
+
+    // Deep-link de nivel 3 en carga fresca: abre directo en la capa 3 y subir
+    // no saca de la web (Esc → capa 2 → capa 1, todo con replaceState).
+    const k3 = await ctxK.newPage()
+
+    await k3.goto(`${url('flota')}#clon-ceo/cerebro`, { waitUntil: 'domcontentloaded' })
+    await k3.waitForTimeout(1600)
+    await esperarDomAsentado(k3)
+
+    const deepAbre = await k3.evaluate(() => !!document.querySelector('[data-capa="3"]'))
+
+    await k3.keyboard.press('Escape')
+    await k3.waitForTimeout(600)
+
+    const deepSube = await k3.evaluate(
+      () => !!document.querySelector('[data-capa="2"]') && !document.querySelector('[data-capa="3"]') && /^#clon-ceo$/.test(window.location.hash)
+    )
+
+    await k3.keyboard.press('Escape')
+    await k3.waitForTimeout(500)
+
+    const deepCierra = await k3.evaluate(() => !document.querySelector('[role="dialog"], [data-capa="2"]') && !window.location.hash.startsWith('#clon-'))
+
+    pasosC3.push(
+      `deep-link abre en capa 3: ${deepAbre ? 'sí' : 'NO'}`,
+      `deep-link Esc sube a capa 2: ${deepSube ? 'sí' : 'NO'}`,
+      `deep-link Esc cierra sin salir: ${deepCierra ? 'sí' : 'NO'}`
+    )
+    await k3.close()
+
+    c3ok =
+      llegaC3 && enCapa3 && hashConPieza && focoTitulo && migas3 && vuelveA2 && hashSinPieza && focoAlBoton && cerradaC3 && deepAbre && deepSube && deepCierra
+  }
+
+  marca(26, 'capa 3: teclado tres niveles + foco + deep-link', c3ok, pasosC3.join(' · '))
 
   // 11 · frescura del dato: si el manifest tiene > 48 h, la web lo tiene que confesar
   const manifest = JSON.parse(readFileSync(join(RAIZ, 'public/data/manifest.json'), 'utf8'))
