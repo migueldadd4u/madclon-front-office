@@ -2,6 +2,43 @@
 
 > Una línea por mejora desplegada: qué se añadió y por qué alucina.
 
+## 2026-11-30
+
+- **El reloj del clon: el tiempo despierto corre delante de ti** — Historia estrena una tarjeta que no es una foto: los días, las horas, los minutos y los segundos que el clon lleva despierto, latiendo segundo a segundo en pantalla («230 · 20 · 22 · 38» y subiendo). Nace del mismo dato que la tarjeta «días de vida» (`overview.historia.nacimiento`, o el primer capítulo de la línea si falta): ni una cifra escrita a mano, y el reloj se pone en hora solo cada noche. La coletilla habla en primera persona, como manda la casa cuando habla el clon: «Llevo despierto desde el 14 de abril de 2026 — y sigo contando, segundo a segundo». **Web moderna** (skill `interfaz-moderna-materialize`, guías consultadas en vivo con telemetría apagada): `efficient-background-processing` — el intervalo SOLO corre cuando la tarjeta está en pantalla (`IntersectionObserver`) y la pestaña es visible (`visibilitychange`); la guía sugiere `content-visibility` pero es Baseline «Newly available» (Safari 26) y la política de la casa exige degradación limpia, así que se usa el fallback que la propia guía recomienda, Baseline «Widely available». `motion` — con `prefers-reduced-motion` la tarjeta se calma sola: fuera la unidad de segundos y el punto pulsante, paso de 30 s (WCAG 2.2.2, el movimiento se trata caso a caso). Los dígitos que corren van `aria-hidden` y el lector de pantalla recibe la frase quieta «El clon lleva 230 días de vida, desde el 14 de abril de 2026» (`role=status`); `tabular-nums` para que el ancho no baile al cambiar las cifras. Verificado en local y en producción: late (38→40 s en 2,5 s), 3 unidades sin segundos en movimiento reducido, capturas 320/390/1440 × ES/EN, 0 errores JS. Gate entero: **25 OK · 0 DEUDA · 0 FALLO**. Commits `bec5bdc` (la pieza) y `3f17113` (hornea en el build dos capítulos que `exporter/historia.md` ya traía —12/11 «La avería que se pagaba en silencio» y 15/11 «El molde queda escrito», de cc— y que el TS horneado no había regenerado).
+
+Salida del gate entero sobre el árbol de `bec5bdc` (30/11/2026):
+
+```
+GATE · front office
+  OK     0 · public safety (proyección saneada + sólo GET same-origin + caché segura) — 0 hallazgos
+  OK    0b · contrato y privacidad Hardware y Retos: productor + consumidor — regresiones numéricas y canarios verdes
+  OK     1 · build BASEPATH=/madclon-front-office — 0 errores, 0 warnings
+  OK     2 · tsc + eslint + stylelint (sin regresión) — tsc limpio · eslint 0/0 · stylelint 17/17
+  OK     3 · check-hardcode (eje 7) — 0 fallos · 0 deudas · regresiones PASS
+  OK     4 · check-copy (eje 5) — 0 fallos · 0 deudas
+  OK    4b · check-contrato (historia + flota) — 35 capítulos · 224 bitácoras · último 2026-11-15 · flota 7 perfiles · órbita 6 · copia horneada 7 oficios · 7 conexiones · copia de retos 26 bloques · 4 casos por cargo · 82 bloques «para quien decide» · 118 iconos, todos en el paquete
+  OK    4c · tema claro por defecto (norma 15/09/2026) — themeConfig.mode = 'light'
+  OK    4d · el barrido mira los dos modos de color — claro + oscuro
+  OK    16 · bienvenida: siguiente gesto, explicación y estado con teclado — ES/EN · 390×844 y 1440×900
+  OK    22 · P02: cuatro bloques al final, datos honestos y controles con teclado — ES/EN · 390/1440 · claro/oscuro/alto contraste · pulso/modo/menú
+  OK    23 · P03: casos ilustrativos rotulados, dos gestos a límites y caché real aislada — ES/EN · 390/1440 · teclado/historial · procedencia y SW con destino acotado
+  OK    24 · para quien decide: casos por cargo, lectura por página y huecos — ES/EN · 375/1440 · diez rutas · teclado · enlace por cargo · cifras contra el JSON
+  OK    17 · Hardware: portada → detalle anónimo y tolerancia a fallo ajeno — ES/EN · 390/1440 · CPU/GPU/RAM por host · tokens503 no lo oculta
+  OK    18 · Retos: el avance llega del dato (1 caso · 5 con cifras · en revisión) — 3 lotes sintéticos × 375/1440 · barras, procedencia y aviso cuadran
+  OK     5 · axe + idioma semántico (claro 375/390/834/1440 × es/en × normal+AC · oscuro 375/1440 × es × normal+AC) — 0 violaciones en claro 192 pasadas/16642 nodos de tinta · oscuro 48 pasadas/4228 nodos de tinta · los dos modos vieron la misma tinta en las 40 casillas comunes · idioma, titulo por seccion, h1 y seleccion de ruta correctos; 404 intacto
+  OK     6 · consola + red GET/HEAD same-origin en el mismo barrido — 0 errores JS · 0 respuestas ≥400 · 0 mutaciones · 0 orígenes externos
+  OK     7 · overflow horizontal (320/375/390/834/1440) — ninguna página desborda
+  OK     8 · objetivos táctiles ≥ 44 px @375 — 0 por debajo de 44 px
+  OK     9 · teclado: flota → capa 2 → volver — abridor de capa 2: sí · Tab llega al abridor: sí · foco visible: sí · Enter abre: sí · movimiento lateral: sí · Esc cierra: sí · foco vuelve: sí
+  OK    10 · capas: migas + distintivo sticky + «atrás» cierra — migas sí · distintivo sticky sí · atrás cierra sí
+  OK    11 · frescura de datos (y el ensayo del dato rancio) — manifest de hace 15.5 h · fresco (no procede confesar) · ensayo a 72 h: confiesa
+  OK    12 · enlaces internos + og:image + sitemap — 16 destinos, todos 200
+  OK    13 · prefers-reduced-motion + consola/red @375 + nav sin deslizamiento — preferencia aplicada · 0 movimiento · 0 vídeos · 0 errores/red externa · nav sin transición ni deslizamiento al cargar
+  OK    14 · degradación elegante: sección en revisión, nunca fallo total — 7 casos · 0 eco · 0 fallo cerrado · 0 error no controlado
+
+RESULTADO · 25 OK · 0 DEUDA · 0 FALLO
+```
+
 ## 2026-11-22
 
 - **El escaparate, para quien decide** (`57758c5` + `60bf5bf`, PR 27, publicado con el GO de MAD del 22/11/2026) — La portada explicaba el clon con un único ejemplo —una asociación con solicitudes duplicadas— y quien dirige una institución no se reconocía en él ni veía el recorrido entero. Ahora cuenta, en este orden: **de muchas puertas a una sola mesa** (las siete fuentes que el clon ingiere → lo que hace con ellas → lo que devuelve, con las cifras del clon de MAD leídas del lote del día y fechadas); **un día cualquiera en tu despacho**, por cargo —alcaldía, rectorado, alta dirección y cargo electo—, cada uno con lo que llegó, lo que hizo el clon, lo que queda en la mesa y lo que decide la persona, y con dirección propia (`…/#caso-alcaldia`) para enviarlo tal cual; **el nivel de control que se gana**, escalón a escalón, cada uno enlazado a la página donde se ve funcionando; los límites y por dónde se empieza. Las otras nueve páginas llevan su bloque «Si diriges una institución», con un reto de ejemplo por cargo en Retos, un reparto de oficios en La flota, las cuatro cifras de Actividad traducidas a un despacho y seis preguntas nuevas en Preguntas. Todo el texto vive en `exporter/casos.md` (ES y EN) y se hornea en el build: añadir un cargo es añadir un bloque.
