@@ -150,6 +150,26 @@ const FlotaPage = () => {
         )
       }
 
+      // El mini-mapa del modal salta a UN clon concreto: mismo drawer abierto,
+      // replaceState dentro de la capa 2 (el mapa no existe en la capa 3, así
+      // que la pieza siempre queda en null; se limpia igual por coherencia con
+      // el hash) y el mismo anuncio aria-live del salto lateral.
+      const navegarA = (perfil: string) => {
+        const i = clones.clones.findIndex(c => c.perfil === perfil)
+        const destino = clones.clones[i]
+
+        if (!destino) return
+
+        setPerfilAbierto(perfil)
+        setPiezaAbierta(null)
+        window.history.replaceState(null, '', `#clon-${perfil}`)
+
+        const nombre = destino.perfil.charAt(0).toUpperCase() + destino.perfil.slice(1)
+        const pos = t('capa_posicion').replace('{i}', String(i + 1)).replace('{total}', String(clones.clones.length))
+
+        setAnuncio(t('capa_anuncio').replace('{nombre}', nombre).replace('{pos}', pos))
+      }
+
       return (
         <Grid container spacing={6}>
           <Grid size={12}>
@@ -269,6 +289,7 @@ const FlotaPage = () => {
               onSubirNivel={subirNivel}
               onAnterior={() => saltar(-1)}
               onSiguiente={() => saltar(1)}
+              onNavegar={navegarA}
               posicion={{ i: iSel + 1, total: clones.clones.length }}
             />
           )}

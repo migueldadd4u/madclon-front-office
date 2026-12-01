@@ -2,7 +2,7 @@
 
 // React Imports
 import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 
 // MUI Imports
 import Box from '@mui/material/Box'
@@ -41,15 +41,20 @@ import { OFICIOS_BUILD, CONEXIONES_BUILD } from '@/lib/copia-publica'
 // como panel lateral con la Flota viva y legible al lado en escritorio y tablet
 // (a pantalla completa por debajo de 834 px, donde no cabe otra cosa), con migas
 // de pan pulsables, distintivo de dueño pegado arriba al hacer scroll, salto
-// lateral entre clones y el gesto de atrás del navegador cableado.
+// lateral entre clones, el mini-mapa de la orquesta al pie de todos los modales
+// (cada nodo de otro clon es un botón que salta a su anatomía sin cerrar, con
+// el clon abierto señalado por halo y aria-current) y el gesto de atrás del
+// navegador cableado.
 // Tres piezas con dato nuevo debajo (cerebro, conexiones y rutinas) invitan a
 // bajar a la CAPA 3 dentro del mismo drawer (CapaTresClon): «atrás» sube UN
 // nivel, las migas crecen a tres niveles y el salto lateral ←→ conserva la
 // pieza. Puertas y peso no llevan invitación: no hay dato nuevo debajo.
 // Accesibilidad: foco atrapado, Esc y clic fuera suben un nivel (o cierran en
 // la capa 2), el foco vuelve a la tarjeta al cerrar y al botón que abrió la
-// pieza al subir de la capa 3, aria-labelledby con el nombre del clon (o el
-// titular de la pieza), y transición desactivada con prefers-reduced-motion.
+// pieza al subir de la capa 3, los nodos del mapa se activan con Enter
+// (keydown) y Espacio (keyup) como un botón nativo y tienen foco visible,
+// aria-labelledby con el nombre del clon (o el titular de la pieza), y
+// transición desactivada con prefers-reduced-motion.
 
 type Color = 'primary' | 'success' | 'warning' | 'error' | 'info' | 'secondary'
 
@@ -91,6 +96,9 @@ type Props = {
   onAnterior?: () => void
   onSiguiente?: () => void
   posicion?: { i: number; total: number }
+
+  /** El mini-mapa: saltar a OTRO clon desde cualquier modal, sin cerrarlo. */
+  onNavegar?: (perfil: string) => void
 }
 
 const CIERRE: Record<string, StrKey> = {
@@ -144,6 +152,101 @@ const PuntoRojo = ({ size = 9 }: { size?: number }) => (
   />
 )
 
+// Un nodo del mini-mapa de la orquesta. Tres modos:
+//   abierto        → distintivo quieto con aria-current: NO es botón ni enfocable
+//   otro clon      → botón accesible (área de captura de 24 px, foco visible)
+//   sin onNavegar  → círculo quieto de contexto
+// El anillo .anillo-foco se enciende desde el sx del svg con :focus/:focus-visible.
+const NodoMapa = ({
+  perfil,
+  nombre,
+  x,
+  y,
+  radioVisual,
+  etiquetaDy,
+  etiquetaSize,
+  etiquetaWeight,
+  etiquetaPrimaria,
+  abierto,
+  onNavegar,
+  colorNodo,
+  textoPrimario,
+  textoSecundario
+}: {
+  perfil: string
+  nombre: string
+  x: number
+  y: number
+  radioVisual: number
+  etiquetaDy: number
+  etiquetaSize: number
+  etiquetaWeight: number
+  etiquetaPrimaria?: boolean
+  abierto: boolean
+  onNavegar?: (perfil: string) => void
+  colorNodo: string
+  textoPrimario: string
+  textoSecundario: string
+}) => {
+  const { t } = useLang()
+  const boton = !abierto && Boolean(onNavegar)
+  const ir = () => onNavegar?.(perfil)
+
+  // Enter en keydown y Espacio en keyup: igual que un <button> nativo
+  // (guideline "accessibility": «Enter should be a keydown handler and Space
+  // should be a keyup handler», 2.1.1 Keyboard).
+  const alBajarTecla = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      ir()
+    } else if (e.key === ' ') {
+      e.preventDefault() // sin esto la página salta al pulsar Espacio
+    }
+  }
+
+  const alSoltarTecla = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === ' ') {
+      e.preventDefault()
+      ir()
+    }
+  }
+
+  return (
+    <g
+      data-mapa-nodo={perfil}
+      {...(abierto ? { 'aria-current': 'true' as const } : {})}
+      {...(boton
+        ? {
+            role: 'button' as const,
+            tabIndex: 0,
+            'aria-label': t('anat_abrir_aria').replace('{nombre}', nombre),
+            onClick: ir,
+            onKeyDown: alBajarTecla,
+            onKeyUp: alSoltarTecla
+          }
+        : {})}
+    >
+      {/* área de captura de 24 px de diámetro (mínimo de objetivo táctil, 2.5.8):
+          un fill transparente sí recibe puntero y teclado; 'none' no */}
+      <circle cx={x} cy={y} r={12} fill='transparent' />
+      {/* anillo de foco: invisible hasta que el sx del svg lo enciende */}
+      <circle className='anillo-foco' cx={x} cy={y} r={radioVisual + 4} fill='none' stroke={textoPrimario} strokeWidth={1.5} opacity={0} />
+      <circle className='nodo-visual' cx={x} cy={y} r={radioVisual} fill={colorNodo} opacity={abierto ? 1 : 0.85} />
+      <text
+        x={x}
+        y={y + etiquetaDy}
+        textAnchor='middle'
+        fontSize={etiquetaSize}
+        fontWeight={etiquetaWeight}
+        fill={abierto || etiquetaPrimaria ? textoPrimario : textoSecundario}
+        style={{ textTransform: 'capitalize' }}
+      >
+        {perfil}
+      </text>
+    </g>
+  )
+}
+
 const AnatomiaClon = ({
   clon,
   datos,
@@ -156,7 +259,8 @@ const AnatomiaClon = ({
   onSubirNivel,
   onAnterior,
   onSiguiente,
-  posicion
+  posicion,
+  onNavegar
 }: Props) => {
   const { lang, t } = useLang()
   const theme = useTheme()
@@ -172,6 +276,7 @@ const AnatomiaClon = ({
   const abridores = useRef<Partial<Record<PiezaCapa3, HTMLButtonElement | null>>>({})
   const tituloC3 = useRef<HTMLHeadingElement | null>(null)
   const piezaPrevia = useRef<PiezaCapa3 | null>(null)
+  const raizCapa2 = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -200,7 +305,7 @@ const AnatomiaClon = ({
   useEffect(() => {
     if (!open || !onAnterior || !onSiguiente) return
 
-    const alPulsar = (e: KeyboardEvent) => {
+    const alPulsar = (e: globalThis.KeyboardEvent) => {
       const dentroDeTexto = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement
 
       if (dentroDeTexto || e.metaKey || e.ctrlKey || e.altKey) return
@@ -218,6 +323,19 @@ const AnatomiaClon = ({
 
     return () => window.removeEventListener('keydown', alPulsar)
   }, [open, onAnterior, onSiguiente])
+
+  // Al cambiar de clon (salto lateral o mini-mapa) el paper conserva su
+  // scroll: la raíz de la capa 2 vuelve a la vista para no estrenar un clon a
+  // media página. scrollIntoView sube al ancestro que scrollea (el paper,
+  // blockSize 100% + overflowY auto) hasta la raíz, que vive justo tras las
+  // migas: «arriba» es esa posición (las migas son sticky y no se ocultan con
+  // el scroll), no necesariamente scrollTop 0. behavior 'instant' porque
+  // 'auto' hereda el desplazamiento suave del usuario; y overflowAnchor 'none'
+  // en el paper para que el scroll anchoring del navegador no re-ancla el
+  // contenido sustituido.
+  useEffect(() => {
+    if (open && !piezaActiva) raizCapa2.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }, [clon.perfil, open, piezaActiva])
 
   // «hace 3 h» / «3 h ago» — mismo lenguaje que el Latido de la portada
   const haceX = (iso: string | null): string => {
@@ -274,7 +392,20 @@ const AnatomiaClon = ({
     .sort((a, b) => b.tokens - a.tokens)
 
   const tituloId = `anat-titulo-${clon.perfil}`
-  const nombreVisible = clon.perfil.charAt(0).toUpperCase() + clon.perfil.slice(1)
+  const nombreDe = (perfil: string) => perfil.charAt(0).toUpperCase() + perfil.slice(1)
+  const nombreVisible = nombreDe(clon.perfil)
+
+  // El mini-mapa ilumina al clon abierto: en el centro si es el director, en
+  // su puesto de la órbita si es otro (el halo y aria-current lo señalan).
+  const abiertoEnOrbita = ORBITA.find(o => o.perfil === clon.perfil)
+
+  const haloX = abiertoEnOrbita
+    ? MAPA_CX + MAPA_RX * Math.cos((abiertoEnOrbita.ang * Math.PI) / 180)
+    : MAPA_CX
+
+  const haloY = abiertoEnOrbita
+    ? MAPA_CY - MAPA_RY * Math.sin((abiertoEnOrbita.ang * Math.PI) / 180)
+    : MAPA_CY
 
   // La invitación a bajar a la capa 3: un botón de verdad (≥44 px, foco visible,
   // data-capa3-abrir para el gate), no un texto que parece enlace. Solo en las
@@ -326,6 +457,12 @@ const AnatomiaClon = ({
             // por ratón (cazado en producción el 01/12/2026 a 1440 px).
             blockSize: '100%',
             overflowY: 'auto',
+
+            // El scroll anchoring del navegador re-ancla el scroll tras cambiar
+            // de clon (el contenido se sustituye y Chromium conserva la posición
+            // relativa), anulando el «vuelve arriba» del salto: fuera, aquí el
+            // que manda es el efecto de clon.perfil.
+            overflowAnchor: 'none',
             boxShadow: 24,
             borderStartStartRadius: { xs: 0, md: 8 },
             borderEndStartRadius: { xs: 0, md: 8 }
@@ -376,7 +513,7 @@ const AnatomiaClon = ({
       ) : (
 
       /* ——— CAPA 2: la anatomía entera ——— */
-      <div className='flex flex-col gap-5 plb-5 pli-5 sm:pli-6'>
+      <div ref={raizCapa2} className='flex flex-col gap-5 plb-5 pli-5 sm:pli-6'>
         {/* cabecera: nombre, oficio y misión */}
         <div className='flex items-start gap-3'>
           <div className='flex-auto'>
@@ -563,79 +700,119 @@ const AnatomiaClon = ({
           {t(CIERRE[clon.perfil] ?? 'anat_cierre_clon')}
         </Typography>
 
-        {/* mini-mapa de la orquesta — solo al pie del modal del director:
-            «el director coordina a los demás» se ve sin leer */}
-        {esRouter && (
-          <>
-            <Divider />
-            <Seccion
-              icono='ri-organization-chart'
-              titulo={t('anat_mapa_titulo')}
-              sub={t('anat_mapa_sub').replace('{n}', String(ORBITA.length))}
+        {/* mini-mapa de la orquesta — al pie de TODOS los modales: «el director
+            coordina a los demás» se ve sin leer, y cada nodo de otro clon es un
+            botón que salta a su anatomía sin cerrar el drawer. El clon abierto
+            ni es botón: lo señalan el halo y aria-current. */}
+        <>
+          <Divider />
+          <Seccion
+            icono='ri-organization-chart'
+            titulo={t('anat_mapa_titulo')}
+            sub={t('anat_mapa_sub').replace('{n}', String(ORBITA.length))}
+          >
+            <Box
+              component='svg'
+              viewBox='0 0 360 170'
+              role='group'
+              aria-label={t('anat_mapa_aria').replace('{n}', String(ORBITA.length))}
+              sx={{
+                inlineSize: '100%',
+                maxInlineSize: 420,
+                display: 'block',
+                mx: 'auto',
+
+                // nodos botón: cursor, foco visible y realce al pasar/focalizar
+                '& g[data-mapa-nodo][role="button"]': { cursor: 'pointer', outline: 'none' },
+                '& g[data-mapa-nodo][role="button"] .anillo-foco': { transition: 'opacity 120ms ease' },
+                '& g[data-mapa-nodo][role="button"]:is(:focus, :focus-visible) .anillo-foco': { opacity: 1 },
+                '& g[data-mapa-nodo][role="button"]:is(:hover, :focus-visible) .nodo-visual': { opacity: 1 }
+              }}
             >
-              <Box
-                component='svg'
-                viewBox='0 0 360 170'
-                role='img'
-                aria-label={t('anat_mapa_aria').replace('{n}', String(ORBITA.length))}
-                sx={{ inlineSize: '100%', maxInlineSize: 420, display: 'block', mx: 'auto' }}
+              <defs>
+                <linearGradient id='anat-orbita' x1='0' y1='0' x2='1' y2='1'>
+                  <stop offset='0%' stopColor='#7A7FFF' />
+                  <stop offset='100%' stopColor='#06C9A8' />
+                </linearGradient>
+              </defs>
+              <style>{'@keyframes anat-nodo-pulso { 0% { opacity: .8; transform: scale(1); } 70% { opacity: 0; transform: scale(2.4); } 100% { opacity: 0; transform: scale(2.4); } }'}</style>
+              {ORBITA.map(o => {
+                const rad = (o.ang * Math.PI) / 180
+                const x = MAPA_CX + MAPA_RX * Math.cos(rad)
+                const y = MAPA_CY - MAPA_RY * Math.sin(rad)
+
+                return <line key={`linea-${o.perfil}`} x1={MAPA_CX} y1={MAPA_CY} x2={x} y2={y} stroke='url(#anat-orbita)' strokeWidth={1.2} opacity={0.45} />
+              })}
+              {/* halo del clon abierto — quieto con prefers-reduced-motion; el key
+                  reinicia la animación al cambiar de clon */}
+              <circle
+                key={`halo-${clon.perfil}`}
+                cx={haloX}
+                cy={haloY}
+                r={10}
+                fill='none'
+                stroke={theme.palette.primary.main}
+                strokeWidth={1.5}
+                style={{
+                  transformOrigin: `${haloX}px ${haloY}px`,
+                  animation: reduced ? 'none' : 'anat-nodo-pulso 2.4s ease-out infinite'
+                }}
+              />
+              {/* el director: botón cuando el modal es de otro clon */}
+              <NodoMapa
+                perfil='clon'
+                nombre='Clon'
+                x={MAPA_CX}
+                y={MAPA_CY}
+                radioVisual={10}
+                etiquetaDy={26}
+                etiquetaSize={10}
+                etiquetaWeight={600}
+                etiquetaPrimaria
+                abierto={esRouter}
+                onNavegar={onNavegar}
+                colorNodo={theme.palette.primary.main}
+                textoPrimario={theme.palette.text.primary}
+                textoSecundario={theme.palette.text.secondary}
+              />
+              {ORBITA.map(o => {
+                const rad = (o.ang * Math.PI) / 180
+                const x = MAPA_CX + MAPA_RX * Math.cos(rad)
+                const y = MAPA_CY - MAPA_RY * Math.sin(rad)
+
+                return (
+                  <NodoMapa
+                    key={`nodo-${o.perfil}`}
+                    perfil={o.perfil}
+                    nombre={nombreDe(o.perfil)}
+                    x={x}
+                    y={y}
+                    radioVisual={6}
+                    etiquetaDy={o.ang === 90 ? -12 : 18}
+                    etiquetaSize={9}
+                    etiquetaWeight={o.perfil === clon.perfil ? 600 : 400}
+                    abierto={o.perfil === clon.perfil}
+                    onNavegar={onNavegar}
+                    colorNodo={theme.palette[COLORES_CLON[o.perfil] ?? 'primary'].main}
+                    textoPrimario={theme.palette.text.primary}
+                    textoSecundario={theme.palette.text.secondary}
+                  />
+                )
+              })}
+            </Box>
+            {/* la pista solo aparece cuando el mapa de verdad navega */}
+            {onNavegar && (
+              <Typography
+                variant='caption'
+                color='text.secondary'
+                sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, mbs: 1 }}
               >
-                <defs>
-                  <linearGradient id='anat-orbita' x1='0' y1='0' x2='1' y2='1'>
-                    <stop offset='0%' stopColor='#7A7FFF' />
-                    <stop offset='100%' stopColor='#06C9A8' />
-                  </linearGradient>
-                </defs>
-                <style>{'@keyframes anat-nodo-pulso { 0% { opacity: .8; transform: scale(1); } 70% { opacity: 0; transform: scale(2.4); } 100% { opacity: 0; transform: scale(2.4); } }'}</style>
-                {ORBITA.map(o => {
-                  const rad = (o.ang * Math.PI) / 180
-                  const x = MAPA_CX + MAPA_RX * Math.cos(rad)
-                  const y = MAPA_CY - MAPA_RY * Math.sin(rad)
-
-                  return <line key={`linea-${o.perfil}`} x1={MAPA_CX} y1={MAPA_CY} x2={x} y2={y} stroke='url(#anat-orbita)' strokeWidth={1.2} opacity={0.45} />
-                })}
-                {/* halo del director — quieto con prefers-reduced-motion */}
-                <circle
-                  cx={MAPA_CX}
-                  cy={MAPA_CY}
-                  r={10}
-                  fill='none'
-                  stroke={theme.palette.primary.main}
-                  strokeWidth={1.5}
-                  style={{
-                    transformOrigin: `${MAPA_CX}px ${MAPA_CY}px`,
-                    animation: reduced ? 'none' : 'anat-nodo-pulso 2.4s ease-out infinite'
-                  }}
-                />
-                <circle cx={MAPA_CX} cy={MAPA_CY} r={10} fill={theme.palette.primary.main} />
-                <text x={MAPA_CX} y={MAPA_CY + 26} textAnchor='middle' fontSize={10} fontWeight={600} fill={theme.palette.text.primary}>
-                  Clon
-                </text>
-                {ORBITA.map(o => {
-                  const rad = (o.ang * Math.PI) / 180
-                  const x = MAPA_CX + MAPA_RX * Math.cos(rad)
-                  const y = MAPA_CY - MAPA_RY * Math.sin(rad)
-
-                  return (
-                    <g key={`nodo-${o.perfil}`}>
-                      <circle cx={x} cy={y} r={6} fill={theme.palette[COLORES_CLON[o.perfil] ?? 'primary'].main} opacity={0.85} />
-                      <text
-                        x={x}
-                        y={o.ang === 90 ? y - 12 : y + 18}
-                        textAnchor='middle'
-                        fontSize={9}
-                        fill={theme.palette.text.secondary}
-                        style={{ textTransform: 'capitalize' }}
-                      >
-                        {o.perfil}
-                      </text>
-                    </g>
-                  )
-                })}
-              </Box>
-            </Seccion>
-          </>
-        )}
+                <i className='ri-cursor-line' aria-hidden style={{ fontSize: 12 }} />
+                {t('anat_mapa_pista')}
+              </Typography>
+            )}
+          </Seccion>
+        </>
       </div>
       )}
     </Drawer>

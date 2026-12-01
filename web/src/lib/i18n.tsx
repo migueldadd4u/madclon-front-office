@@ -502,6 +502,10 @@ const STR = {
     es: 'Esquema: el clon director en el centro coordina a los otros {n} clones, conectado a cada uno',
     en: 'Diagram: the conductor clone at the center coordinates the other {n} clones, connected to each one'
   },
+  anat_mapa_pista: {
+    es: 'pulsa un nodo para ver ese clon',
+    en: 'press a node to see that clone'
+  },
   anat_cierre_clon: {
     es: 'El director que no duerme: mientras la casa descansa, reparte el trabajo de mañana.',
     en: 'The conductor that never sleeps: while the house rests, it hands out tomorrow’s work.'
