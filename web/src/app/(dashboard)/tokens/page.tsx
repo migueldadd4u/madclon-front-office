@@ -169,6 +169,7 @@ const TokensPage = () => {
                 {observaciones.length > 0 && <Typography variant='body2'>
                   {t('consumo_mayor')}: {fmtCorto(Math.max(c.ventana_30d ?? 0, mayorTokens?.tokens ?? 0), lang)} tokens. {t('consumo_solape')}
                 </Typography>}
+                {observaciones.length > 0 && <Typography variant='body2' color='text.secondary'>{t('consumo_puente')}</Typography>}
                 {observaciones.map(o => <Typography key={o.source} variant='caption' color='text.secondary'>
                   {o.source}: {o.approximate_tokens ? '≈ ' : ''}{fmtCorto(o.tokens, lang)} tokens · ≈ {fmtImporte(o.amount, lang)} {o.currency} {t('consumo_lista')} · {o.manual ? o.observed_at.slice(0, 10) : o.observed_at} · {o.manual ? t('consumo_captura') : t('consumo_local')}
                 </Typography>)}

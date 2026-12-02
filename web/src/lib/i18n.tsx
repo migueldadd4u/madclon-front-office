@@ -332,7 +332,11 @@ const STR = {
 
   consumo_alcance: { es: 'El contador y los desgloses siguientes corresponden al registro del clon; CodexBar se contrasta aparte en la valoración de 30 días.', en: 'The counters and breakdowns below cover the clone register; CodexBar is compared separately in the valuation.' },
   consumo_manual: { es: 'Observación manual, no lectura en vivo. Equivalente a precio de lista; no dinero pagado. Mayor valoración disponible en EUR; las coberturas difieren y no se suman.', en: 'Manual observation, not a live reading. List-price equivalent, not money paid. Highest available EUR valuation; coverage differs and sources are not added together.' },
-  consumo_mayor: { es: 'Mayor registro disponible de 30 días', en: 'Largest available record' },
+  consumo_mayor: { es: 'Mayor registro disponible de 30 días', en: 'Largest available record over 30 days' },
+  consumo_puente: {
+    es: 'Por qué tanta distancia: el registro del clon cuenta lo que pasa por su propio motor; CodexBar lee el historial de Codex y Claude Code de todo este Mac, también las sesiones largas de los agentes que trabajan en él. En esas sesiones cada paso reenvía la conversación entera, y la mayor parte de su volumen es conversación releída.',
+    en: 'Why the gap: the clone register counts what goes through the clone’s own engine; CodexBar reads the Codex and Claude Code history of this whole Mac, including the long sessions of the agents that work on it. In those sessions every step resends the whole conversation, and most of their volume is re-read conversation.'
+  },
   consumo_solape: { es: 'Fuentes con coberturas distintas; no es un total deduplicado del clon.', en: 'Sources have different coverage; this is not a deduplicated clone total.' },
   consumo_lista: { es: 'a precio de lista', en: 'at list price' },
   consumo_captura: { es: 'captura manual', en: 'manual screenshot' },
