@@ -80,9 +80,9 @@ const TokensPage = () => {
             <Card className='bs-full fo-card-hover border border-solid border-success'>
               <CardContent className='flex flex-col gap-1'>
                 <Typography variant='body2' color='customColors.textoLogro' fontWeight={600}>{t('tokens_medido')}</Typography>
-                <Typography variant='h3' className='font-mono'><CountUp to={c.medido_tokens} format={fmtCorto} /></Typography>
+                <Typography variant='h3' className='font-mono'><CountUp to={c.medido_tokens} format={n => fmtCorto(n, lang)} /></Typography>
                 <Typography variant='caption' color='text.secondary' className='font-mono'>
-                  {fmt(c.medido_tokens)} tokens · {fmt(c.medido_llamadas)} {t('tokens_llamadas')}
+                  {fmt(c.medido_tokens, lang)} tokens · {fmt(c.medido_llamadas, lang)} {t('tokens_llamadas')}
                 </Typography>
               </CardContent>
             </Card>
@@ -91,9 +91,9 @@ const TokensPage = () => {
             <Card className='bs-full fo-card-hover'>
               <CardContent className='flex flex-col gap-1'>
                 <Typography variant='body2' color='text.secondary' fontWeight={600}>{t('tokens_estimado')}</Typography>
-                <Typography variant='h3' className='font-mono'><CountUp to={c.estimado_tokens} format={fmtCorto} /></Typography>
+                <Typography variant='h3' className='font-mono'><CountUp to={c.estimado_tokens} format={n => fmtCorto(n, lang)} /></Typography>
                 <Typography variant='caption' color='text.secondary' className='font-mono'>
-                  {t('tokens_banda')}: {fmtCorto(c.banda_p25)} – {fmtCorto(c.banda_p75)}
+                  {t('tokens_banda')}: {fmtCorto(c.banda_p25, lang)} – {fmtCorto(c.banda_p75, lang)}
                 </Typography>
               </CardContent>
             </Card>
@@ -102,9 +102,9 @@ const TokensPage = () => {
             <Card className='bs-full fo-card-hover'>
               <CardContent className='flex flex-col gap-1'>
                 <Typography variant='body2' fontWeight={600}>{t('tokens_total')}</Typography>
-                <Typography variant='h3' className='font-mono'><CountUp to={c.total_tokens} format={fmtCorto} /></Typography>
+                <Typography variant='h3' className='font-mono'><CountUp to={c.total_tokens} format={n => fmtCorto(n, lang)} /></Typography>
                 <Typography variant='caption' color='text.secondary' className='font-mono'>
-                  {fmt(c.total_llamadas)} {t('tokens_llamadas')}
+                  {fmt(c.total_llamadas, lang)} {t('tokens_llamadas')}
                 </Typography>
               </CardContent>
             </Card>
@@ -141,7 +141,7 @@ const TokensPage = () => {
                     { l: t('tokens_hoy'), v: c.hoy }
                   ].map(w => (
                     <Card key={w.l} variant='outlined' className='flex-auto text-center p-3'>
-                      <Typography variant='h6' className='font-mono'>{fmtCorto(w.v)}</Typography>
+                      <Typography variant='h6' className='font-mono'>{fmtCorto(w.v, lang)}</Typography>
                       <Typography variant='caption' color='text.secondary'>{w.l}</Typography>
                     </Card>
                   ))}
@@ -167,10 +167,10 @@ const TokensPage = () => {
                   {eurosMayor ? `${eurosMayor.source} · ${eurosMayor.manual ? eurosMayor.observed_at.slice(0, 10) : eurosMayor.observed_at} · ${t('consumo_manual')}` : t('eur_nota')}
                 </Typography>
                 {observaciones.length > 0 && <Typography variant='body2'>
-                  {t('consumo_mayor')}: {fmtCorto(Math.max(c.ventana_30d ?? 0, mayorTokens?.tokens ?? 0))} tokens. {t('consumo_solape')}
+                  {t('consumo_mayor')}: {fmtCorto(Math.max(c.ventana_30d ?? 0, mayorTokens?.tokens ?? 0), lang)} tokens. {t('consumo_solape')}
                 </Typography>}
                 {observaciones.map(o => <Typography key={o.source} variant='caption' color='text.secondary'>
-                  {o.source}: {o.approximate_tokens ? '≈ ' : ''}{fmtCorto(o.tokens)} tokens · ≈ {fmtImporte(o.amount, lang)} {o.currency} {t('consumo_lista')} · {o.manual ? o.observed_at.slice(0, 10) : o.observed_at} · {o.manual ? t('consumo_captura') : t('consumo_local')}
+                  {o.source}: {o.approximate_tokens ? '≈ ' : ''}{fmtCorto(o.tokens, lang)} tokens · ≈ {fmtImporte(o.amount, lang)} {o.currency} {t('consumo_lista')} · {o.manual ? o.observed_at.slice(0, 10) : o.observed_at} · {o.manual ? t('consumo_captura') : t('consumo_local')}
                 </Typography>)}
                 <Typography variant='caption' color='customColors.textoLogro' fontWeight={600}>{t('consumo_no_factura')}</Typography>
               </CardContent>
@@ -203,7 +203,7 @@ const TokensPage = () => {
                         border: '1px solid var(--mui-palette-divider)',
                         borderRadius: 8
                       }}
-                      formatter={(v: number) => [`${fmt(v)} tokens`, '']}
+                      formatter={(v: number) => [`${fmt(v, lang)} tokens`, '']}
                     />
                     <Bar dataKey='tokens' radius={[0, 4, 4, 0]} isAnimationActive={false}>
                       {datosClon.map((d, i) => (
@@ -233,8 +233,8 @@ const TokensPage = () => {
                     {tokens.por_modelo.slice(0, 8).map(m => (
                       <TableRow key={m.modelo} hover>
                         <TableCell><span className='font-mono text-sm'>{m.modelo}</span></TableCell>
-                        <TableCell align='right'><span className='font-mono'>{fmtCorto(m.total)}</span></TableCell>
-                        <TableCell align='right'><span className='font-mono text-textSecondary'>{fmt(m.llamadas)}</span></TableCell>
+                        <TableCell align='right'><span className='font-mono'>{fmtCorto(m.total, lang)}</span></TableCell>
+                        <TableCell align='right'><span className='font-mono text-textSecondary'>{fmt(m.llamadas, lang)}</span></TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

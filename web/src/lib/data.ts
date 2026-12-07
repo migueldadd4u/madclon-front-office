@@ -233,27 +233,15 @@ export type PanelData = {
 
 // ---------------------------------------------------------------- formatos
 
-const nf = new Intl.NumberFormat('es-ES')
-
-export function fmt(n: number | null | undefined): string {
-  if (n === null || n === undefined || Number.isNaN(n)) return '—'
-
-  return nf.format(n)
+// Las cifras salen de lib/cifras.mjs: sin idioma, en español (la salida de siempre);
+// con `lang`, con el separador, el decimal y el sufijo de quien lee (T-03).
+export function fmt(n: number | null | undefined, lang?: string): string {
+  return fmtCifra(n, lang)
 }
 
-/** 451.208.022 -> "451 M" · 76.511.939 -> "76,5 M" */
-export function fmtCorto(n: number | null | undefined): string {
-  if (n === null || n === undefined) return '—'
-
-  if (Math.abs(n) >= 1_000_000) {
-    const v = n / 1_000_000
-
-    return `${v >= 100 ? Math.round(v) : v.toFixed(1).replace('.', ',')} M`
-  }
-
-  if (Math.abs(n) >= 10_000) return `${Math.round(n / 1000)} mil`
-
-  return fmt(n)
+/** 451.208.022 -> "451 M" · 76.511.939 -> "76,5 M" (es) / "76.5 M" (en) */
+export function fmtCorto(n: number | null | undefined, lang?: string): string {
+  return fmtCifraCorta(n, lang)
 }
 
 export function fmtFecha(iso: string | null | undefined, conHora = true): string {
@@ -268,6 +256,8 @@ export function fmtFecha(iso: string | null | undefined, conHora = true): string
 // ---------------------------------------------------------------- carga
 
 import { useEffect, useState } from 'react'
+
+import { fmtCifra, fmtCifraCorta } from './cifras.mjs'
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
