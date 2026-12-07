@@ -31,9 +31,9 @@ const PLANTILLAS_ES: Plantilla[] = [
     const v = d.tokens.contador.ventana_30d
 
     if (!v) return null
-    const paginas = fmt(Math.round(v / 500))
+    const paginas = fmt(Math.round(v / 500), 'es')
 
-    return `Este mes he pensado ${fmtCorto(v)} tokens — palabras pensadas, la unidad de trabajo de una IA. Traducido a vuestro mundo: he leído y escrito el equivalente a unas ${paginas} páginas. No cobro horas extra — solo electricidad y buenas preguntas.`
+    return `Este mes he pensado ${fmtCorto(v, 'es')} tokens — palabras pensadas, la unidad de trabajo de una IA. Traducido a vuestro mundo: he leído y escrito el equivalente a unas ${paginas} páginas. No cobro horas extra — solo electricidad y buenas preguntas.`
   },
 
   // 2 · las propuestas que esperan decisión humana
@@ -73,7 +73,7 @@ const PLANTILLAS_ES: Plantilla[] = [
 
     if (!n) return null
 
-    return `Guardo ${fmt(n)} fichas de personas, cada una revisada con evidencia antes de entrar en mi memoria. Recordar no es acumular datos: es saber qué importa cuando alguien vuelve a llamar.`
+    return `Guardo ${fmt(n, 'es')} fichas de personas, cada una revisada con evidencia antes de entrar en mi memoria. Recordar no es acumular datos: es saber qué importa cuando alguien vuelve a llamar.`
   },
 
   // 6 · la medida contra uno mismo
@@ -89,9 +89,9 @@ const PLANTILLAS_EN: Plantilla[] = [
     const v = d.tokens.contador.ventana_30d
 
     if (!v) return null
-    const paginas = fmt(Math.round(v / 500))
+    const paginas = fmt(Math.round(v / 500), 'en')
 
-    return `This month I have thought ${fmtCorto(v)} tokens — words thought, the unit of work of an AI. In your terms: I have read and written the equivalent of about ${paginas} pages. I don't charge overtime — just electricity and good questions.`
+    return `This month I have thought ${fmtCorto(v, 'en')} tokens — words thought, the unit of work of an AI. In your terms: I have read and written the equivalent of about ${paginas} pages. I don't charge overtime — just electricity and good questions.`
   },
   d => {
     const n = d.overview.gtd.propuestas
@@ -120,7 +120,7 @@ const PLANTILLAS_EN: Plantilla[] = [
 
     if (!n) return null
 
-    return `I keep ${fmt(n)} records of people, each one reviewed with evidence before entering my memory. Remembering is not hoarding data: it is knowing what matters when someone calls again.`
+    return `I keep ${fmt(n, 'en')} records of people, each one reviewed with evidence before entering my memory. Remembering is not hoarding data: it is knowing what matters when someone calls again.`
   },
   d => {
     const fecha = d.tokens.linea_base_fecha

@@ -24,7 +24,7 @@ const reemplaza = (plantilla: string, valores: Record<string, string>) =>
   Object.entries(valores).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, v), plantilla)
 
 const ProgresoDia = ({ data }: { data: PanelData }) => {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   const puntos = data.serie.serie.filter(p => p.contexto?.tokens != null)
 
   const [montado, setMontado] = useState(false)
@@ -48,7 +48,7 @@ const ProgresoDia = ({ data }: { data: PanelData }) => {
     <div className='flex flex-col gap-2'>
       <div className='flex flex-wrap items-baseline justify-between gap-2'>
         <Typography variant='body2' fontWeight={500}>
-          {reemplaza(t('pd_frase'), { pct: String(pct), tokens: fmtCorto(ultimo), media: fmtCorto(Math.round(media)) })}
+          {reemplaza(t('pd_frase'), { pct: String(pct), tokens: fmtCorto(ultimo, lang), media: fmtCorto(Math.round(media), lang) })}
         </Typography>
         <Typography variant='caption' color='text.secondary' className='font-mono'>
           {pct} %

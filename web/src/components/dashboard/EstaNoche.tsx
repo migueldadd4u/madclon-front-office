@@ -32,9 +32,9 @@ const EstaNoche = ({ data }: { data: PanelData }) => {
 
   if (!ultimo?.contexto) return null
 
-  const tokens = fmtCorto(ultimo.contexto.tokens ?? 0)
-  const llamadas = fmt(ultimo.contexto.llamadas ?? 0)
-  const tareas = fmt(ultimo.contexto.tareas_hechas ?? 0)
+  const tokens = fmtCorto(ultimo.contexto.tokens ?? 0, lang)
+  const llamadas = fmt(ultimo.contexto.llamadas ?? 0, lang)
+  const tareas = fmt(ultimo.contexto.tareas_hechas ?? 0, lang)
   const saludRaw = data.overview.salud_global ?? ''
 
   const salud = saludRaw.includes('🟢')
