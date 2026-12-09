@@ -26,7 +26,7 @@ type Props = { data: PanelData; diasVida: number }
  * con prefers-reduced-motion.
  */
 const ConsolaClon = ({ data, diasVida }: Props) => {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   const [, setClics] = useState(0)
   const [abierta, setAbierta] = useState(false)
   const [lineasVisibles, setLineasVisibles] = useState(0)
@@ -37,12 +37,12 @@ const ConsolaClon = ({ data, diasVida }: Props) => {
 
   const lineas: string[] = [
     '$ madclon --pulso',
-    `${t('consola_dias')}: ${fmt(diasVida)}`,
-    `${t('consola_trabajo')}: ${fmtCorto(tokens.contador.ventana_30d)} · ${fmt(tokens.contador.medido_llamadas)} ${t('tokens_llamadas')}`,
+    `${t('consola_dias')}: ${fmt(diasVida, lang)}`,
+    `${t('consola_trabajo')}: ${fmtCorto(tokens.contador.ventana_30d, lang)} · ${fmt(tokens.contador.medido_llamadas, lang)} ${t('tokens_llamadas')}`,
     `${t('consola_rutinas')}: ${cronsOk}/${overview.crons.length} ${t('consola_verde')}`,
     `${t('consola_gateways')}: ${overview.gateways?.length ?? '—'}`,
     `${t('consola_cobertura')}: ${tokens.contador.cobertura_pct ?? '—'} %`,
-    `${t('consola_propuestas')}: ${fmt(overview.gtd.propuestas)}`,
+    `${t('consola_propuestas')}: ${fmt(overview.gtd.propuestas, lang)}`,
     `${t('consola_salud')}: ${overview.salud_global?.replace(/[🟢🟡🔴]/g, '').trim() || '—'}`,
     `${t('consola_cierra')}`
   ]

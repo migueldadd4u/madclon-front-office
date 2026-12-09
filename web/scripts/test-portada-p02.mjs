@@ -127,15 +127,25 @@ try {
         const texto = await live.innerText()
         const fecha = new Date(d.fecha).toLocaleDateString(caso.idioma === 'en' ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long' })
         assert.ok(texto.toLowerCase().includes(fecha.toLowerCase()), `día anunciado coincide con fuente: ${fecha}`)
-        assert.ok(texto.includes(new Intl.NumberFormat('es-ES').format(d.contexto?.tareas_hechas ?? 0)), 'tareas anunciadas coinciden con dato público')
-        const tokensAnunciados = /:\s*([\d.,\u00a0 ]+?)\s*(M|mil)?\s+(?:de trabajo de IA|of AI work)/.exec(texto)
+
+        // Desde T-05 (07/12/2026) la portada escribe sus cifras con el formato del idioma
+        // de quien lee: en inglés el punto es el decimal, la coma separa los miles y el
+        // sufijo de millares es «K». Este lector leía siempre en español, así que daba por
+        // bueno «36,8 M» en una página inglesa y habría leído «36.8 M» como 368 millones.
+        const ingles = caso.idioma === 'en'
+        const nf = new Intl.NumberFormat(ingles ? 'en-GB' : 'es-ES')
+
+        assert.ok(texto.includes(nf.format(d.contexto?.tareas_hechas ?? 0)), 'tareas anunciadas coinciden con dato público')
+        const tokensAnunciados = /:\s*([\d.,\u00a0 ]+?)\s*(M|mil|K)?\s+(?:de trabajo de IA|of AI work)/.exec(texto)
 
         assert.ok(tokensAnunciados, 'el anuncio contiene volumen de tokens')
         const cantidad = tokensAnunciados[1].trim()
         const unidad = tokensAnunciados[2]
-        const escala = unidad === 'M' ? 1e6 : unidad === 'mil' ? 1e3 : 1
-        const valor = Number(cantidad.replace(/\./g, '').replace(',', '.')) * escala
-        const resolucion = unidad === 'M' ? (cantidad.includes(',') ? 1e5 : 1e6) : escala
+        const escala = unidad === 'M' ? 1e6 : unidad === 'mil' || unidad === 'K' ? 1e3 : 1
+        const miles = ingles ? /,/g : /\./g
+        const decimal = ingles ? '.' : ','
+        const valor = Number(cantidad.replace(miles, '').replace(decimal, '.')) * escala
+        const resolucion = unidad === 'M' ? (cantidad.includes(decimal) ? 1e5 : 1e6) : escala
 
         assert.ok(Math.abs(valor - (d.contexto?.tokens ?? 0)) <= resolucion / 2 + 1, 'tokens anunciados corresponden al día elegido, dentro de su redondeo visible')
       }

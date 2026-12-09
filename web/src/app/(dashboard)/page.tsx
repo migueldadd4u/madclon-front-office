@@ -162,11 +162,11 @@ const InicioPage = () => {
             <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <StatCard
                 icon='ri-token-swap-line'
-                valor={fmtCorto(tokens.contador.ventana_30d)}
+                valor={fmtCorto(tokens.contador.ventana_30d, lang)}
                 countTo={tokens.contador.ventana_30d}
-                countFormat={fmtCorto}
+                countFormat={n => fmtCorto(n, lang)}
                 label={t('home_stat_tokens')}
-                detalle={`${fmt(tokens.contador.ventana_30d)} tokens`}
+                detalle={`${fmt(tokens.contador.ventana_30d, lang)} tokens`}
                 color='primary'
               />
             </Grid>
@@ -304,13 +304,13 @@ const InicioPage = () => {
                                 <div className='flex items-center gap-2 mbs-1'>
                                   <span className='inline-block bs-2 is-2 rounded-sm' style={{ background: 'var(--mui-palette-primary-main)' }} />
                                   <Typography variant='caption'>
-                                    {fmtCorto(d.tokens)} · {t('home_pulso_tooltip_tokens')}
+                                    {fmtCorto(d.tokens, lang)} · {t('home_pulso_tooltip_tokens')}
                                   </Typography>
                                 </div>
                                 <div className='flex items-center gap-2'>
                                   <span className='inline-block bs-2 is-2 rounded-sm' style={{ background: '#06C9A8' }} />
                                   <Typography variant='caption'>
-                                    {fmt(d.tareas)} · {t('home_pulso_tooltip_tareas')}
+                                    {fmt(d.tareas, lang)} · {t('home_pulso_tooltip_tareas')}
                                   </Typography>
                                 </div>
                                 {pct !== null && (
@@ -353,8 +353,8 @@ const InicioPage = () => {
                       <Typography variant='body2' fontWeight={500} className='first-letter:uppercase'>
                         {reemplaza(t('pulso_dia_sel'), {
                           fecha: pts[diaSel].fechaLarga,
-                          tokens: fmtCorto(pts[diaSel].tokens),
-                          tareas: fmt(pts[diaSel].tareas),
+                          tokens: fmtCorto(pts[diaSel].tokens, lang),
+                          tareas: fmt(pts[diaSel].tareas, lang),
                           pct: String(pctDia(pts[diaSel].tokens) ?? 0)
                         })}
                       </Typography>
