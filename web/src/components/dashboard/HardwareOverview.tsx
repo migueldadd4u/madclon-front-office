@@ -53,7 +53,7 @@ export default function HardwareOverview({ hardware }: {hardware: unknown}) {
         const ram = sample?.ram_total_bytes != null && sample.ram_total_bytes > 0 && sample.ram_available_bytes != null ? 100 * (1 - sample.ram_available_bytes / sample.ram_total_bytes) : null
         const stamp = sample?.sampled_at ? new Date(sample.sampled_at).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { timeZone: 'UTC' }) + ' UTC' : missing
 
-        return <Grid key={machine.id} size={{ xs: 12, sm: 6 }}>
+        return <Grid key={machine.id} size={{ xs: 12, sm: 6, lg: 4 }}>
           <Card sx={{ height: '100%' }}>
             <CardActionArea component={Link} href='/hardware' sx={{ height: '100%', '&:focus-visible': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: -3 } }}>
               <CardContent>
