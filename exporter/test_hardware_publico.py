@@ -46,10 +46,12 @@ class PublicHardwareTest(unittest.TestCase):
             self.assertEqual(hw.run(['fixed']), '')
 
     def test_both_failed_hosts_still_present(self):
-        with patch.object(hw, 'collect_mac', side_effect=RuntimeError('CANARY')), patch.object(hw, 'collect_dgx', return_value={}):
+        with patch.object(hw, 'collect_mac', side_effect=RuntimeError('CANARY')), patch.object(hw, 'collect_dgx', return_value={}), \
+                patch.object(hw, 'collect_geekom', side_effect=RuntimeError('CANARY')), patch.object(hw, 'count_mac_sessions', side_effect=OSError('CANARY')):
             result = hw.collect_public_hardware()
-        self.assertEqual(result['version'], 1)
-        self.assertEqual([h['id'] for h in result['hosts']], ['mac', 'dgx'])
+        self.assertEqual(result['version'], 2)
+        self.assertEqual([h['id'] for h in result['hosts']], ['mac', 'dgx', 'geekom'])
+        self.assertEqual(result['agentes'], {'mac': None, 'esperando': None, 'por_tipo': None, 'dgx': None})
         self.assertTrue(all(h['sampled_at'] is None for h in result['hosts']))
         self.assertNotIn('CANARY', json.dumps(result))
 
@@ -75,7 +77,7 @@ class PublicHardwareTest(unittest.TestCase):
         with patch.object(hw.platform, 'system', return_value='Darwin'), patch.object(hw, 'run', side_effect=fake_run), patch.object(hw.os, 'statvfs', side_effect=OSError('CANARY')):
             host = hw.public_host('mac', hw.collect_mac())
         self.assertIsNone(host['sampled_at'])
-        self.assertLessEqual(sum(timeout for command, timeout in commands), 11)
+        self.assertLessEqual(sum(timeout for command, timeout in commands), 13)
         self.assertEqual(len(commands), 5)
         self.assertNotIn('CANARY', json.dumps(host))
 
@@ -103,3 +105,37 @@ class PublicHardwareTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PublicAgentsAndGeekomTest(unittest.TestCase):
+    def test_geekom_uses_fixed_alias(self):
+        with patch.object(hw, 'run', return_value='{"gpu_percent":3,"hostname":"CANARY"}') as run:
+            host = hw.public_host('geekom', hw.collect_geekom())
+        self.assertEqual(run.call_args[0][0], ['/usr/bin/ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=3', 'geekom', 'python3', '-'])
+        self.assertEqual(host['gpu_percent'], 3)
+        self.assertNotIn('CANARY', json.dumps(host))
+
+    def test_unknown_host_rejected(self):
+        with self.assertRaises(ValueError):
+            hw.public_host('CANARY-laptop', {})
+
+    def test_sessions_only_counts_by_fixed_type(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            for name in ('claude__abc-1', 'claude__abc-1.bloqueada', 'codex__x9', 'CANARY-secreto__1', 'raro__z',
+                         'notas.txt', 'claude__mal/ruta'.replace('/', '_')):
+                open(os.path.join(d, name), 'w').write('dir=/Users/CANARY/proyecto\n')
+            counted = hw.count_mac_sessions(d)
+            agents = hw.public_agents(counted, {'agent_sessions': 2})
+        self.assertEqual(agents['mac'], 3)
+        self.assertEqual(agents['esperando'], 1)
+        self.assertEqual(agents['por_tipo']['claude'], 1)
+        self.assertEqual(agents['por_tipo']['codex'], 1)
+        self.assertEqual(agents['por_tipo']['otros'], 1)
+        self.assertEqual(agents['dgx'], 2)
+        self.assertNotIn('CANARY', json.dumps(agents))
+        self.assertNotIn('raro', json.dumps(agents))
+
+    def test_missing_sessions_dir_is_unknown_not_zero(self):
+        self.assertIsNone(hw.count_mac_sessions('/nonexistent/CANARY'))
+        self.assertIsNone(hw.public_agents(None, {'agent_sessions': 'CANARY'})['dgx'])

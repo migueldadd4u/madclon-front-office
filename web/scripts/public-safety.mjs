@@ -10,6 +10,7 @@
 //   - privacidad del propio gate: nunca imprime valores inspeccionados.
 
 import { isPublicHardware } from '../src/lib/hardware-public.mjs'
+import { isPublicAduana } from '../src/lib/aduana-public.mjs'
 
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -247,6 +248,10 @@ function validateLegacyDocument(name, value, source, file, findings, vetados) {
 
   if (name === 'overview.json' && Object.hasOwn(value, 'hardware') && !isPublicHardware(value.hardware)) {
     findings.push(finding('PUBLIC_HARDWARE_INVALID', file, 'hardware'))
+  }
+
+  if (name === 'overview.json' && Object.hasOwn(value, 'aduana') && value.aduana !== null && !isPublicAduana(value.aduana)) {
+    findings.push(finding('PUBLIC_ADUANA_INVALID', file, 'aduana'))
   }
 
   // Los textos se sacan de `source` (lo que de verdad se sirve) si es JSON válido.
