@@ -350,3 +350,21 @@ es_texto: Levantar un clon nuevo queda hoy escrito como un proceso repetible, de
 en_titulo: The mould is written down
 en_texto: Bringing up a new clone is written down today as a repeatable process, distilled from the clone that had just been brought up. It is what the project had been after since July: that what is learned with one clone serves as the recipe for the next.
 fuente: 2026-11-22_handoff_v6-94-bitacora-2026-11-02-a-2026-11-22.md §4.3 (commit 1447fb63c, 15/11 13:23)
+
+### 2026-11-30
+icono: ri-hard-drive-2-line
+color: warning
+es_titulo: La copia que no salía de casa
+es_texto: El robot que sube la memoria privada del clon a su copia de fuera llevaba días sin subir nada. Lo paraba la guardia que vigila que no se escape ningún secreto: apartaba los ficheros dudosos, y con ellos a medio apartar la subida se negaba entera. Mientras tanto, la memoria vivía solo en el ordenador de casa, y los apuntes diarios de esos días no lo vieron. Se arregló hoy. La lección: una copia que no sube no es una copia, y quien protege también puede ser quien bloquea.
+en_titulo: The copy that never left home
+en_texto: The robot that uploads the clone's private memory to its outside copy had gone days without uploading anything. It was being stopped by the guard that makes sure no secret slips out: it set the doubtful files aside, and with them half set aside the whole upload refused to go. Meanwhile, the memory lived only on the computer at home, and the daily notes from those days did not see it. It was fixed today. The lesson: a copy that does not upload is not a copy, and the one who protects can also be the one who blocks.
+fuente: 2026-12-13_handoff_v6-95-bitacora-2026-11-23-a-2026-12-13.md §4.5 (commit 7d8916a3e, 30/11 18:26; c0a99995a, 30/11 19:25)
+
+### 2026-12-05
+icono: ri-checkbox-circle-line
+color: success
+es_titulo: Lo prometido, venga por donde venga
+es_texto: El clon ya recogía lo que MAD prometía en una llamada grabada. Hoy entran también el correo y la mensajería. Todo va al mismo registro, con su origen y su hora, y sale en el mismo resumen al final del día. Lo que solo puede hacer MAD va a su lista; lo que el clon puede hacer sin él, lo hace. Y queda escrita una norma: lo que el clon no sepa de una conversación, lo pregunta en vez de dejarlo sin nombre. La lección: cada canal con su propia lista es otro sitio donde se pierde algo.
+en_titulo: What was promised, wherever it came from
+en_texto: The clone already picked up what MAD promised on a recorded call. Today mail and messaging come in too. Everything goes into the same register, with its origin and its time, and comes out in the same summary at the end of the day. What only MAD can do goes to his list; what the clone can do without him, it does. And a rule is written down: whatever the clone does not know about a conversation, it asks instead of leaving it unnamed. The lesson: every channel with its own list is another place where something gets lost.
+fuente: 2026-12-13_handoff_v6-95-bitacora-2026-11-23-a-2026-12-13.md §4.1 (commits 11915b11e 05/12 00:23, d31fc3602 05/12 00:38, caeca6cc8 05/12 00:41)
