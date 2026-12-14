@@ -31,6 +31,7 @@ const STR = {
   nav_eficiencia: { es: 'Eficiencia', en: 'Efficiency' },
   nav_actividad: { es: 'Actividad', en: 'Activity' },
   nav_retos: { es: 'Retos', en: 'Challenges' },
+  nav_como_funciona: { es: 'Cómo funciona', en: 'How it works' },
   nav_funcionalidades: { es: 'Lo que sabe hacer', en: 'What it can do' },
   nav_novedades: { es: 'Qué hay de nuevo', en: "What's new" },
   nav_historia: { es: 'Historia', en: 'Story' },
@@ -803,6 +804,7 @@ export type StrKey = keyof typeof STR
 
 const SECCIONES: Record<string, StrKey> = {
   retos: 'nav_retos',
+  'como-funciona': 'nav_como_funciona',
   funcionalidades: 'nav_funcionalidades',
   novedades: 'nav_novedades',
   flota: 'nav_flota',
