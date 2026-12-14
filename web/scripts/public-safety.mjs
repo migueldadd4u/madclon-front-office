@@ -831,6 +831,7 @@ const OUTPUT_ROUTE_DIRECTORIES = new Set([
   '404',
   '_not-found',
   'actividad',
+  'como-funciona',
   'eficiencia',
   'flota',
   'funcionalidades',

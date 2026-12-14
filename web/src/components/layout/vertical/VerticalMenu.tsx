@@ -96,6 +96,9 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
         <MenuItem href='/retos' icon={<i className='ri-focus-3-line' />}>
           {t('nav_retos')}
         </MenuItem>
+        <MenuItem href='/como-funciona' icon={<i className='ri-route-line' />}>
+          {t('nav_como_funciona')}
+        </MenuItem>
         <MenuItem href='/funcionalidades' icon={<i className='ri-apps-2-line' />}>
           {t('nav_funcionalidades')}
         </MenuItem>
