@@ -66,7 +66,30 @@ export type Overview = {
   /** «Lo que sabe hacer el clon» (14/12/2026): recuentos por área y peldaño; con nombre, solo lo
    * que su ficha marca público. Lo calcula el panel privado; el exportador lo valida y lo copia. */
   funcionalidades?: FuncionalidadesPublicas
+
+  /** «Qué hay de nuevo» (14/12/2026): recuentos de lo que llega a producción y, con título, solo lo
+   * que cambia en este escaparate. Lo escribe el pase a producción del panel privado. */
+  novedades?: NovedadesPublicas
 }
+
+export const PRUEBAS_NOVEDAD = ['terminado', 'funcionamiento', 'github', 'tailscale', 'aviso'] as const
+export type PruebaNovedad = (typeof PRUEBAS_NOVEDAD)[number]
+
+export type NovedadEscaparate = { fecha: string; titulo: string; que_hace: string; donde: string | null }
+
+export type NovedadesPublicas =
+  | { estado: 'en revisión' }
+  | {
+      estado: 'ok'
+      version: number
+      actualizado: string
+      total: number
+      cinco_pruebas: number
+      por_prueba: Record<PruebaNovedad, number>
+      por_destino: { panel: number; servicios: number; escaparate: number; otros: number }
+      por_semana: { semana: string; n: number }[]
+      escaparate: NovedadEscaparate[]
+    }
 
 export const PELDANOS_FUNCIONALIDAD = ['idea', 'especificada', 'construida', 'en_vivo', 'probada_usuario', 'guardia'] as const
 export type PeldanoFuncionalidad = (typeof PELDANOS_FUNCIONALIDAD)[number]
