@@ -35,7 +35,7 @@ import { auditPublicSafety, formatFinding } from './public-safety.mjs'
 const RAIZ = resolve(process.cwd())
 const BASE = '/madclon-front-office'
 const PUERTO = Number(process.env.GATE_PORT || 4173)
-const PAGINAS = ['', 'retos', 'flota', 'hardware', 'salud', 'tokens', 'eficiencia', 'actividad', 'historia', 'preguntas']
+const PAGINAS = ['', 'retos', 'funcionalidades', 'flota', 'hardware', 'salud', 'tokens', 'eficiencia', 'actividad', 'historia', 'preguntas']
 const rapido = process.argv.includes('--rapido')
 const ANCHOS_AXE = rapido ? [375, 1440] : [375, 390, 834, 1440]
 const ANCHOS_OVERFLOW = [320, 375, 390, 834, 1440]
@@ -127,6 +127,7 @@ const TITULOS_DOCUMENTO = {
 
 const SECCIONES = {
   retos: { es: 'Retos', en: 'Challenges' },
+  funcionalidades: { es: 'Lo que sabe hacer', en: 'What it can do' },
   flota: { es: 'La flota', en: 'The fleet' },
   hardware: { es: 'Hardware', en: 'Hardware' },
   salud: { es: 'Salud', en: 'Health' },

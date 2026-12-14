@@ -61,6 +61,8 @@ collect_public_hardware = runpy.run_path(str(Path(__file__).with_name("hardware_
 collect_public_aduana = runpy.run_path(str(Path(__file__).with_name("aduana_publica.py")))["collect_public_aduana"]
 # El avance de los retos públicos: lo calcula el panel privado, aquí solo se valida y se copia.
 bloque_retos = runpy.run_path(str(Path(__file__).with_name("retos_publicos.py")))["bloque_retos"]
+# «Lo que sabe hacer el clon» (14/12/2026): recuentos por área y peldaño; con nombre, solo lo marcado público.
+bloque_funcionalidades = runpy.run_path(str(Path(__file__).with_name("funcionalidades_publicas.py")))["bloque_funcionalidades"]
 # «Lo reciente manda» (orden de MAD, 01/11/2026): lo del día y lo parado, y la
 # serie con ventana. Mismos umbrales que el panel privado (lib/lo-reciente.ts).
 _lo_reciente = runpy.run_path(str(Path(__file__).with_name("lo_reciente.py")))
@@ -1103,6 +1105,7 @@ def main() -> int:
     overview["aduana"] = collect_public_aduana(vault.parent)
     # Retos (arco cero-a-cien, fase 7): la porción pública del índice, o «en revisión».
     overview["retos"] = bloque_retos(vault, avisos)
+    overview["funcionalidades"] = bloque_funcionalidades(vault, avisos)
     # «¿Qué espera de MAD ahora mismo?» cuenta lo del día y dice aparte lo parado.
     historicas = historicas_del_panel(vault)
     if historicas is None:

@@ -833,6 +833,7 @@ const OUTPUT_ROUTE_DIRECTORIES = new Set([
   'actividad',
   'eficiencia',
   'flota',
+  'funcionalidades',
   'hardware',
   'historia',
   'preguntas',
