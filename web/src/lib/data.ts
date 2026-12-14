@@ -62,7 +62,33 @@ export type Overview = {
 
   /** Avance de los retos que se dejan contar (arco cero-a-cien, fase 7). Lo calcula el panel privado. */
   retos?: RetosPublicos
+
+  /** «Lo que sabe hacer el clon» (14/12/2026): recuentos por área y peldaño; con nombre, solo lo
+   * que su ficha marca público. Lo calcula el panel privado; el exportador lo valida y lo copia. */
+  funcionalidades?: FuncionalidadesPublicas
 }
+
+export const PELDANOS_FUNCIONALIDAD = ['idea', 'especificada', 'construida', 'en_vivo', 'probada_usuario', 'guardia'] as const
+export type PeldanoFuncionalidad = (typeof PELDANOS_FUNCIONALIDAD)[number]
+
+export type FuncionalidadDestacada = {
+  titulo_publico: string
+  area: string
+  nivel: PeldanoFuncionalidad | null
+  porcentaje: number | null
+}
+
+export type FuncionalidadesPublicas =
+  | { estado: 'en revisión' }
+  | {
+      estado: 'ok'
+      version: number
+      generado: string
+      total: number
+      medidas: number
+      areas: { area: string; total: number; medidas: number; porNivel: Record<PeldanoFuncionalidad, number> }[]
+      destacadas: FuncionalidadDestacada[]
+    }
 
 export type RetoPublico = {
   titulo_publico: string
