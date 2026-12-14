@@ -319,5 +319,23 @@ export const HITOS_BUILD: Hito[] = [
     "es_texto": "Levantar un clon nuevo queda hoy escrito como un proceso repetible, destilado del clon que se acababa de levantar. Es lo que el proyecto buscaba desde julio: que lo aprendido con un clon sirva de receta para el siguiente.",
     "en_titulo": "The mould is written down",
     "en_texto": "Bringing up a new clone is written down today as a repeatable process, distilled from the clone that had just been brought up. It is what the project had been after since July: that what is learned with one clone serves as the recipe for the next."
+  },
+  {
+    "fecha": "2026-11-30",
+    "icono": "ri-hard-drive-2-line",
+    "color": "warning",
+    "es_titulo": "La copia que no salía de casa",
+    "es_texto": "El robot que sube la memoria privada del clon a su copia de fuera llevaba días sin subir nada. Lo paraba la guardia que vigila que no se escape ningún dato sensible: apartaba los ficheros dudosos, y con ellos a medio apartar la subida se negaba entera. Mientras tanto, la memoria vivía solo en el ordenador de casa, y los apuntes diarios de esos días no lo vieron. Se arregló hoy. La lección: una copia que no sube no es una copia, y quien protege también puede ser quien bloquea.",
+    "en_titulo": "The copy that never left home",
+    "en_texto": "The robot that uploads the clone's private memory to its outside copy had gone days without uploading anything. It was being stopped by the guard that makes sure nothing sensitive slips out: it set the doubtful files aside, and with them half set aside the whole upload refused to go. Meanwhile, the memory lived only on the computer at home, and the daily notes from those days did not see it. It was fixed today. The lesson: a copy that does not upload is not a copy, and the one who protects can also be the one who blocks."
+  },
+  {
+    "fecha": "2026-12-05",
+    "icono": "ri-checkbox-circle-line",
+    "color": "success",
+    "es_titulo": "Lo prometido, venga por donde venga",
+    "es_texto": "El clon ya recogía lo que MAD prometía en una llamada grabada. Hoy entran también el correo y la mensajería. Todo va al mismo registro, con su origen y su hora, y sale en el mismo resumen al final del día. Lo que solo puede hacer MAD va a su lista; lo que el clon puede hacer sin él, lo hace. Y queda escrita una norma: lo que el clon no sepa de una conversación, lo pregunta en vez de dejarlo sin nombre. La lección: cada canal con su propia lista es otro sitio donde se pierde algo.",
+    "en_titulo": "What was promised, wherever it came from",
+    "en_texto": "The clone already picked up what MAD promised on a recorded call. Today mail and messaging come in too. Everything goes into the same register, with its origin and its time, and comes out in the same summary at the end of the day. What only MAD can do goes to his list; what the clone can do without him, it does. And a rule is written down: whatever the clone does not know about a conversation, it asks instead of leaving it unnamed. The lesson: every channel with its own list is another place where something gets lost."
   }
 ]

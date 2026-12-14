@@ -13,6 +13,7 @@ export type RepartoReciente = { del_dia: number; parados: number }
 
 export type Overview = {
   hardware?: unknown
+  aduana?: unknown
   gtd: {
     propuestas: number | null
     bandeja: number | null

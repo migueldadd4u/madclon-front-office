@@ -19,6 +19,7 @@ import ParaQuienDecide from '@/components/dashboard/ParaQuienDecide'
 import StatCard from '@/components/dashboard/StatCard'
 import CountUp from '@/components/dashboard/CountUp'
 import AvisoSoloLectura from '@/components/dashboard/AvisoSoloLectura'
+import AduanaPublica from '@/components/dashboard/AduanaPublica'
 
 // Hook Imports
 import { useLang } from '@/lib/i18n'
@@ -121,6 +122,10 @@ const ActividadPage = () => {
 
           <Grid size={12}>
             <ParaQuienDecide pagina='actividad' />
+          </Grid>
+
+          <Grid size={12}>
+            <AduanaPublica aduana={overview.aduana} />
           </Grid>
 
           {/* Automejora */}

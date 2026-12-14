@@ -58,6 +58,7 @@ from pathlib import Path
 
 # Also works when monitors load this file through importlib, outside exporter/.
 collect_public_hardware = runpy.run_path(str(Path(__file__).with_name("hardware_publico.py")))["collect_public_hardware"]
+collect_public_aduana = runpy.run_path(str(Path(__file__).with_name("aduana_publica.py")))["collect_public_aduana"]
 # El avance de los retos públicos: lo calcula el panel privado, aquí solo se valida y se copia.
 bloque_retos = runpy.run_path(str(Path(__file__).with_name("retos_publicos.py")))["bloque_retos"]
 # «Lo reciente manda» (orden de MAD, 01/11/2026): lo del día y lo parado, y la
@@ -1097,6 +1098,9 @@ def main() -> int:
                 break
 
     overview["hardware"] = collect_public_hardware()
+    # La Aduana (lo que entra, lo que hace y lo que sale): solo cifras, estados y
+    # horas de una lista cerrada de flujos; los nombres públicos van horneados en la web.
+    overview["aduana"] = collect_public_aduana(vault.parent)
     # Retos (arco cero-a-cien, fase 7): la porción pública del índice, o «en revisión».
     overview["retos"] = bloque_retos(vault, avisos)
     # «¿Qué espera de MAD ahora mismo?» cuenta lo del día y dice aparte lo parado.
