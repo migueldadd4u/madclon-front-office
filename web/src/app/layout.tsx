@@ -21,7 +21,7 @@ import '@/app/globals.css'
 import '@assets/iconify-icons/generated-icons.css'
 
 export const metadata = {
-  metadataBase: new URL('https://migueldadd4u.github.io/madclon-front-office'),
+  metadataBase: new URL('https://elclondemad.com'),
   title: 'MAD Clon — el Clon de Miguel Ángel Domínguez',
   description:
     'Cuadro de mando público del Clon de Miguel Ángel Domínguez (MAD): salud del sistema, flota de clones, consumo y eficiencia de la IA, explicados para personas.',
@@ -31,7 +31,7 @@ export const metadata = {
     title: 'MAD Clon — el Clon de Miguel Ángel Domínguez',
     description:
       'Un equipo de IA que trabaja mientras Miguel Ángel Domínguez (MAD) vive su vida — los números del Clon de MAD, explicados para personas.',
-    url: 'https://migueldadd4u.github.io/madclon-front-office/',
+    url: 'https://elclondemad.com/',
     siteName: 'MAD Clon',
     images: [{ url: '/images/og-madclon.png', width: 1200, height: 630, alt: 'MAD Clon — el Clon de Miguel Ángel Domínguez' }],
     locale: 'es_ES',
