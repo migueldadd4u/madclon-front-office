@@ -23,8 +23,8 @@ import { useLang } from '@/lib/i18n'
 // Data Imports
 import { IDENTIDAD_CLON, textosIdentidad } from '@/lib/identidad-clon'
 
-// El escaparate se publica bajo /madclon-front-office en GitHub Pages: sin este
-// prefijo la foto sería un 404 en producción y se vería bien solo en local.
+// Si el escaparate se publica bajo una subruta (BASEPATH, p. ej. /madclon-front-office
+// en las pruebas locales), sin este prefijo la foto sería un 404. En elclondemad.com va vacío.
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 /** Ruta pública de una imagen de la identidad, o null si este clon no la tiene. */

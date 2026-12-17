@@ -11,6 +11,6 @@ const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: '*', allow: '/' }, ...aiBots.map(userAgent => ({ userAgent, allow: '/' }))],
-    sitemap: 'https://migueldadd4u.github.io/madclon-front-office/sitemap.xml'
+    sitemap: 'https://elclondemad.com/sitemap.xml'
   }
 }

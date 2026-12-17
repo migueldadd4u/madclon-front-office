@@ -122,7 +122,7 @@ const InicioPage = () => {
               <div className='flex flex-wrap items-baseline justify-between gap-2'>
                 <Typography variant='h6'>MAD Clon — {t('home_titulo')}</Typography>
                 <Typography variant='caption' className='font-mono'>
-                  migueldadd4u.github.io/madclon-front-office
+                  elclondemad.com
                 </Typography>
               </div>
               <Typography variant='caption' color='text.secondary'>

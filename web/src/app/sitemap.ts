@@ -18,7 +18,7 @@ function lastModifiedFromBuild(): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://migueldadd4u.github.io/madclon-front-office'
+  const base = 'https://elclondemad.com'
   const lastModified = lastModifiedFromBuild()
 
   // Las 8 páginas publicadas; todas muestran datos que se regeneran cada noche.

@@ -23,7 +23,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BASEPATH: /${{ github.event.repository.name }}
+      # Dominio propio desde el 17/12/2026: el escaparate se sirve en la raíz de
+      # https://elclondemad.com, sin subruta. Para volver a github.io/<repo>, reponer
+      # BASEPATH: /${{ github.event.repository.name }} y quitar el dominio en Pages.
+      BASEPATH: ''
     steps:
       - uses: actions/checkout@v4
 
