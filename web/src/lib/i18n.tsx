@@ -36,6 +36,7 @@ const STR = {
   nav_novedades: { es: 'Qué hay de nuevo', en: "What's new" },
   nav_historia: { es: 'Historia', en: 'Story' },
   nav_preguntas: { es: 'Preguntas', en: 'FAQ' },
+  nav_aviso_legal: { es: 'Aviso legal', en: 'Legal notice' },
 
   // ------------------------------------------------------------- chrome
   chrome_tagline: { es: 'Front office · cuadro de mando público', en: 'Front office · public dashboard' },
@@ -814,7 +815,8 @@ const SECCIONES: Record<string, StrKey> = {
   eficiencia: 'nav_eficiencia',
   actividad: 'nav_actividad',
   historia: 'nav_historia',
-  preguntas: 'nav_preguntas'
+  preguntas: 'nav_preguntas',
+  'aviso-legal': 'nav_aviso_legal'
 }
 
 type LangCtx = { lang: Lang; setLang: (l: Lang) => void; t: (k: StrKey) => string }
