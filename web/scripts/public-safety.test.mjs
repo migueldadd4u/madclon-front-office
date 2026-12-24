@@ -13,6 +13,7 @@ import {
   PUBLIC_PINNED_ASSET_FILES,
   PUBLIC_SCHEMA,
   SALIDA_NAVEGABLE_DECLARADA,
+  SALIDAS_NAVEGABLES_DECLARADAS,
   auditOutputTree,
   auditPublicAssetTree,
   auditPublicDataDirectory,
@@ -376,6 +377,46 @@ test('la salida navegable declarada pasa SOLO en su fichero, con su destino y co
     [`<img src='${destino}' />`, fichero, 'el destino declarado usado como src'],
     [`window.location='${destino}'`, fichero, 'el destino declarado por location'],
     [`<a href='${destino}/../otra'>x</a>`, fichero, 'el destino declarado con cola']
+  ]
+
+  for (const [source, file, motivo] of rechazos) {
+    assert.ok(
+      auditRuntimeSource(source, file).some(item => item.code === 'RUNTIME_EXTERNAL_SUBRESOURCE_FORBIDDEN'),
+      `debía bloquear: ${motivo}`
+    )
+  }
+})
+
+test('las salidas del aviso legal son tres, exactas, y solo valen en el aviso legal', () => {
+  const aviso = 'src/app/(dashboard)/aviso-legal/AvisoLegal.tsx'
+  const delAviso = SALIDAS_NAVEGABLES_DECLARADAS.filter(salida => salida.fichero === aviso)
+
+  // La lista no crece sola: la puerta del sello y las tres que pidió MAD (24/12/2026).
+  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 4)
+  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS[0], SALIDA_NAVEGABLE_DECLARADA)
+  assert.deepEqual(
+    delAviso.map(salida => salida.destino),
+    ['https://loquedigalaia.com', 'https://www.add4u.com', 'https://miguelangeldominguez.info']
+  )
+
+  // Las tres juntas, en su fichero: pasan.
+  const enlaces = delAviso.map(salida => `<a href='${salida.destino}' rel='noopener'>x</a>`).join('\n')
+
+  assert.deepEqual(auditRuntimeSource(enlaces, aviso), [])
+
+  // El fichero real del aviso tampoco lleva ninguna otra salida.
+  const real = readFileSync(new URL(`../${aviso}`, import.meta.url), 'utf8')
+
+  assert.deepEqual(auditRuntimeSource(real, aviso), [])
+
+  const rechazos = [
+    [enlaces, 'src/app/(dashboard)/preguntas/page.tsx', 'los enlaces del aviso en otra página'],
+    [enlaces, SALIDA_NAVEGABLE_DECLARADA.fichero, 'los enlaces del aviso en el sello de versión'],
+    [`<a href='${SALIDA_NAVEGABLE_DECLARADA.destino}'>x</a>`, aviso, 'la puerta del sello dentro del aviso'],
+    [`${enlaces}\n<a href='https://otro.invalid/'>x</a>`, aviso, 'un cuarto destino en el aviso'],
+    [`<a href='${delAviso[1].destino}/legal/aviso-legal'>x</a>`, aviso, 'un destino declarado con cola'],
+    [`<img src='${delAviso[0].destino}' />`, aviso, 'un destino declarado usado como src'],
+    [`window.open('${delAviso[2].destino}')`, aviso, 'un destino declarado por window.open']
   ]
 
   for (const [source, file, motivo] of rechazos) {
