@@ -35,7 +35,11 @@ import { auditPublicSafety, formatFinding } from './public-safety.mjs'
 const RAIZ = resolve(process.cwd())
 const BASE = '/madclon-front-office'
 const PUERTO = Number(process.env.GATE_PORT || 4173)
-const PAGINAS = ['', 'retos', 'como-funciona', 'funcionalidades', 'novedades', 'flota', 'hardware', 'salud', 'tokens', 'eficiencia', 'actividad', 'historia', 'preguntas']
+const PAGINAS = ['', 'retos', 'como-funciona', 'funcionalidades', 'novedades', 'flota', 'hardware', 'salud', 'tokens', 'eficiencia', 'actividad', 'historia', 'preguntas', 'aviso-legal']
+
+// Páginas que no están en el menú lateral: se llega a ellas por el pie. Su «estás
+// aquí» lo da el propio enlace del pie (aria-current), no una entrada activa del menú.
+const FUERA_DEL_MENU = new Set(['aviso-legal'])
 const rapido = process.argv.includes('--rapido')
 const ANCHOS_AXE = rapido ? [375, 1440] : [375, 390, 834, 1440]
 const ANCHOS_OVERFLOW = [320, 375, 390, 834, 1440]
@@ -137,7 +141,8 @@ const SECCIONES = {
   eficiencia: { es: 'Eficiencia', en: 'Efficiency' },
   actividad: { es: 'Actividad', en: 'Activity' },
   historia: { es: 'Historia', en: 'Story' },
-  preguntas: { es: 'Preguntas', en: 'FAQ' }
+  preguntas: { es: 'Preguntas', en: 'FAQ' },
+  'aviso-legal': { es: 'Aviso legal', en: 'Legal notice' }
 }
 
 const TITULOS_PORTADA = {
@@ -928,7 +933,7 @@ async function navegador() {
           )
         }
 
-        if (documento.actual.length !== 1 || documento.actual[0].href !== `${BASE}/${p ? `${p}/` : ''}` || !documento.actual[0].activa) {
+        if (documento.actual.length !== 1 || documento.actual[0].href !== `${BASE}/${p ? `${p}/` : ''}` || (!documento.actual[0].activa && !FUERA_DEL_MENU.has(p))) {
           problemasIdioma.push(`${p || 'portada'} ${lang}: seleccion=${JSON.stringify(documento.actual)}`)
         }
 

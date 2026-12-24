@@ -21,13 +21,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://elclondemad.com'
   const lastModified = lastModifiedFromBuild()
 
-  // Las 8 páginas publicadas; todas muestran datos que se regeneran cada noche.
+  // Las páginas con datos, que se regeneran cada noche.
   const paths = ['', '/flota', '/como-funciona', '/funcionalidades', '/novedades', '/hardware', '/salud', '/tokens', '/eficiencia', '/actividad', '/historia', '/preguntas']
 
-  return paths.map(path => ({
-    url: `${base}${path}`,
-    lastModified,
-    changeFrequency: 'daily',
-    priority: path === '' ? 1 : 0.7
-  }))
+  // El aviso legal no cambia con los datos: va aparte, con menos peso y sin prisa de rastreo.
+  const legales = ['/aviso-legal']
+
+  return [
+    ...paths.map(path => ({
+      url: `${base}${path}`,
+      lastModified,
+      changeFrequency: 'daily' as const,
+      priority: path === '' ? 1 : 0.7
+    })),
+    ...legales.map(path => ({
+      url: `${base}${path}`,
+      lastModified,
+      changeFrequency: 'yearly' as const,
+      priority: 0.3
+    }))
+  ]
 }

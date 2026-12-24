@@ -623,14 +623,36 @@ export const SALIDA_NAVEGABLE_DECLARADA = {
   destino: 'http://macstudio-de-clon.tail89283c.ts.net/entrar'
 }
 
+// MAD abre tres más (24/12/2026), las tres en el aviso legal y solo ahí: «En el
+// aviso legal del dominio pon enlaces a loquedigalaia, add4u y
+// miguelangeldominguez.info para este proyecto». Son webs públicas del propio
+// proyecto y de su titular; no cargan nada en el escaparate —siguen prohibidos
+// `src`, `fetch` y las hojas de estilo externas—: solo se puede navegar a ellas.
+//
+// Misma regla que la primera: FICHERO + DESTINO EXACTO + atributo `href`. El
+// mismo enlace en otro fichero, otro destino en el aviso legal o cualquiera de
+// estos con cola vuelven a bloquear el build.
+const AVISO_LEGAL = 'src/app/(dashboard)/aviso-legal/AvisoLegal.tsx'
+
+export const SALIDAS_NAVEGABLES_DECLARADAS = [
+  SALIDA_NAVEGABLE_DECLARADA,
+  { fichero: AVISO_LEGAL, destino: 'https://loquedigalaia.com' },
+  { fichero: AVISO_LEGAL, destino: 'https://www.add4u.com' },
+  { fichero: AVISO_LEGAL, destino: 'https://miguelangeldominguez.info' }
+]
+
 function descontarSalidaDeclarada(source, file) {
-  const declarada = SALIDA_NAVEGABLE_DECLARADA
+  let resultado = source
 
-  if (file !== declarada.fichero) return source
+  for (const declarada of SALIDAS_NAVEGABLES_DECLARADAS) {
+    if (file !== declarada.fichero) continue
 
-  const destino = declarada.destino.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const destino = declarada.destino.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-  return source.replace(new RegExp(`\\bhref\\s*=\\s*(['"\`])${destino}\\1`, 'g'), 'href=§declarada§')
+    resultado = resultado.replace(new RegExp(`\\bhref\\s*=\\s*(['"\`])${destino}\\1`, 'g'), 'href=§declarada§')
+  }
+
+  return resultado
 }
 
 export function auditRuntimeSource(source, relativeFile) {
@@ -831,6 +853,7 @@ const OUTPUT_ROUTE_DIRECTORIES = new Set([
   '404',
   '_not-found',
   'actividad',
+  'aviso-legal',
   'como-funciona',
   'eficiencia',
   'flota',
