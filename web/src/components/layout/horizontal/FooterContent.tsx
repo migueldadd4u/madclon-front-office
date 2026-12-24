@@ -7,6 +7,7 @@ import classnames from 'classnames'
 import useHorizontalNav from '@menu/hooks/useHorizontalNav'
 
 // Component Imports
+import EnlaceAvisoLegal from '@components/layout/shared/EnlaceAvisoLegal'
 import SelloVersion from '@components/layout/shared/SelloVersion'
 
 // Util Imports
@@ -25,6 +26,7 @@ const FooterContent = () => {
         {!isBreakpointReached && (
           <p className='text-textSecondary'>Panel público de solo lectura</p>
         )}
+        <EnlaceAvisoLegal />
         {/* El sello de versión es también la puerta al panel privado. */}
         <SelloVersion />
       </div>

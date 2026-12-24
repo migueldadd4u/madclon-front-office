@@ -9,6 +9,7 @@ import { useLang } from '@/lib/i18n'
 
 // Component Imports
 import CopiarEnlace from '@/components/dashboard/CopiarEnlace'
+import EnlaceAvisoLegal from '@components/layout/shared/EnlaceAvisoLegal'
 import SelloVersion from '@components/layout/shared/SelloVersion'
 
 // Util Imports
@@ -35,6 +36,7 @@ const FooterContent = () => {
             {t('chrome_footer_2')}
           </span>
         )}
+        <EnlaceAvisoLegal />
         {/* El sello de versión es también la puerta al panel privado. */}
         <SelloVersion />
         <CopiarEnlace />
