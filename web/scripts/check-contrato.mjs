@@ -20,6 +20,7 @@ import { generar } from './build-historia.mjs'
 import { generar as generarCopia } from './build-copia-publica.mjs'
 import { generar as generarRetos, titulosPublicosHorneados } from './build-copia-retos.mjs'
 import { generar as generarCasos } from './build-copia-casos.mjs'
+import { generar as generarFamilia } from './build-copia-familia.mjs'
 import { comprobarIconos } from './check-iconos.mjs'
 
 const COLORES_VALIDOS = ['primary', 'success', 'info', 'warning', 'error', 'secondary']
@@ -520,6 +521,47 @@ export function comprobarContrato(base = process.cwd()) {
     }
 
     notas.push(`${casos.orden.length} casos por cargo · ${Object.keys(casos.textos).length} bloques «para quien decide»`)
+  }
+
+  // ── 6b · los clones que nacen del proyecto (/clones, 25/12/2026) ─────────────
+  // La página presenta clones de OTROS cargos en una web pública. Se vigila:
+  //  a) la fuente cumple sus reglas (ficha entera, ES y EN, estado y color de
+  //     lista, ni cifras, ni direcciones, ni promesas) y lo horneado es lo que dice;
+  //  b) la página pinta la fuente horneada y no trae fichas escritas en React;
+  //  c) la puerta es UNA y es la declarada en public-safety.
+  let familia = null
+
+  try {
+    familia = generarFamilia()
+  } catch (e) {
+    falla('familia-md-ilegible', `no se pudo leer exporter/familia.md: ${e.message}`)
+  }
+
+  if (familia) {
+    familia.avisos.forEach(a => falla('familia-fuente', `exporter/familia.md · ${a}`))
+
+    if (leerSiExiste(join(base, 'src/lib/copia-familia.ts')) !== familia.cuerpo) {
+      falla('familia-horneada-desfasada',
+        'src/lib/copia-familia.ts no coincide con exporter/familia.md — regenera con `node scripts/build-copia-familia.mjs`')
+    }
+
+    const pagina = leerSiExiste(join(base, 'src/app/(dashboard)/clones/page.tsx'))
+
+    if (pagina === null) {
+      falla('familia-sin-pagina', 'falta src/app/(dashboard)/clones/page.tsx: los clones horneados no se pintan en ningún sitio')
+    } else {
+      if (!pagina.includes('FAMILIA_ORDEN.map(') || !pagina.includes('FAMILIA_FICHAS[')) {
+        falla('familia-fuera-de-la-fuente', '/clones ya no pinta las fichas de la fuente horneada (FAMILIA_ORDEN, FAMILIA_FICHAS)')
+      }
+
+      const puertas = pagina.match(/\bhref\s*=\s*['"`]https?:\/\/[^'"`]+['"`]/g) ?? []
+
+      if (puertas.length !== 1) {
+        falla('familia-puerta', `/clones tiene que llevar UNA puerta a los clones y lleva ${puertas.length}`)
+      }
+    }
+
+    notas.push(`${familia.orden.length} clones nacidos del proyecto en /clones`)
   }
 
   // ── 7 · todo icono que la web pide existe en el paquete de la plantilla ──────

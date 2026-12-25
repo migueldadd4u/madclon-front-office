@@ -13,6 +13,7 @@ import {
   PUBLIC_PINNED_ASSET_FILES,
   PUBLIC_SCHEMA,
   SALIDA_NAVEGABLE_DECLARADA,
+  SALIDA_PUERTA_CLONES,
   SALIDAS_NAVEGABLES_DECLARADAS,
   auditOutputTree,
   auditPublicAssetTree,
@@ -387,12 +388,38 @@ test('la salida navegable declarada pasa SOLO en su fichero, con su destino y co
   }
 })
 
+test('la puerta de los clones pasa SOLO en /clones, con su destino exacto y como href', () => {
+  const { fichero, destino } = SALIDA_PUERTA_CLONES
+
+  assert.equal(fichero, 'src/app/(dashboard)/clones/page.tsx')
+  assert.deepEqual(auditRuntimeSource(`<a href='${destino}' rel='noreferrer'>x</a>`, fichero), [])
+
+  // La página real no lleva ninguna otra salida.
+  assert.deepEqual(auditRuntimeSource(readFileSync(new URL(`../${fichero}`, import.meta.url), 'utf8'), fichero), [])
+
+  const rechazos = [
+    [`<a href='${destino}'>x</a>`, 'src/app/(dashboard)/flota/page.tsx', 'la puerta de los clones en otra página'],
+    [`<a href='${destino.replace(':8452', ':8447')}'>x</a>`, fichero, 'la puerta directa de un clon'],
+    [`<a href='${destino}entrar'>x</a>`, fichero, 'la puerta con cola'],
+    [`<iframe src='${destino}' />`, fichero, 'la puerta incrustada'],
+    [`<a href='${SALIDA_NAVEGABLE_DECLARADA.destino}'>x</a>`, fichero, 'la puerta del panel de MAD en /clones']
+  ]
+
+  for (const [source, file, motivo] of rechazos) {
+    assert.ok(
+      auditRuntimeSource(source, file).some(item => item.code === 'RUNTIME_EXTERNAL_SUBRESOURCE_FORBIDDEN'),
+      `debía bloquear: ${motivo}`
+    )
+  }
+})
+
 test('las salidas del aviso legal son tres, exactas, y solo valen en el aviso legal', () => {
   const aviso = 'src/app/(dashboard)/aviso-legal/AvisoLegal.tsx'
   const delAviso = SALIDAS_NAVEGABLES_DECLARADAS.filter(salida => salida.fichero === aviso)
 
-  // La lista no crece sola: la puerta del sello y las tres que pidió MAD (24/12/2026).
-  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 4)
+  // La lista no crece sola: la puerta del sello, las tres que pidió MAD (24/12/2026)
+  // y la puerta de los clones (25/12/2026).
+  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 5)
   assert.equal(SALIDAS_NAVEGABLES_DECLARADAS[0], SALIDA_NAVEGABLE_DECLARADA)
   assert.deepEqual(
     delAviso.map(salida => salida.destino),

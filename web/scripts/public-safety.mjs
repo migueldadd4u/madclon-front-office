@@ -634,11 +634,22 @@ export const SALIDA_NAVEGABLE_DECLARADA = {
 // estos con cola vuelven a bloquear el build.
 const AVISO_LEGAL = 'src/app/(dashboard)/aviso-legal/AvisoLegal.tsx'
 
+// MAD abre una quinta (25/12/2026): «en el frontal público quiero un acceso a los
+// nuevos clones que vayan naciendo». Es la puerta común de los clones —el selector,
+// en la misma red privada que el panel—, y solo vale en la página /clones. Misma
+// regla: FICHERO + DESTINO EXACTO + `href`. Una dirección por clon no entra: la
+// puerta es una y es el selector quien decide a qué clon pasa cada persona.
+export const SALIDA_PUERTA_CLONES = {
+  fichero: 'src/app/(dashboard)/clones/page.tsx',
+  destino: 'https://macstudio-de-clon.tail89283c.ts.net:8452/'
+}
+
 export const SALIDAS_NAVEGABLES_DECLARADAS = [
   SALIDA_NAVEGABLE_DECLARADA,
   { fichero: AVISO_LEGAL, destino: 'https://loquedigalaia.com' },
   { fichero: AVISO_LEGAL, destino: 'https://www.add4u.com' },
-  { fichero: AVISO_LEGAL, destino: 'https://miguelangeldominguez.info' }
+  { fichero: AVISO_LEGAL, destino: 'https://miguelangeldominguez.info' },
+  SALIDA_PUERTA_CLONES
 ]
 
 function descontarSalidaDeclarada(source, file) {
@@ -854,6 +865,7 @@ const OUTPUT_ROUTE_DIRECTORIES = new Set([
   '_not-found',
   'actividad',
   'aviso-legal',
+  'clones',
   'como-funciona',
   'eficiencia',
   'flota',
