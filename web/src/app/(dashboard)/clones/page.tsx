@@ -41,6 +41,51 @@ const COLOR_ESTADO = {
   'en-uso': 'success'
 } as const
 
+type Rotulo = { titulo: string; texto: string }
+
+const Salto = ({ href, rotulo, icono, lleno }: { href: string; rotulo: Rotulo; icono: string; lleno?: boolean }) => (
+  <Button
+    component='a'
+    href={href}
+    rel='noreferrer'
+    variant={lleno ? 'contained' : 'outlined'}
+    title={rotulo.texto}
+    startIcon={<i className={icono} aria-hidden='true' />}
+    sx={{ minBlockSize: 48, ...(lleno ? { bgcolor: 'primary.dark' } : {}) }}
+  >
+    {rotulo.titulo}
+  </Button>
+)
+
+// Los saltos directos a los frontales de cada clon (orden de MAD, 25/12/2026).
+// Cada dirección va ESCRITA aquí y declarada en public-safety.mjs
+// (SALIDAS_FRONTALES_CLONES): el contrato exige que coincidan una a una. Un clon
+// sin entrada aquí solo se alcanza por la puerta común.
+const saltosDe = (clave: string, privado: Rotulo, publico: Rotulo) => {
+  switch (clave) {
+    case 'alcaldia':
+      return (
+        <>
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8447/' rotulo={privado} icono='ri-lock-2-line' lleno />
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8448/' rotulo={publico} icono='ri-global-line' />
+        </>
+      )
+    case 'secretaria':
+      return (
+        <>
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8449/' rotulo={privado} icono='ri-lock-2-line' lleno />
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8451/' rotulo={publico} icono='ri-global-line' />
+        </>
+      )
+    case 'ayuntamiento':
+      return <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/' rotulo={privado} icono='ri-lock-2-line' lleno />
+    default:
+      return null
+  }
+}
+
+const CON_PUBLICO = new Set(['alcaldia', 'secretaria'])
+
 const ClonesPage = () => {
   const { lang } = useLang()
 
@@ -99,7 +144,7 @@ const ClonesPage = () => {
         return (
           <Grid key={clave} size={{ xs: 12, md: 6, xl: 4 }}>
             <Card component='article' id={`clon-${clave}`} className='bs-full' data-clon-familia={clave}>
-              <CardContent className='flex flex-col gap-4'>
+              <CardContent className='flex flex-col gap-4 bs-full'>
                 <div className='flex items-start gap-4'>
                   <CustomAvatar skin='light' color={ficha.color} variant='rounded' size={48}>
                     <i className={`${ficha.icono} text-[26px]`} aria-hidden='true' />
@@ -128,6 +173,12 @@ const ClonesPage = () => {
                     </li>
                   ))}
                 </ul>
+                <div className='flex flex-wrap items-center gap-3 mbs-auto' data-saltos-clon={clave}>
+                  {saltosDe(clave, texto('salto-privado'), texto('salto-publico'))}
+                  {!CON_PUBLICO.has(clave) && (
+                    <Typography variant='body2' color='text.secondary'>{texto('salto-sin-publico').texto}</Typography>
+                  )}
+                </div>
               </CardContent>
             </Card>
           </Grid>

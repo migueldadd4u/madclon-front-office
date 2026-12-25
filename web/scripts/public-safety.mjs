@@ -644,12 +644,26 @@ export const SALIDA_PUERTA_CLONES = {
   destino: 'https://macstudio-de-clon.tail89283c.ts.net:8452/'
 }
 
+// MAD lo amplía el mismo día: «quiero que desde el frontal público se pueda saltar a
+// otros clones, del secretario, del alcalde, del ayuntamiento, y por supuesto con
+// los enlaces a los frontales públicos y privados». Son cinco salidas más, una por
+// frontal que existe, todas en la red privada del proyecto y solo en /clones. Un
+// clon nuevo no entra solo: su dirección se declara aquí, a mano.
+export const SALIDAS_FRONTALES_CLONES = [
+  { clon: 'alcaldia', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8447/' },
+  { clon: 'alcaldia', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8448/' },
+  { clon: 'secretaria', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8449/' },
+  { clon: 'secretaria', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8451/' },
+  { clon: 'ayuntamiento', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8453/' }
+].map(salida => ({ ...salida, fichero: SALIDA_PUERTA_CLONES.fichero }))
+
 export const SALIDAS_NAVEGABLES_DECLARADAS = [
   SALIDA_NAVEGABLE_DECLARADA,
   { fichero: AVISO_LEGAL, destino: 'https://loquedigalaia.com' },
   { fichero: AVISO_LEGAL, destino: 'https://www.add4u.com' },
   { fichero: AVISO_LEGAL, destino: 'https://miguelangeldominguez.info' },
-  SALIDA_PUERTA_CLONES
+  SALIDA_PUERTA_CLONES,
+  ...SALIDAS_FRONTALES_CLONES
 ]
 
 function descontarSalidaDeclarada(source, file) {

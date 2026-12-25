@@ -104,9 +104,9 @@ export const FAMILIA_TEXTOS: Record<string, { es_titulo: string; es_texto: strin
   },
   "puerta": {
     "es_titulo": "Entrar en los clones",
-    "es_texto": "Una sola puerta lleva a todos. Solo abre desde la red privada del proyecto y para quien está invitado: cada clon decide quién entra y qué ve. Si no estás en esa red, la dirección no responde.",
+    "es_texto": "La puerta común enseña todos los clones y si están en marcha; cada ficha lleva además el salto directo a sus frontales. Todo abre solo desde la red privada del proyecto y para quien está invitado: cada clon decide quién entra y qué ve. Si no estás en esa red, la dirección no responde.",
     "en_titulo": "Enter the clones",
-    "en_texto": "A single door leads to all of them. It only opens from the project's private network and for those who are invited: each clone decides who gets in and what they see. If you are not on that network, the address will not respond."
+    "en_texto": "The shared door shows every clone and whether it is running; each card also carries a direct jump to its front ends. Everything opens only from the project's private network and for those who are invited: each clone decides who gets in and what they see. If you are not on that network, the address will not respond."
   },
   "puerta-boton": {
     "es_titulo": "Abrir la puerta de los clones",
@@ -125,6 +125,24 @@ export const FAMILIA_TEXTOS: Record<string, { es_titulo: string; es_texto: strin
     "es_texto": "Cada clon nuevo empieza por lo mismo: escribir con quien ocupa el cargo qué necesita, ensayarlo con datos públicos y abrirlo solo cuando esa persona lo da por bueno. Cuando nazca otro, tendrá aquí su ficha.",
     "en_titulo": "The next ones",
     "en_texto": "Every new clone starts the same way: writing down, with whoever holds the role, what they need, rehearsing it with public data and opening it only when that person signs it off. When another one is born, it will get its card here."
+  },
+  "salto-privado": {
+    "es_titulo": "Frontal privado",
+    "es_texto": "El trabajo del día a día. Pide identificarse.",
+    "en_titulo": "Private front end",
+    "en_texto": "The day-to-day work. Asks you to sign in."
+  },
+  "salto-publico": {
+    "es_titulo": "Frontal público",
+    "es_texto": "Lo que el clon contesta a cualquiera, con su fuente.",
+    "en_titulo": "Public front end",
+    "en_texto": "What the clone answers to anyone, with its source."
+  },
+  "salto-sin-publico": {
+    "es_titulo": "Frontal público",
+    "es_texto": "Todavía no tiene frontal público.",
+    "en_titulo": "Public front end",
+    "en_texto": "It has no public front end yet."
   },
   "estado-naciendo": {
     "es_titulo": "Naciendo",

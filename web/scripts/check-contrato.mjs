@@ -22,6 +22,7 @@ import { generar as generarRetos, titulosPublicosHorneados } from './build-copia
 import { generar as generarCasos } from './build-copia-casos.mjs'
 import { generar as generarFamilia } from './build-copia-familia.mjs'
 import { comprobarIconos } from './check-iconos.mjs'
+import { SALIDA_PUERTA_CLONES, SALIDAS_NAVEGABLES_DECLARADAS } from './public-safety.mjs'
 
 const COLORES_VALIDOS = ['primary', 'success', 'info', 'warning', 'error', 'secondary']
 const RE_ICONO = /^ri-[a-z0-9-]+$/
@@ -528,7 +529,8 @@ export function comprobarContrato(base = process.cwd()) {
   //  a) la fuente cumple sus reglas (ficha entera, ES y EN, estado y color de
   //     lista, ni cifras, ni direcciones, ni promesas) y lo horneado es lo que dice;
   //  b) la página pinta la fuente horneada y no trae fichas escritas en React;
-  //  c) la puerta es UNA y es la declarada en public-safety.
+  //  c) la puerta común va UNA vez y cada salida de la página es una de las
+  //     declaradas en public-safety, sin que sobre ni falte ninguna.
   let familia = null
 
   try {
@@ -556,9 +558,16 @@ export function comprobarContrato(base = process.cwd()) {
 
       const puertas = pagina.match(/\bhref\s*=\s*['"`]https?:\/\/[^'"`]+['"`]/g) ?? []
 
-      if (puertas.length !== 1) {
-        falla('familia-puerta', `/clones tiene que llevar UNA puerta a los clones y lleva ${puertas.length}`)
+      const destinos = puertas.map(p => p.replace(/^[^'"`]*['"`]/, '').slice(0, -1))
+      const declarados = SALIDAS_NAVEGABLES_DECLARADAS.filter(sal => sal.fichero === 'src/app/(dashboard)/clones/page.tsx').map(sal => sal.destino)
+
+      if (destinos.filter(d => d === SALIDA_PUERTA_CLONES.destino).length !== 1) {
+        falla('familia-puerta', '/clones tiene que llevar UNA vez la puerta común de los clones')
       }
+
+      destinos.filter(d => !declarados.includes(d)).forEach(d => falla('familia-salida-sin-declarar', `/clones enlaza a ${d}, que no está declarada en public-safety`))
+      declarados.filter(d => !destinos.includes(d)).forEach(d => falla('familia-salida-sin-usar', `public-safety declara ${d} para /clones y la página no la enlaza`))
+      new Set(destinos).size !== destinos.length && falla('familia-salida-repetida', '/clones repite una salida')
     }
 
     notas.push(`${familia.orden.length} clones nacidos del proyecto en /clones`)

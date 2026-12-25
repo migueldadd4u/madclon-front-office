@@ -14,6 +14,7 @@ import {
   PUBLIC_SCHEMA,
   SALIDA_NAVEGABLE_DECLARADA,
   SALIDA_PUERTA_CLONES,
+  SALIDAS_FRONTALES_CLONES,
   SALIDAS_NAVEGABLES_DECLARADAS,
   auditOutputTree,
   auditPublicAssetTree,
@@ -399,7 +400,7 @@ test('la puerta de los clones pasa SOLO en /clones, con su destino exacto y como
 
   const rechazos = [
     [`<a href='${destino}'>x</a>`, 'src/app/(dashboard)/flota/page.tsx', 'la puerta de los clones en otra página'],
-    [`<a href='${destino.replace(':8452', ':8447')}'>x</a>`, fichero, 'la puerta directa de un clon'],
+    [`<a href='${destino.replace(':8452', ':8460')}'>x</a>`, fichero, 'un puerto que nadie ha declarado'],
     [`<a href='${destino}entrar'>x</a>`, fichero, 'la puerta con cola'],
     [`<iframe src='${destino}' />`, fichero, 'la puerta incrustada'],
     [`<a href='${SALIDA_NAVEGABLE_DECLARADA.destino}'>x</a>`, fichero, 'la puerta del panel de MAD en /clones']
@@ -413,13 +414,36 @@ test('la puerta de los clones pasa SOLO en /clones, con su destino exacto y como
   }
 })
 
+test('los frontales de cada clon: cinco salidas, solo en /clones y con su destino exacto', () => {
+  const fichero = SALIDA_PUERTA_CLONES.fichero
+
+  assert.deepEqual(
+    SALIDAS_FRONTALES_CLONES.map(salida => `${salida.clon}/${salida.frontal}`),
+    ['alcaldia/privado', 'alcaldia/publico', 'secretaria/privado', 'secretaria/publico', 'ayuntamiento/privado']
+  )
+
+  for (const { destino } of SALIDAS_FRONTALES_CLONES) {
+    assert.match(destino, /^https:\/\/macstudio-de-clon\.tail89283c\.ts\.net:\d{4}\/$/)
+    assert.deepEqual(auditRuntimeSource(`<Salto href='${destino}' />`, fichero), [])
+
+    for (const [source, file, motivo] of [
+      [`<a href='${destino}'>x</a>`, 'src/app/(dashboard)/flota/page.tsx', 'en otra página'],
+      [`<a href='${destino}accesos'>x</a>`, fichero, 'con cola'],
+      [`<iframe src='${destino}' />`, fichero, 'incrustado'],
+      [`fetch('${destino}api/salud')`, fichero, 'consultado desde la web pública']
+    ]) {
+      assert.ok(auditRuntimeSource(source, file).length > 0, `debía bloquear ${destino} ${motivo}`)
+    }
+  }
+})
+
 test('las salidas del aviso legal son tres, exactas, y solo valen en el aviso legal', () => {
   const aviso = 'src/app/(dashboard)/aviso-legal/AvisoLegal.tsx'
   const delAviso = SALIDAS_NAVEGABLES_DECLARADAS.filter(salida => salida.fichero === aviso)
 
   // La lista no crece sola: la puerta del sello, las tres que pidió MAD (24/12/2026)
   // y la puerta de los clones (25/12/2026).
-  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 5)
+  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 10)
   assert.equal(SALIDAS_NAVEGABLES_DECLARADAS[0], SALIDA_NAVEGABLE_DECLARADA)
   assert.deepEqual(
     delAviso.map(salida => salida.destino),

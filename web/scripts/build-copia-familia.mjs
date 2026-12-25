@@ -28,7 +28,7 @@ const CAMPOS_CLON = ['icono', 'color', 'estado', 'es_nombre', 'es_para', 'es_tex
 
 export const ESTADOS = ['naciendo', 'ensayo', 'en-uso']
 export const COLORES = ['primary', 'info', 'success', 'warning']
-export const TEXTOS_EXIGIDOS = ['intro', 'puerta', 'puerta-boton', 'separados', 'siguientes', ...ESTADOS.map(e => `estado-${e}`)]
+export const TEXTOS_EXIGIDOS = ['intro', 'puerta', 'puerta-boton', 'separados', 'siguientes', 'salto-privado', 'salto-publico', 'salto-sin-publico', ...ESTADOS.map(e => `estado-${e}`)]
 export const PUNTOS_MIN = 2
 export const PUNTOS_MAX = 5
 
