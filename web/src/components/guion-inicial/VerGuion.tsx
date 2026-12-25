@@ -23,6 +23,9 @@ const VerGuion = ({ texto }: { texto: string }) => {
       data-ver-guion
       onClick={() => window.dispatchEvent(new Event(EVENTO_ABRIR))}
       className='text-textSecondary text-sm underline cursor-pointer bg-transparent border-0 p-0'
+
+      // 44 px de alto: el dedo acierta en el móvil sin que el texto cambie de tamaño.
+      style={{ display: 'inline-flex', alignItems: 'center', minBlockSize: 44 }}
     >
       {texto}
     </button>

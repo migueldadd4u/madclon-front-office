@@ -24,7 +24,7 @@ const GuionDelSitio = () => {
   const { t } = useLang()
 
   const pasos = useMemo<PasoGuion[]>(
-    () => PASOS.map(p => ({ destino: `${MENU} a[href^='${p.ruta}']`, titulo: t(p.titulo), texto: t(p.texto) })),
+    () => PASOS.map(p => ({ destino: `${MENU} a[href*='${p.ruta}']`, titulo: t(p.titulo), texto: t(p.texto) })),
     [t]
   )
 

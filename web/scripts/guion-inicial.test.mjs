@@ -29,7 +29,7 @@ const COMUNES = {
   'guion-logica.d.mts': '2c8fd16dc4b7548addcf9efeab3f4485ccd263887cd58297d060d153cba0b394',
   'GuionInicial.tsx': '1dbec14c5feb8ff6e72a5b82820c74ee0f551858dd16b6115e772fcede10871b',
   'GuionInicial.module.css': '8a6ca82ef198d3bb316ce7d63afc4d620474426346929a03afc350e948d547d7',
-  'VerGuion.tsx': '4cd0da04ce4a7927e9a2bc769dc949daecba7bc8d1b4b17060c2adfab947c79d'
+  'VerGuion.tsx': 'b788cc1b81b5e99168f1c9ded24f0434b7346a2ff3f8dec22cb0efdadf617312'
 }
 
 test('las piezas comunes del guion son las mismas en los tres frontales', () => {
