@@ -4,6 +4,7 @@
 
 ## 2026-12-25
 
+- **Salto directo a cada clon** — Cada ficha de `/clones` lleva ahora sus botones: frontal privado y frontal público de la Alcaldía y de la Secretaría, y frontal privado del Ayuntamiento (que aún no tiene público, y la ficha lo dice). Son cinco salidas más, declaradas una a una en `public-safety.mjs`; el contrato exige que la página y la lista coincidan, sin que sobre ni falte ninguna.
 - **El escaparate enseña los clones que nacen del proyecto** — Página nueva `/clones` («Otros clones» en el menú): una ficha por clon (Alcaldía, Secretaría y el Clon del Ayuntamiento, que nace hoy) con para quién es, qué lleva y en qué punto está, y una sola puerta a todos, que solo abre en la red privada. El texto sale de `exporter/familia.md`, horneado: **añadir un clon es añadir un bloque**. El generador no hornea una ficha coja, sin traducir, con una cifra, una dirección o una promesa; la puerta es una salida declarada más (la quinta) y el contrato exige que sea una sola.
 
 ## 2026-12-01

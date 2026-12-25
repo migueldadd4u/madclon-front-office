@@ -40,15 +40,33 @@ en_texto: The MAD Clone came first. What we learned is now giving birth to other
 
 ### puerta
 es_titulo: Entrar en los clones
-es_texto: Una sola puerta lleva a todos. Solo abre desde la red privada del proyecto y para quien está invitado: cada clon decide quién entra y qué ve. Si no estás en esa red, la dirección no responde.
+es_texto: La puerta común enseña todos los clones y si están en marcha; cada ficha lleva además el salto directo a sus frontales. Todo abre solo desde la red privada del proyecto y para quien está invitado: cada clon decide quién entra y qué ve. Si no estás en esa red, la dirección no responde.
 en_titulo: Enter the clones
-en_texto: A single door leads to all of them. It only opens from the project's private network and for those who are invited: each clone decides who gets in and what they see. If you are not on that network, the address will not respond.
+en_texto: The shared door shows every clone and whether it is running; each card also carries a direct jump to its front ends. Everything opens only from the project's private network and for those who are invited: each clone decides who gets in and what they see. If you are not on that network, the address will not respond.
 
 ### puerta-boton
 es_titulo: Abrir la puerta de los clones
 es_texto: Se abre en la red privada del proyecto
 en_titulo: Open the door to the clones
 en_texto: Opens on the project's private network
+
+### salto-privado
+es_titulo: Frontal privado
+es_texto: El trabajo del día a día. Pide identificarse.
+en_titulo: Private front end
+en_texto: The day-to-day work. Asks you to sign in.
+
+### salto-publico
+es_titulo: Frontal público
+es_texto: Lo que el clon contesta a cualquiera, con su fuente.
+en_titulo: Public front end
+en_texto: What the clone answers to anyone, with its source.
+
+### salto-sin-publico
+es_titulo: Frontal público
+es_texto: Todavía no tiene frontal público.
+en_titulo: Public front end
+en_texto: It has no public front end yet.
 
 ### separados
 es_titulo: Cada clon, en su sitio
