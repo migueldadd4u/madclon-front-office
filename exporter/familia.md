@@ -125,7 +125,7 @@ en_punto_4: Legislation, transparency and public employment
 ### clon-ayuntamiento
 icono: ri-building-4-line
 color: success
-estado: naciendo
+estado: ensayo
 es_nombre: Clon del Ayuntamiento
 es_para: Para la institución entera: gobierno, servicios, personal y vecinos
 es_texto: Los otros clones sirven a una persona; este sirve a la casa. Une en una sola memoria lo que entra por registro, los expedientes, los acuerdos y los datos públicos del municipio, y deja preparado lo que hay que hacer, cada cosa con su fuente. Actúa con los permisos de cada persona y deja rastro de todo.
