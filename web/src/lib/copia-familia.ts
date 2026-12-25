@@ -138,6 +138,12 @@ export const FAMILIA_TEXTOS: Record<string, { es_titulo: string; es_texto: strin
     "en_titulo": "Public front end",
     "en_texto": "What the clone answers to anyone, with its source."
   },
+  "salto-demo": {
+    "es_titulo": "Demo guiada",
+    "es_texto": "El recorrido del clon paso a paso. Pide identificarse.",
+    "en_titulo": "Guided demo",
+    "en_texto": "The clone walkthrough, step by step. Asks you to sign in."
+  },
   "salto-sin-publico": {
     "es_titulo": "Frontal público",
     "es_texto": "Todavía no tiene frontal público.",

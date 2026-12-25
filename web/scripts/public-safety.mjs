@@ -655,7 +655,9 @@ export const SALIDAS_FRONTALES_CLONES = [
   { clon: 'secretaria', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8449/' },
   { clon: 'secretaria', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8451/' },
   { clon: 'ayuntamiento', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8453/' },
-  { clon: 'ayuntamiento', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8454/' }
+  { clon: 'ayuntamiento', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8454/' },
+  // La demo guiada del Clon del Ayuntamiento empieza en esta web (orden del 25/12/2026).
+  { clon: 'ayuntamiento', frontal: 'demo', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8453/demo' }
 ].map(salida => ({ ...salida, fichero: SALIDA_PUERTA_CLONES.fichero }))
 
 export const SALIDAS_NAVEGABLES_DECLARADAS = [

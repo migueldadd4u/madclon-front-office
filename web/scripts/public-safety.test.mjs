@@ -414,16 +414,17 @@ test('la puerta de los clones pasa SOLO en /clones, con su destino exacto y como
   }
 })
 
-test('los frontales de cada clon: seis salidas, solo en /clones y con su destino exacto', () => {
+test('los frontales de cada clon: siete salidas, solo en /clones y con su destino exacto', () => {
   const fichero = SALIDA_PUERTA_CLONES.fichero
 
   assert.deepEqual(
     SALIDAS_FRONTALES_CLONES.map(salida => `${salida.clon}/${salida.frontal}`),
-    ['alcaldia/privado', 'alcaldia/publico', 'secretaria/privado', 'secretaria/publico', 'ayuntamiento/privado', 'ayuntamiento/publico']
+    ['alcaldia/privado', 'alcaldia/publico', 'secretaria/privado', 'secretaria/publico', 'ayuntamiento/privado', 'ayuntamiento/publico', 'ayuntamiento/demo']
   )
 
   for (const { destino } of SALIDAS_FRONTALES_CLONES) {
-    assert.match(destino, /^https:\/\/macstudio-de-clon\.tail89283c\.ts\.net:\d{4}\/$/)
+    // La raíz del frontal o, en un único caso declarado, su pantalla de la demo guiada.
+    assert.match(destino, /^https:\/\/macstudio-de-clon\.tail89283c\.ts\.net:\d{4}\/(demo)?$/)
     assert.deepEqual(auditRuntimeSource(`<Salto href='${destino}' />`, fichero), [])
 
     for (const [source, file, motivo] of [
@@ -443,7 +444,7 @@ test('las salidas del aviso legal son tres, exactas, y solo valen en el aviso le
 
   // La lista no crece sola: la puerta del sello, las tres que pidió MAD (24/12/2026)
   // y la puerta de los clones (25/12/2026).
-  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 11)
+  assert.equal(SALIDAS_NAVEGABLES_DECLARADAS.length, 12)
   assert.equal(SALIDAS_NAVEGABLES_DECLARADAS[0], SALIDA_NAVEGABLE_DECLARADA)
   assert.deepEqual(
     delAviso.map(salida => salida.destino),
