@@ -654,7 +654,8 @@ export const SALIDAS_FRONTALES_CLONES = [
   { clon: 'alcaldia', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8448/' },
   { clon: 'secretaria', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8449/' },
   { clon: 'secretaria', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8451/' },
-  { clon: 'ayuntamiento', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8453/' }
+  { clon: 'ayuntamiento', frontal: 'privado', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8453/' },
+  { clon: 'ayuntamiento', frontal: 'publico', destino: 'https://macstudio-de-clon.tail89283c.ts.net:8454/' }
 ].map(salida => ({ ...salida, fichero: SALIDA_PUERTA_CLONES.fichero }))
 
 export const SALIDAS_NAVEGABLES_DECLARADAS = [

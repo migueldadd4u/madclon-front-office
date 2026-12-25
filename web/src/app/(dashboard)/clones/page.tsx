@@ -78,13 +78,18 @@ const saltosDe = (clave: string, privado: Rotulo, publico: Rotulo) => {
         </>
       )
     case 'ayuntamiento':
-      return <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/' rotulo={privado} icono='ri-lock-2-line' lleno />
+      return (
+        <>
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/' rotulo={privado} icono='ri-lock-2-line' lleno />
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8454/' rotulo={publico} icono='ri-global-line' />
+        </>
+      )
     default:
       return null
   }
 }
 
-const CON_PUBLICO = new Set(['alcaldia', 'secretaria'])
+const CON_PUBLICO = new Set(['alcaldia', 'secretaria', 'ayuntamiento'])
 
 const ClonesPage = () => {
   const { lang } = useLang()
