@@ -61,7 +61,7 @@ const Salto = ({ href, rotulo, icono, lleno }: { href: string; rotulo: Rotulo; i
 // Cada dirección va ESCRITA aquí y declarada en public-safety.mjs
 // (SALIDAS_FRONTALES_CLONES): el contrato exige que coincidan una a una. Un clon
 // sin entrada aquí solo se alcanza por la puerta común.
-const saltosDe = (clave: string, privado: Rotulo, publico: Rotulo) => {
+const saltosDe = (clave: string, privado: Rotulo, publico: Rotulo, demo: Rotulo) => {
   switch (clave) {
     case 'alcaldia':
       return (
@@ -82,6 +82,7 @@ const saltosDe = (clave: string, privado: Rotulo, publico: Rotulo) => {
         <>
           <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/' rotulo={privado} icono='ri-lock-2-line' lleno />
           <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8454/' rotulo={publico} icono='ri-global-line' />
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/demo' rotulo={demo} icono='ri-slideshow-3-line' />
         </>
       )
     default:
@@ -179,7 +180,7 @@ const ClonesPage = () => {
                   ))}
                 </ul>
                 <div className='flex flex-wrap items-center gap-3 mbs-auto' data-saltos-clon={clave}>
-                  {saltosDe(clave, texto('salto-privado'), texto('salto-publico'))}
+                  {saltosDe(clave, texto('salto-privado'), texto('salto-publico'), texto('salto-demo'))}
                   {!CON_PUBLICO.has(clave) && (
                     <Typography variant='body2' color='text.secondary'>{texto('salto-sin-publico').texto}</Typography>
                   )}
