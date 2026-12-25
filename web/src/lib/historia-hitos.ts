@@ -337,5 +337,14 @@ export const HITOS_BUILD: Hito[] = [
     "es_texto": "El clon ya recogía lo que MAD prometía en una llamada grabada. Hoy entran también el correo y la mensajería. Todo va al mismo registro, con su origen y su hora, y sale en el mismo resumen al final del día. Lo que solo puede hacer MAD va a su lista; lo que el clon puede hacer sin él, lo hace. Y queda escrita una norma: lo que el clon no sepa de una conversación, lo pregunta en vez de dejarlo sin nombre. La lección: cada canal con su propia lista es otro sitio donde se pierde algo.",
     "en_titulo": "What was promised, wherever it came from",
     "en_texto": "The clone already picked up what MAD promised on a recorded call. Today mail and messaging come in too. Everything goes into the same register, with its origin and its time, and comes out in the same summary at the end of the day. What only MAD can do goes to his list; what the clone can do without him, it does. And a rule is written down: whatever the clone does not know about a conversation, it asks instead of leaving it unnamed. The lesson: every channel with its own list is another place where something gets lost."
+  },
+  {
+    "fecha": "2026-12-15",
+    "icono": "ri-truck-line",
+    "color": "warning",
+    "es_titulo": "La mudanza que el diario no vio",
+    "es_texto": "El motor del clon vivía dentro de su memoria privada, mezclado con las notas. Hoy se muda a una casa propia: las notas se quedan en la memoria, y el motor y su estado, aparte. Las guardias que lo vigilaban se reapuntan a la casa nueva ese mismo día, y en la casa vieja queda una nota que dice dónde vive ahora cada cosa. El apunte diario no contó la mudanza. Tenía un tope, y lo llenó por orden de llegada con una ristra de cambios casi iguales: lo importante no cupo. Lo cazó el resumen de la semana. La lección: un resumen con tope agrupa lo repetido antes de cortar, o corta por orden y no por importancia.",
+    "en_titulo": "The move the logbook missed",
+    "en_texto": "The clone's engine lived inside its private memory, mixed in with the notes. Today it moves to a home of its own: the notes stay in the memory, and the engine and its state, apart. The guards that watched over it are pointed at the new home that same day, and the old home keeps a note saying where everything lives now. The daily entry did not mention the move. It had a cap, and it filled it in order of arrival with a string of nearly identical changes: the important thing did not fit. The weekly summary caught it. The lesson: a capped summary groups what repeats before cutting, or it cuts by order and not by importance."
   }
 ]

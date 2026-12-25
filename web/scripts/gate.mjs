@@ -35,7 +35,7 @@ import { auditPublicSafety, formatFinding } from './public-safety.mjs'
 const RAIZ = resolve(process.cwd())
 const BASE = '/madclon-front-office'
 const PUERTO = Number(process.env.GATE_PORT || 4173)
-const PAGINAS = ['', 'retos', 'como-funciona', 'funcionalidades', 'novedades', 'flota', 'hardware', 'salud', 'tokens', 'eficiencia', 'actividad', 'historia', 'preguntas', 'aviso-legal']
+const PAGINAS = ['', 'retos', 'como-funciona', 'funcionalidades', 'novedades', 'clones', 'flota', 'hardware', 'salud', 'tokens', 'eficiencia', 'actividad', 'historia', 'preguntas', 'aviso-legal']
 
 // Páginas que no están en el menú lateral: se llega a ellas por el pie. Su «estás
 // aquí» lo da el propio enlace del pie (aria-current), no una entrada activa del menú.
@@ -134,6 +134,7 @@ const SECCIONES = {
   'como-funciona': { es: 'Cómo funciona', en: 'How it works' },
   funcionalidades: { es: 'Lo que sabe hacer', en: 'What it can do' },
   novedades: { es: 'Qué hay de nuevo', en: "What's new" },
+  clones: { es: 'Otros clones', en: 'Other clones' },
   flota: { es: 'La flota', en: 'The fleet' },
   hardware: { es: 'Hardware', en: 'Hardware' },
   salud: { es: 'Salud', en: 'Health' },

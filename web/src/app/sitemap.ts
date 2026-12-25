@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = lastModifiedFromBuild()
 
   // Las páginas con datos, que se regeneran cada noche.
-  const paths = ['', '/flota', '/como-funciona', '/funcionalidades', '/novedades', '/hardware', '/salud', '/tokens', '/eficiencia', '/actividad', '/historia', '/preguntas']
+  const paths = ['', '/flota', '/como-funciona', '/funcionalidades', '/novedades', '/clones', '/hardware', '/salud', '/tokens', '/eficiencia', '/actividad', '/historia', '/preguntas']
 
   // El aviso legal no cambia con los datos: va aparte, con menos peso y sin prisa de rastreo.
   const legales = ['/aviso-legal']
