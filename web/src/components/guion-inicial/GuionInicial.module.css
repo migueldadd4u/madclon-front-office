@@ -1,0 +1,88 @@
+/* Guion inicial — idéntico en los tres frontales. Los colores salen del tema Materialize. */
+
+/* Por encima del menú lateral del móvil y por debajo de los diálogos: un diálogo abierto manda. */
+.capa {
+  z-index: 1250;
+}
+
+.tarjeta {
+  inline-size: min(20rem, calc(100vw - 2rem));
+  padding-block: 0.75rem 0.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--mui-palette-divider);
+}
+
+.cabecera,
+.botones,
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.botones {
+  justify-content: flex-end;
+  margin-block-start: 0.75rem;
+}
+
+.pie {
+  flex-wrap: wrap;
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.25rem;
+  border-block-start: 1px solid var(--mui-palette-divider);
+}
+
+/* El marco del sitio donde hay que pulsar. No recibe clics: el clic es para lo de debajo. */
+.marco {
+  position: fixed;
+  z-index: 1249;
+  pointer-events: none;
+  border: 2px solid var(--mui-palette-primary-main);
+  border-radius: 8px;
+}
+
+.marco::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--mui-palette-primary-main);
+  border-radius: inherit;
+  opacity: 0;
+  animation: guion-pulso 1.8s ease-out infinite;
+}
+
+/* El número del paso. Tinta y papel del tema: contraste alto en claro, oscuro y alto contraste. */
+.numero {
+  position: absolute;
+  inset-block-start: -0.75rem;
+  inset-inline-start: -0.75rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--mui-palette-text-primary);
+  color: var(--mui-palette-background-paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@keyframes guion-pulso {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.15, 1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marco::after {
+    animation: none;
+  }
+}

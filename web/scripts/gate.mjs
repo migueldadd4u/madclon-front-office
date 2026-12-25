@@ -2014,6 +2014,30 @@ async function navegador() {
       `${arbolRetenido ? 'ES/EN+lang · ' : ''}${casosFuente.length} casos · 0 eco · 0 fallo cerrado · 0 error no controlado`
   )
 
+  // ── 27 · guion inicial (orden de MAD, 25/12/2026) ───────────────────────────────
+  // «1, haz clic aquí»: sale a quien llega de nuevas hasta que dice «no volver a mostrar».
+  // Se mide aparte y a propósito (scripts/guion-inicial-e2e.mjs): las demás comprobaciones
+  // no lo ven, porque no sale solo en un navegador automatizado.
+  {
+    const { comprobarGuion } = await import('./guion-inicial-e2e.mjs')
+
+    const guion = await comprobarGuion({
+      navegador: navegadorPw,
+      url,
+      origen: origenLocal,
+      modos: MODOS_AXE,
+      axeSrc,
+      esperarModo: esperarModoAplicado
+    })
+
+    marca(
+      27,
+      'guion inicial: sale, señala, avanza al pulsar y se apaga cuando se le dice',
+      guion.problemas.length === 0 && guion.pasadas > 0,
+      guion.problemas.slice(0, 6).join(' | ') || `${guion.pasadas} pasadas · claro/oscuro/alto contraste · 375/1440 · movimiento reducido`
+    )
+  }
+
   await ctxK.close()
   await navegadorPw.close()
   srv.close()

@@ -61,6 +61,45 @@ const STR = {
     en: 'Enter the private panel of the Clon de MAD — it will ask you to identify yourself'
   },
   menu_abrir: { es: 'Abrir o cerrar el menú', en: 'Open or close the menu' },
+
+  // guion inicial («1, haz clic aquí»): sale hasta que alguien pulsa «No volver a mostrar»
+  guion_nombre: { es: 'Primeros pasos', en: 'First steps' },
+  guion_paso: { es: 'paso {n} de {total}', en: 'step {n} of {total}' },
+  guion_abre_menu: {
+    es: 'Antes, abre el menú con el botón de las rayas, arriba a la izquierda.',
+    en: 'First, open the menu with the lined button at the top left.'
+  },
+  guion_anterior: { es: 'Anterior', en: 'Back' },
+  guion_siguiente: { es: 'Siguiente', en: 'Next' },
+  guion_ahora_no: { es: 'Ahora no', en: 'Not now' },
+  guion_no_mas: { es: 'No volver a mostrar', en: "Don't show again" },
+  guion_fin_titulo: { es: 'Ya sabes moverte', en: 'You know your way around' },
+  guion_fin_texto: {
+    es: 'Esta guía volverá a salir en tu próxima visita. Si no la necesitas, pulsa «No volver a mostrar»: podrás abrirla cuando quieras desde el pie de la página.',
+    en: "This guide will show again on your next visit. If you don't need it, press «Don't show again»: you can open it any time from the page footer."
+  },
+  guion_repetir: { es: 'Repetir la guía', en: 'Repeat the guide' },
+  guion_ver: { es: 'Guía de primeros pasos', en: 'First-steps guide' },
+  guion_paso_como_funciona: {
+    es: 'Empieza por aquí: qué es el Clon de MAD y cómo trabaja, contado para quien llega de nuevas. Haz clic en «Cómo funciona», en el menú.',
+    en: "Start here: what MAD's clone is and how it works, told for newcomers. Click «How it works» in the menu."
+  },
+  guion_paso_funcionalidades: {
+    es: 'Lo que el clon ya hace, por áreas y con lo maduro que está cada cosa. Haz clic en «Lo que sabe hacer».',
+    en: 'What the clone already does, by area and with how mature each thing is. Click «What it can do».'
+  },
+  guion_paso_retos: {
+    es: 'Para qué sirve el clon: los retos que persigue y cómo avanzan. Haz clic en «Retos».',
+    en: 'What the clone is for: the challenges it pursues and how they progress. Click «Challenges».'
+  },
+  guion_paso_clones: {
+    es: 'Los clones que han nacido de este proyecto y la puerta para entrar en ellos. Haz clic en «Otros clones».',
+    en: 'The clones born from this project and the door to enter them. Click «Other clones».'
+  },
+  guion_paso_preguntas: {
+    es: 'Las preguntas que la gente hace, contestadas. Haz clic en «Preguntas».',
+    en: 'The questions people ask, answered. Click «FAQ».'
+  },
   kiosk_entrar: {
     es: 'Modo presentación: oculta menús y muestra solo el panel',
     en: 'Presentation mode: hides menus and shows only the dashboard'
