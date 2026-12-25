@@ -11,6 +11,7 @@ import { useLang } from '@/lib/i18n'
 import CopiarEnlace from '@/components/dashboard/CopiarEnlace'
 import EnlaceAvisoLegal from '@components/layout/shared/EnlaceAvisoLegal'
 import SelloVersion from '@components/layout/shared/SelloVersion'
+import VerGuion from '@/components/guion-inicial/VerGuion'
 
 // Util Imports
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
@@ -36,6 +37,7 @@ const FooterContent = () => {
             {t('chrome_footer_2')}
           </span>
         )}
+        <VerGuion texto={t('guion_ver')} />
         <EnlaceAvisoLegal />
         {/* El sello de versión es también la puerta al panel privado. */}
         <SelloVersion />

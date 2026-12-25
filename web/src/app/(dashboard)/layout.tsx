@@ -15,6 +15,7 @@ import VerticalFooter from '@components/layout/vertical/Footer'
 import HorizontalFooter from '@components/layout/horizontal/Footer'
 import ScrollToTop from '@core/components/scroll-to-top'
 import SubirAlInicio from '@/components/layout/shared/SubirAlInicio'
+import GuionDelSitio from '@/components/guion-inicial/GuionDelSitio'
 
 // Util Imports
 import { getMode, getSystemMode } from '@core/utils/serverHelpers'
@@ -44,6 +45,8 @@ const Layout = async (props: ChildrenType) => {
           </HorizontalLayout>
         }
       />
+      {/* Guion inicial: sale hasta que alguien pulsa «No volver a mostrar» (orden de MAD, 25/12/2026). */}
+      <GuionDelSitio />
       <ScrollToTop className='mui-fixed'>
         <SubirAlInicio />
       </ScrollToTop>

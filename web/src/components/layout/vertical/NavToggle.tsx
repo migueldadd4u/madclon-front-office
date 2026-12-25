@@ -17,6 +17,7 @@ const NavToggle = () => {
   return (
     <button
       type='button'
+      data-abre-menu
       onClick={() => toggleVerticalNav()}
       aria-label={t('menu_abrir')}
       aria-expanded={Boolean(isToggled)}
