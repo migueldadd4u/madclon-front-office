@@ -228,3 +228,4 @@ RESULTADO · 25 OK · 0 DEUDA · 0 FALLO
 
 - 2026-12-25 · `/clones`: la ficha del Clon del Ayuntamiento gana el botón «Frontal público» (red privada, :8454). Salidas declaradas: 11.
 - 2026-12-25 · `/clones`: botón «Demo guiada» en la ficha del Clon del Ayuntamiento (la demo empieza en esta web). Salidas declaradas: 12.
+- 2026-12-26 · `/clones`: el «Frontal público» del Clon del Ayuntamiento sale a internet (:10000); el resto de frontales siguen en la red privada.
