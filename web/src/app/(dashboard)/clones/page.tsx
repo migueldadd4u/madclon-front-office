@@ -81,7 +81,7 @@ const saltosDe = (clave: string, privado: Rotulo, publico: Rotulo, demo: Rotulo)
       return (
         <>
           <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/' rotulo={privado} icono='ri-lock-2-line' lleno />
-          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8454/' rotulo={publico} icono='ri-global-line' />
+          <Salto href='https://macstudio-de-clon.tail89283c.ts.net:10000/' rotulo={publico} icono='ri-global-line' />
           <Salto href='https://macstudio-de-clon.tail89283c.ts.net:8453/demo' rotulo={demo} icono='ri-slideshow-3-line' />
         </>
       )

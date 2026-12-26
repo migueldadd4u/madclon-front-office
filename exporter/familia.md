@@ -40,9 +40,9 @@ en_texto: The MAD Clone came first. What we learned is now giving birth to other
 
 ### puerta
 es_titulo: Entrar en los clones
-es_texto: La puerta común enseña todos los clones y si están en marcha; cada ficha lleva además el salto directo a sus frontales. Todo abre solo desde la red privada del proyecto y para quien está invitado: cada clon decide quién entra y qué ve. Si no estás en esa red, la dirección no responde.
+es_texto: La puerta común enseña todos los clones y si están en marcha; cada ficha lleva además el salto directo a sus frontales. El frontal público del Clon del Ayuntamiento se abre desde cualquier sitio. Lo demás abre solo desde la red privada del proyecto y para quien está invitado: cada clon decide quién entra y qué ve. Si no estás en esa red, la dirección no responde.
 en_titulo: Enter the clones
-en_texto: The shared door shows every clone and whether it is running; each card also carries a direct jump to its front ends. Everything opens only from the project's private network and for those who are invited: each clone decides who gets in and what they see. If you are not on that network, the address will not respond.
+en_texto: The shared door shows every clone and whether it is running; each card also carries a direct jump to its front ends. The public front end of the Town Council Clone opens from anywhere. Everything else opens only from the project's private network and for those who are invited: each clone decides who gets in and what they see. If you are not on that network, the address will not respond.
 
 ### puerta-boton
 es_titulo: Abrir la puerta de los clones

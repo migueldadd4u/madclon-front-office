@@ -424,7 +424,7 @@ test('los frontales de cada clon: siete salidas, solo en /clones y con su destin
 
   for (const { destino } of SALIDAS_FRONTALES_CLONES) {
     // La raíz del frontal o, en un único caso declarado, su pantalla de la demo guiada.
-    assert.match(destino, /^https:\/\/macstudio-de-clon\.tail89283c\.ts\.net:\d{4}\/(demo)?$/)
+    assert.match(destino, /^https:\/\/macstudio-de-clon\.tail89283c\.ts\.net:\d{4,5}\/(demo)?$/)
     assert.deepEqual(auditRuntimeSource(`<Salto href='${destino}' />`, fichero), [])
 
     for (const [source, file, motivo] of [
