@@ -377,3 +377,21 @@ es_texto: El motor del clon vivía dentro de su memoria privada, mezclado con la
 en_titulo: The move the logbook missed
 en_texto: The clone's engine lived inside its private memory, mixed in with the notes. Today it moves to a home of its own: the notes stay in the memory, and the engine and its state, apart. The guards that watched over it are pointed at the new home that same day, and the old home keeps a note saying where everything lives now. The daily entry did not mention the move. It had a cap, and it filled it in order of arrival with a string of nearly identical changes: the important thing did not fit. The weekly summary caught it. The lesson: a capped summary groups what repeats before cutting, or it cuts by order and not by importance.
 fuente: 2026-12-20_handoff_v6-96-bitacora-2026-12-14-a-2026-12-20.md §3 y §4.1 (commits 385a572c7 15/12 10:59, fe790e303 15/12 11:16, 22b6b4c9d 15/12 11:16)
+
+### 2026-12-24
+icono: ri-checkbox-circle-line
+color: info
+es_titulo: Ordenar por la mañana, desordenar por la tarde
+es_texto: Cada nota de la memoria privada lleva una etiqueta que dice en qué estado está. Había etiquetas que eran una frase entera, o que mezclaban cosas distintas. Hoy la etiqueta se queda en una lista corta y cerrada. Las notas se pasan por tandas, cada tanda con su camino de vuelta. Lo dudoso no se adivina: va a un cajón aparte, con su texto de origen guardado, y se decide nota a nota. Esa misma tarde, otro agente escribió notas con una etiqueta de fuera de la lista. Se recogieron antes de acabar el día. La lección: un vocabulario se cierra cambiando a la vez las notas, a quien las escribe y a quien las vigila; si falta algo de eso, el desorden vuelve en horas.
+en_titulo: Tidy in the morning, untidy by the afternoon
+en_texto: Every note in the private memory carries a label saying what state it is in. Some labels were a whole sentence, or mixed different things together. Today the label is cut down to a short, closed list. The notes are moved over in batches, each batch with its way back. What is doubtful is not guessed: it goes to a separate drawer, with its original text kept, and is decided note by note. That same afternoon, another agent wrote notes with a label from outside the list. They were picked up before the day was over. The lesson: a vocabulary is closed by changing the notes, whoever writes them and whoever watches them all at once; if any of that is missing, the mess is back within hours.
+fuente: 2026-12-27_handoff_v6-97-bitacora-2026-12-21-a-2026-12-27.md §4.2 (commits cb269e8cf 24/12 11:16, c7eda0e63 24/12 11:12, 2f1bb29fe 24/12 11:10, 4f5b1e84d 24/12 11:56, ac0d65233 24/12 20:43)
+
+### 2026-12-25
+icono: ri-government-line
+color: primary
+es_titulo: Nace el Clon del Ayuntamiento
+es_texto: Hoy nace un clon pensado para un ayuntamiento, levantado con el método escrito para los clones nuevos. En el día pasa de ficha a versión inicial, ensayada solo con datos públicos, y su cuenta de partida lleva el papel de la alcaldía. Esa misma tarde estrena una página pública, enlazada desde esta web; al día siguiente se abre a internet. Lo que falta también queda apuntado: el ensayo con reloj no se hizo, y todavía no vive en una cuenta propia.
+en_titulo: The Town Hall clone is born
+en_texto: Today a clone designed for a town hall is born, brought up with the method written down for new clones. Within the day it goes from a record card to an initial version, rehearsed only with public data, and its starting account carries the role of the mayor's office. That same afternoon it gets a public page, linked from this site; the next day it is opened to the internet. What is missing is written down too: the timed rehearsal was not done, and it does not yet live in an account of its own.
+fuente: 2026-12-27_handoff_v6-97-bitacora-2026-12-21-a-2026-12-27.md §4.4 (commits 6fb4f7d53 25/12 14:05, 8e92b243b 25/12 14:36, 00ada7bbe 25/12 15:02, ede9f6517 25/12 16:26, 15d4b2bde 26/12 22:36, 89e056f7c 26/12 19:57)
