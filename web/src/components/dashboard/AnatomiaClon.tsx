@@ -807,7 +807,7 @@ const AnatomiaClon = ({
                 color='text.secondary'
                 sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, mbs: 1 }}
               >
-                <i className='ri-cursor-line' aria-hidden style={{ fontSize: 12 }} />
+                <i className='ri-cursor-line' aria-hidden style={{ fontSize: '0.75rem' }} />
                 {t('anat_mapa_pista')}
               </Typography>
             )}

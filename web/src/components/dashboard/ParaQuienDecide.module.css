@@ -86,7 +86,7 @@
   border-radius: 8px;
   background: var(--mui-palette-action-hover);
   color: var(--mui-palette-text-primary);
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .centro .icono {
@@ -101,7 +101,7 @@
   display: grid;
   place-items: center;
   color: var(--mui-palette-text-secondary);
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 /* Apilado, la flecha mira hacia abajo; en fila, hacia la derecha. */
@@ -286,7 +286,7 @@
 
 .punto i {
   margin-block-start: 2px;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--mui-palette-text-secondary);
 }
 
@@ -304,7 +304,7 @@
 
 .aviso i {
   margin-block-start: 2px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .cambia {

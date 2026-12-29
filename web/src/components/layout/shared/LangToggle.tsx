@@ -28,7 +28,7 @@ const LangToggle = () => {
           className='rounded-full px-2.5 py-0.5'
           sx={
             lang === o.codigo
-              ? { bgcolor: 'primary.dark', color: '#fff' }
+              ? { bgcolor: 'primary.dark', color: 'primary.contrastText' }
               : { color: 'text.secondary', '&:hover': { bgcolor: 'action.hover' } }
           }
         >

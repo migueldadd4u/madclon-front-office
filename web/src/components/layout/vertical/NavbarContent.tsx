@@ -7,7 +7,7 @@ import classnames from 'classnames'
 import NavToggle from './NavToggle'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import LangToggle from '@components/layout/shared/LangToggle'
-import AltoContraste from '@components/layout/shared/AltoContraste'
+import { BotonApariencia } from '@/@apariencia/Boton'
 import ModoPresentacion from '@/components/dashboard/ModoPresentacion'
 import AtajosTeclado from '@/components/dashboard/AtajosTeclado'
 
@@ -18,7 +18,7 @@ import { useLang } from '@/lib/i18n'
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 const NavbarContent = () => {
-  const { t } = useLang()
+  const { t, lang } = useLang()
 
   return (
     <div className={classnames(verticalLayoutClasses.navbarContent, 'flex items-center justify-between gap-4 is-full')}>
@@ -34,7 +34,7 @@ const NavbarContent = () => {
         <span className='fo-solo-grande'>
           <ModoPresentacion />
         </span>
-        <AltoContraste />
+        <BotonApariencia idioma={lang} />
         <LangToggle />
         <ModeDropdown />
       </div>

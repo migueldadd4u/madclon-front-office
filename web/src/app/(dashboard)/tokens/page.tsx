@@ -193,7 +193,7 @@ const TokensPage = () => {
                       type='category'
                       dataKey='clon'
                       width={90}
-                      tick={{ fill: 'var(--mui-palette-text-secondary)', fontSize: 12 }}
+                      tick={{ fill: 'var(--mui-palette-text-secondary)', fontSize: '0.75rem' }}
                       axisLine={false}
                       tickLine={false}
                     />

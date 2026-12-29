@@ -5,6 +5,10 @@ import type { ChildrenType, Direction } from '@core/types'
 import { VerticalNavProvider } from '@menu/contexts/verticalNavContext'
 import { SettingsProvider } from '@core/contexts/settingsContext'
 import ThemeProvider from '@components/theme'
+import { ProveedorApariencia } from '@/@apariencia/Proveedor'
+
+// Config Imports
+import apariencia from '@configs/apariencia'
 
 // Util Imports
 import { getMode, getSettingsFromCookie, getSystemMode } from '@core/utils/serverHelpers'
@@ -26,7 +30,9 @@ const Providers = async (props: Props) => {
     <VerticalNavProvider>
       <SettingsProvider settingsCookie={settingsCookie} mode={mode}>
         <ThemeProvider direction={direction} systemMode={systemMode}>
-          {children}
+          <ProveedorApariencia config={apariencia} estatico>
+            {children}
+          </ProveedorApariencia>
         </ThemeProvider>
       </SettingsProvider>
     </VerticalNavProvider>

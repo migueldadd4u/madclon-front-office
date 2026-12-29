@@ -40,23 +40,23 @@
 
 .contenido { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; max-inline-size: 850px; }
 
-.eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0; font-size: 11px; font-weight: 650; letter-spacing: 1.65px; color: #4a4fa8; }
+.eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0; font-size: 0.6875rem; font-weight: 650; letter-spacing: 1.65px; color: #4a4fa8; }
 .punto { display: inline-block; inline-size: 6px; block-size: 6px; background: #666cff; border-radius: 50%; box-shadow: 0 0 12px #666cff55; }
 .fecha { margin-inline-start: 12px; letter-spacing: 0; font-weight: 400; color: #55596f; }
 
-.titulo { margin: 0; font-size: clamp(32px, 3.4vw, 54px); line-height: 1.08; letter-spacing: -2.1px; font-weight: 560; max-inline-size: 20ch; }
+.titulo { margin: 0; font-size: clamp(2rem, 3.4vw, 3.375rem); line-height: 1.08; letter-spacing: -2.1px; font-weight: 560; max-inline-size: 20ch; }
 .titulo b { font-weight: inherit; color: #3a3fa0; }
-.subtitulo { margin: 0; color: #4a4e63; font-size: 14px; line-height: 1.6; max-inline-size: 58ch; }
+.subtitulo { margin: 0; color: #4a4e63; font-size: 0.875rem; line-height: 1.6; max-inline-size: 58ch; }
 
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-.primaria, .secundaria { min-block-size: 48px; display: inline-flex; align-items: center; gap: 10px; padding-block: 12px; padding-inline: 20px; border-radius: 9px; font-size: 13px; font-weight: 600; text-decoration: none; transition: filter .18s; }
+.primaria, .secundaria { min-block-size: 48px; display: inline-flex; align-items: center; gap: 10px; padding-block: 12px; padding-inline: 20px; border-radius: 9px; font-size: 0.8125rem; font-weight: 600; text-decoration: none; transition: filter .18s; }
 .primaria { color: #ffffff; background: #5a5fe8; border: 1px solid #5a5fe8; }
 .secundaria { color: #333680; border: 1px solid #b9bcec; background: #ffffffb3; }
 .primaria:hover, .secundaria:hover { filter: brightness(1.08); }
 .primaria:focus-visible, .secundaria:focus-visible { outline: 3px solid #4f54d9; outline-offset: 3px; }
 
-.pie { margin: 0; font-size: 11px; color: #55596f; }
-.privacidad { display: inline-flex; align-items: center; min-block-size: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.pie { margin: 0; font-size: 0.6875rem; color: #55596f; }
+.privacidad { display: inline-flex; align-items: center; min-block-size: 44px; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; }
 .privacidad:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
 
 /* Órbita decorativa — el mismo motivo del inicio privado. */
@@ -66,7 +66,7 @@
 .orbita span:nth-child(3) { transform: rotate(120deg) scaleY(.67); }
 .orbita::before, .orbita::after { content: ''; position: absolute; inline-size: 10px; block-size: 10px; border-radius: 50%; background: #8a90ff; box-shadow: 0 0 30px #8a90ff66; inset-inline-start: 10%; inset-block-start: 24%; }
 .orbita::after { inline-size: 6px; block-size: 6px; inset-block-start: 76%; inset-inline-start: 79%; }
-.orbita b { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(18deg); font-size: 86px; font-weight: 450; letter-spacing: -10px; color: #d9daf8; text-shadow: 0 0 60px #c9cbf055; }
+.orbita b { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(18deg); font-size: 5.375rem; font-weight: 450; letter-spacing: -10px; color: #d9daf8; text-shadow: 0 0 60px #c9cbf055; }
 
 /* ── El mismo hero, en modo oscuro ──────────────────────────────────────────
    Tal cual estaba antes del 19/09/2026: quien elija oscuro con el conmutador lo
@@ -117,13 +117,13 @@
 @media (max-width: 650px) {
   .hero { padding-block: 24px; padding-inline: 24px; border-radius: 20px; }
   .contenido { max-inline-size: 100%; gap: 16px; }
-  .titulo { font-size: 34px; letter-spacing: -1.4px; }
-  .subtitulo { font-size: 13px; }
-  .eyebrow { font-size: 9px; }
+  .titulo { font-size: 2.125rem; letter-spacing: -1.4px; }
+  .subtitulo { font-size: 0.8125rem; }
+  .eyebrow { font-size: 0.5625rem; }
   .fecha { margin-inline-start: 0; }
   .orbita { inline-size: 210px; block-size: 210px; inset-block-start: 42%; inset-inline-end: -28%; opacity: .26; }
   .orbita b { display: none; }
-  .primaria, .secundaria { font-size: 12px; padding-block: 12px; padding-inline: 14px; }
+  .primaria, .secundaria { font-size: 0.75rem; padding-block: 12px; padding-inline: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

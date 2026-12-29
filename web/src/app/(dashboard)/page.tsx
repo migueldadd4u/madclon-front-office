@@ -265,7 +265,7 @@ const InicioPage = () => {
                       >
                         <XAxis
                           dataKey='fecha'
-                          tick={{ fill: 'var(--mui-palette-text-secondary)', fontSize: 11 }}
+                          tick={{ fill: 'var(--mui-palette-text-secondary)', fontSize: '0.6875rem' }}
                           axisLine={false}
                           tickLine={false}
                         />
