@@ -30,7 +30,7 @@ const HeroClon = ({ frescura }: Props) => {
   const { t } = useLang()
 
   return (
-    <header className={styles.hero} data-bienvenida>
+    <header className={styles.hero} data-bienvenida data-color-propio>
       <div className={styles.orbita} aria-hidden='true'>
         <span />
         <span />

@@ -2,7 +2,7 @@
 
 // React Imports
 import type { ReactNode } from 'react'
-import { createContext, useMemo, useState } from 'react'
+import { createContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 
 // Type Imports
 import type { Mode, Skin, Layout, LayoutComponentWidth } from '@core/types'
@@ -10,9 +10,13 @@ import type { Mode, Skin, Layout, LayoutComponentWidth } from '@core/types'
 // Config Imports
 import themeConfig from '@configs/themeConfig'
 import primaryColorConfig from '@configs/primaryColorConfig'
+import apariencia from '@configs/apariencia'
 
 // Hook Imports
 import { useObjectCookie } from '@core/hooks/useObjectCookie'
+
+// Util Imports
+import { parseSettingsCookie } from '@core/utils/settingsCookie'
 
 // Settings type
 export type Settings = {
@@ -46,6 +50,8 @@ type Props = {
   mode?: Mode
 }
 
+const useAntesDePintar = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 // Initial Settings Context
 export const SettingsContext = createContext<SettingsContextProps | null>(null)
 
@@ -69,22 +75,23 @@ export const SettingsProvider = (props: Props) => {
   }
 
   // Cookies
-  const [cookieLeida, updateSettingsCookie] = useObjectCookie<Settings>(
+  const [settingsCookieLeida, updateSettingsCookie] = useObjectCookie<Settings>(
     themeConfig.settingsCookieName,
-    JSON.stringify(props.settingsCookie) !== '{}' ? props.settingsCookie : updatedInitialSettings
+    props.settingsCookie ?? {},
+    parseSettingsCookie,
+    apariencia.dias
   )
 
-  // Lo que diga la cookie manda, pero SOBRE los valores de fábrica, no en lugar
-  // de ellos. Hasta el 19/09/2026 la cookie sustituía al objeto entero, así que
-  // una cookie a la que le faltara un campo —una guardada antes de que ese campo
-  // existiera, o escrita a mano— dejaba `layout` o `skin` en undefined y la web
-  // se caía con «Cannot read properties of undefined (reading 'type')»: pantalla
-  // en blanco, sin más pista. Medido con `{"mode":"dark"}` a pelo. El panel
-  // privado ya fusionaba así; el escaparate no.
-  const settingsCookie = { ...updatedInitialSettings, ...cookieLeida }
+  const settingsCookie = { ...updatedInitialSettings, ...settingsCookieLeida }
 
-  // State
-  const [_settingsState, _updateSettingsState] = useState<Settings>(settingsCookie)
+  // El primer pintado es el que supo dar el servidor. En una web estática no supo
+  // nada: lo guardado se aplica al montar, antes de que se vea.
+  const [_settingsState, _updateSettingsState] = useState<Settings>({ ...updatedInitialSettings, ...props.settingsCookie })
+
+  useAntesDePintar(() => {
+    _updateSettingsState(prev => (JSON.stringify(prev) === JSON.stringify(settingsCookie) ? prev : settingsCookie))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const updateSettings = (settings: Partial<Settings>, options?: UpdateSettingsOptions) => {
     const { updateCookie = true } = options || {}

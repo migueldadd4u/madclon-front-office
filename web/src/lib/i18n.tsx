@@ -296,9 +296,6 @@ const STR = {
     en: 'one-page report · the same numbers as the website, on paper'
   },
 
-  // modo alto contraste
-  contraste_aria: { es: 'alto contraste', en: 'high contrast' },
-
   // offline — primera visita sin datos en caché
   offline_titulo: { es: 'Sin conexión y aún sin datos guardados', en: 'Offline and no saved data yet' },
   offline_texto: {

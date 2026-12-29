@@ -80,7 +80,7 @@ const theme = (settings: Settings, mode: SystemMode, direction: Theme['direction
       }
     },
     shadows: shadows(mode),
-    typography: typography(`${interExt.style.fontFamily}, ${inter.style.fontFamily}`),
+    typography: typography(`var(--clon-letra, ${interExt.style.fontFamily}, ${inter.style.fontFamily})`),
     customShadows: customShadows(mode),
     mainColorChannels: {
       light: '38 43 67',

@@ -134,7 +134,7 @@ const ConsolaClon = ({ data, diasVida }: Props) => {
           <Box sx={{ width: 11, height: 11, borderRadius: '50%', bgcolor: '#ff5f57' }} aria-hidden />
           <Box sx={{ width: 11, height: 11, borderRadius: '50%', bgcolor: '#febc2e' }} aria-hidden />
           <Box sx={{ width: 11, height: 11, borderRadius: '50%', bgcolor: '#28c840' }} aria-hidden />
-          <Box component='span' sx={{ ml: 1.5, color: 'rgba(255,255,255,.55)', fontSize: 12, fontFamily: 'monospace' }}>
+          <Box component='span' sx={{ ml: 1.5, color: 'rgba(255,255,255,.55)', fontSize: '0.75rem', fontFamily: 'monospace' }}>
             {t('consola_titulo')}
           </Box>
         </Box>

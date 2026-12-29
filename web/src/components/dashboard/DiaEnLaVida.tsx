@@ -137,7 +137,7 @@ const DiaEnLaVida = ({ crons }: Props) => {
                 }}
               >
                 <Box sx={{ width: 1, height: 8, bgcolor: 'divider', mx: 'auto' }} />
-                <Typography variant='caption' color='text.secondary' className='font-mono' sx={{ fontSize: 10 }} aria-hidden>
+                <Typography variant='caption' color='text.secondary' className='font-mono' sx={{ fontSize: '0.625rem' }} aria-hidden>
                   {String(h).padStart(2, '0')}:00
                 </Typography>
               </Box>

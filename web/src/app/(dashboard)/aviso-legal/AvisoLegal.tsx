@@ -213,12 +213,12 @@ const DESPUES_DEL_PROYECTO: Seccion[] = [
         en: 'The website uses no analytics, advertising or third-party cookies. It loads no resources from other domains.'
       },
       {
-        es: 'Usa únicamente cookies propias y técnicas, que se borran al cerrar el navegador: «{cookie_preferencia}», que anota si el dispositivo prefiere el modo claro o el oscuro, y «{cookie_apariencia}», que recuerda la apariencia elegida y solo se crea si alguien la cambia.',
-        en: 'It uses only own technical cookies, which are deleted when the browser is closed: «{cookie_preferencia}», which notes whether the device prefers light or dark mode, and «{cookie_apariencia}», which remembers the chosen appearance and is only created if someone changes it.'
+        es: 'Usa únicamente cookies propias y técnicas. «{cookie_preferencia}» anota si el dispositivo prefiere el modo claro o el oscuro y se borra al cerrar el navegador. «{cookie_apariencia}» recuerda el modo, el tipo de tarjetas y la distribución elegidos: solo se crea si alguien los cambia y dura un año.',
+        en: 'It uses only its own technical cookies. «{cookie_preferencia}» notes whether the device prefers light or dark mode and is deleted when the browser is closed. «{cookie_apariencia}» remembers the chosen mode, card style and layout: it is only created if someone changes them and lasts one year.'
       },
       {
-        es: 'Además guarda en el propio navegador, si se eligen, el idioma, el modo de color y el alto contraste, y una copia de las páginas y de los datos ya visitados para poder consultarlos sin internet.',
-        en: 'It also keeps in the browser itself, if they are chosen, the language, the colour mode and high contrast, and a copy of the pages and data already visited so that they can be read offline.'
+        es: 'Además guarda en el propio navegador, si se eligen, el idioma, el modo de color, el alto contraste y el color, el estilo y la letra de «Apariencia», y una copia de las páginas y de los datos ya visitados para poder consultarlos sin internet.',
+        en: 'It also keeps in the browser itself, if they are chosen, the language, the colour mode, high contrast and the colour, style and type set in “Appearance”, and a copy of the pages and data already visited so that they can be read offline.'
       },
       {
         es: 'Nada de eso identifica a la persona ni sale de su navegador hacia terceros, y por ser estrictamente técnico no requiere consentimiento. Se puede borrar en cualquier momento desde los ajustes del navegador.',

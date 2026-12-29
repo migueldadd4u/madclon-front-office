@@ -14,6 +14,12 @@ import { getSystemMode } from '@core/utils/serverHelpers'
 import { LangProvider } from '@/lib/i18n'
 import RegistraSW from '@/components/layout/shared/RegistraSW'
 
+// Config Imports
+import apariencia from '@configs/apariencia'
+
+// Component Imports
+import { ArranqueApariencia } from '@/@apariencia/Arranque'
+
 // Style Imports
 import '@/app/globals.css'
 
@@ -60,6 +66,7 @@ const RootLayout = async (props: ChildrenType) => {
     <html id='__next' lang='es' dir={direction} suppressHydrationWarning>
       <body className='flex is-full min-bs-full flex-auto flex-col'>
         <InitColorSchemeScript attribute='data' defaultMode={systemMode} />
+        <ArranqueApariencia id={apariencia.id} />
         {/* Precarga del modo alto contraste: evita parpadeo antes de React */}
         <script
           dangerouslySetInnerHTML={{

@@ -117,7 +117,7 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
         <SubMenu
           label={t('nav_sistema')}
           icon={<i className='ri-settings-3-line' />}
-          rootStyles={{ '& > button.ts-menu-button': { backgroundColor: 'transparent' } }}
+          rootStyles={{ '& > button.ts-menu-button': { backgroundColor: 'transparent', font: 'inherit', letterSpacing: 'inherit' } }}
 
           // El botón nativo activa Enter/Space una sola vez. Se sustituye el
           // keyUp heredado de la plantilla, que duplicaría Enter tras el click.

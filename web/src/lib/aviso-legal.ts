@@ -44,16 +44,16 @@ export const NORMAS: Record<'lssi' | 'rgpd' | 'lopdgdd', Texto> = {
   }
 }
 
-// Lo único que este sitio guarda en el navegador de quien lo visita. Medido el
-// 24/12/2026 con un navegador limpio sobre el build: en la primera visita solo
-// aparece `colorPref` (@core/hooks/useLayoutInit.ts); `madclon-front-office`
-// (themeConfig.settingsCookieName) nace al cambiar la apariencia. Las dos son de
-// sesión. El idioma, el alto contraste y el modo elegido van al almacenamiento
-// local (lib/i18n.tsx, layout/shared/AltoContraste.tsx, components/theme). Si el
-// sitio empieza a guardar otra cosa, se añade aquí y se cuenta en el aviso.
+// Lo único que este sitio guarda en el navegador de quien lo visita. En la primera
+// visita solo aparece `colorPref` (@core/hooks/useLayoutInit.ts), de sesión.
+// `madclon-front-office` (themeConfig.settingsCookieName) nace al cambiar el modo, las
+// tarjetas o la distribución y dura un año (configs/apariencia.ts). El idioma, el alto
+// contraste, el modo y lo elegido en «Apariencia» van al almacenamiento local
+// (lib/i18n.tsx, @apariencia, components/theme). Si el sitio empieza a guardar otra
+// cosa, se añade aquí y se cuenta en el aviso.
 export const ALMACENAMIENTO = {
   cookiePreferencia: 'colorPref',
   cookieApariencia: 'madclon-front-office'
 } as const
 
-export const ACTUALIZADO: Texto = { es: '24 de diciembre de 2026', en: '24 December 2026' }
+export const ACTUALIZADO: Texto = { es: '29 de diciembre de 2026', en: '29 December 2026' }
