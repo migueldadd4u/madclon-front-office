@@ -389,6 +389,19 @@ test('la salida navegable declarada pasa SOLO en su fichero, con su destino y co
   }
 })
 
+test('ninguna salida declarada sale por http sin cifrar', () => {
+  for (const { fichero, destino } of SALIDAS_NAVEGABLES_DECLARADAS) {
+    assert.match(destino, /^https:\/\//, `${fichero} → ${destino}`)
+  }
+
+  // Y el sello real lleva la suya: sin esto, la declaración podría no usarla nadie.
+  const { fichero, destino } = SALIDA_NAVEGABLE_DECLARADA
+  const sello = readFileSync(new URL(`../${fichero}`, import.meta.url), 'utf8')
+
+  assert.ok(sello.includes(`href='${destino}'`))
+  assert.deepEqual(auditRuntimeSource(sello, fichero), [])
+})
+
 test('la puerta de los clones pasa SOLO en /clones, con su destino exacto y como href', () => {
   const { fichero, destino } = SALIDA_PUERTA_CLONES
 

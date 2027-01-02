@@ -612,15 +612,15 @@ function isAllowlistedFetchTarget(argument, relativeFile, source) {
 // ── SALIDA NAVEGABLE DECLARADA ──────────────────────────────────────────────────
 // El escaparate no tenía NINGUNA salida externa, y era a propósito. MAD abre una
 // (12/08/2026): el sello de versión del pie es la puerta al panel privado, que
-// pide identificación nada más llegar. La dirección es de su tailnet (rango
-// 100.x): no se enruta desde internet, así que publicarla revela que existe y
-// cómo se llama, no da acceso.
+// pide identificación nada más llegar. La dirección es `privado.elclondemad.com`,
+// que solo redirige a la tailnet de MAD (rango 100.x): no se enruta desde internet,
+// así que publicarla no da acceso.
 //
 // Se declara por FICHERO + DESTINO EXACTO + atributo `href`. No es una lista que
 // crezca sola: añadir otra obliga a escribirla aquí, que es justo el punto.
 export const SALIDA_NAVEGABLE_DECLARADA = {
   fichero: 'src/components/layout/shared/SelloVersion.tsx',
-  destino: 'http://macstudio-de-clon.tail89283c.ts.net/entrar'
+  destino: 'https://privado.elclondemad.com/'
 }
 
 // MAD abre tres más (24/12/2026), las tres en el aviso legal y solo ahí: «En el
