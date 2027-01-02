@@ -10,9 +10,12 @@ import { buildStamp, buildHuman } from '@/lib/build-stamp'
 //
 // Abajo del todo, discreto, y lleva a `/entrar` del panel — que es donde se pide
 // identificación. Quien no esté en la tailnet de MAD no llega ni a ver esa
-// pantalla: la dirección es del rango 100.x, que no se enruta desde internet.
-// Publicarla revela que existe y cómo se llama; entrar sigue exigiendo correo y
-// frase de paso.
+// pantalla: `privado.elclondemad.com` solo redirige a esa puerta, y la puerta vive
+// en el rango 100.x, que no se enruta desde internet. Entrar sigue exigiendo correo
+// y frase de paso.
+//
+// Desde el 02/01/2027 el enlace es `https://` y del propio dominio: antes salía por
+// `http://` al nombre de la máquina (revisión tras la auditoría del 27/12/2026).
 //
 // La dirección va ESCRITA en el href, no en una constante importada: así el
 // gate de contención la ve y la contrasta contra su salida declarada
@@ -35,7 +38,7 @@ const SelloVersion = () => {
 
   return (
     <a
-      href='http://macstudio-de-clon.tail89283c.ts.net/entrar'
+      href='https://privado.elclondemad.com/'
       rel='noreferrer'
       title={`${puerta} · ${version}`}
       aria-label={`${puerta} · ${version}`}
